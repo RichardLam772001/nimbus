@@ -114,3 +114,22 @@ test("make a study set through ChatGPT when there's no API key", async ({ page, 
   await expect(page.getByRole("heading", { name: "Bio midterm" })).toBeVisible();
   await expect(page.locator(".markup mark", { hasText: "Osmosis moves water" })).toBeVisible();
 });
+
+test("make a study guide with ChatGPT and read it", async ({ page }) => {
+  await mockApi(page, { llmConfigured: false });
+  await page.goto("/decks/1");
+  await page.getByRole("tab", { name: "Study guide" }).click();
+  await expect(page.getByRole("heading", { name: "Make a study guide" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Write it in the app" })).toHaveCount(0);
+  await expect(page.getByLabel("Prompt for ChatGPT")).toHaveValue(/Quick review/);
+
+  const reply = "Sure!\n```markdown\n# Osmosis\n## Key ideas\n- **Osmosis** moves water toward higher solute concentration\n## Quick review\n- Water follows solute\n```";
+  await page.getByLabel("ChatGPT's reply").fill(reply);
+  await page.getByRole("button", { name: "Save study guide" }).click();
+
+  const guide = page.getByRole("article", { name: "Study guide" });
+  await expect(guide.getByRole("heading", { name: "Osmosis" })).toBeVisible();
+  await expect(guide.locator("strong", { hasText: "Osmosis" })).toBeVisible();
+  await expect(guide).not.toContainText("Sure!");
+  await expect(page.getByRole("button", { name: "Make a new study guide" })).toBeVisible();
+});

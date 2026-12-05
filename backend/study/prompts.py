@@ -4,14 +4,17 @@ The rules are kept apart from the reply formats so the same rules drive both
 the in-app model calls and the copy-and-paste prompt for ChatGPT.
 """
 
-EXTRACT_RULES = """\
+EXTRACT_INTRO = """\
 You prepare students for exams. A student has uploaded course material: lecture \
 slides, their own notes, readings, and transcripts of recorded lectures. Your job is \
 to sort every substantive piece of that material into one of two piles:
 
 KEPT: what the student needs to know to pass the exam.
 LEFT OUT: what they can safely skip.
+"""
 
+# How to tell what's examinable. Shared by question sorting and study guides.
+DECIDE_RULES = """\
 How to decide
 - Treat as examinable by default: definitions, named concepts, theorems, laws, \
 formulas and what each symbol means, processes and the order of their steps, \
@@ -41,6 +44,8 @@ course content and leave it out when it is color.
 
 Never add facts that are not in the material. Correct obvious transcription errors \
 in your own wording (e.g. "my toe sis" means "mitosis"), but quote excerpts as written."""
+
+EXTRACT_RULES = EXTRACT_INTRO + "\n" + DECIDE_RULES
 
 EXTRACT_FORMAT = """\
 Reply with one JSON object and nothing else:
@@ -237,6 +242,62 @@ def chatgpt_prompt(sources: list[tuple[str, str, str]], count: int, kinds: list[
         "write fewer rather than padding.\n\n"
         "YOUR REPLY\n\n"
         f"{CHATGPT_FORMAT}\n\n"
+        "THE MATERIAL\n\n"
+        f"{blocks}\n"
+    )
+
+
+GUIDE_RULES = """\
+You write study guides. A student has uploaded course material: lecture slides, notes, \
+readings and transcripts of recorded lectures. Turn it into a study guide that has \
+everything they need to learn it for the exam, and nothing else.
+
+Deciding what goes in
+Use these rules for what is examinable and what to cut.
+
+{decide}
+
+Writing it
+- Organise by topic, not by the order things were said. Merge repeats into one clear \
+statement, keeping any emphasis ("the professor said this will be on the exam").
+- Keep definitions, named concepts, formulas with what each symbol means, processes \
+and their steps in order, cause and effect, comparisons, key numbers, dates and names, \
+and the method behind worked examples.
+- Cut everything else: stories, jokes, tangents, logistics, filler, throat-clearing, \
+"as I said", and anything the instructor excluded.
+- Short bullet points in plain language. Bold each key term the first time it appears.
+- Keep numbers, names and terms exactly as given. Don't add facts that aren't in the \
+material. Fix obvious transcription errors.
+- No introduction, summary of what you did, or closing remarks.
+
+Format (Markdown)
+# Title of the topic
+## One section per topic
+- Bullet points, with **key terms** in bold
+1. Numbered lists only for steps or sequences
+Don't use tables, images or links.
+End with a section called "## Quick review" of 5 to 10 one-line facts most worth memorising."""
+
+GUIDE_SYSTEM = GUIDE_RULES.format(decide=DECIDE_RULES) + "\n\nReply with only the study guide in Markdown."
+
+
+def guide_user(sources: list[tuple[str, str, str]]) -> str:
+    return "Write the study guide for this material.\n\n" + "\n\n".join(
+        f'=== SOURCE: "{name}" (type: {kind}) ===\n{text.strip()}\n=== END SOURCE ==='
+        for name, kind, text in sources
+    )
+
+
+def chatgpt_guide_prompt(sources: list[tuple[str, str, str]]) -> str:
+    """One self-contained prompt that writes a study guide, for pasting into ChatGPT."""
+    blocks = "\n\n".join(
+        f'=== SOURCE: "{name}" (type: {kind}) ===\n{text.strip()}\n=== END SOURCE ==='
+        for name, kind, text in sources
+    )
+    return (
+        GUIDE_RULES.format(decide=DECIDE_RULES)
+        + "\n\nYOUR REPLY\n\nReply with only the study guide, in Markdown, inside one ```markdown code block. "
+        "If it's long, keep going until it's complete; don't stop early or summarise.\n\n"
         "THE MATERIAL\n\n"
         f"{blocks}\n"
     )

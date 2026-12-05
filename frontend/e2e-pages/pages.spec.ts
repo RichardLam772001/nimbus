@@ -39,5 +39,35 @@ test("the GitHub Pages build works with no server", async ({ page }) => {
   const kibble = await page.locator(".kibble-count").textContent();
   await page.reload();
   await expect(page.locator(".kibble-count")).toHaveText(kibble!);
+
+  // Study guide: copy the prompt, paste ChatGPT's reply, and it's still there after a reload.
+  await page.goto("/nimbus/decks/1");
+  await page.getByRole("tab", { name: "Study guide" }).click();
+  await expect(page.getByLabel("Prompt for ChatGPT")).toHaveValue(/=== SOURCE:/);
+  const guide = [
+    "Here's your study guide:",
+    "```markdown",
+    "# The nervous system",
+    "## What it does",
+    "1. **Sense** changes inside and outside the body",
+    "2. **Process** that information",
+    "3. **Respond** with action",
+    "## Nervous tissue",
+    "- **Neurons** are the specialised cells that carry signals",
+    "  - *Dendrites* receive signals; the **axon** sends them on",
+    "- **Glia** support and protect neurons",
+    "## Quick review",
+    "- Sense, process, respond",
+    "- Neurons signal; glia support",
+    "```",
+  ].join("\n");
+  await page.getByLabel("ChatGPT's reply").fill(guide);
+  await page.getByRole("button", { name: "Save study guide" }).click();
+  await expect(page.getByRole("article", { name: "Study guide" }).getByRole("heading", { name: "What it does" })).toBeVisible();
+  await page.screenshot({ path: `${SHOTS}/guide.png`, fullPage: true });
+  await page.reload();
+  await page.getByRole("tab", { name: "Study guide" }).click();
+  await expect(page.getByRole("article", { name: "Study guide" })).toContainText("Glia support and protect neurons");
+
   expect(apiCalls).toEqual([]);
 });

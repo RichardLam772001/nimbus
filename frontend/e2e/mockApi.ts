@@ -50,6 +50,7 @@ export async function mockApi(page: Page, { totalCorrect = 0, llmConfigured = tr
     question_count: 2,
     kept_count: 2,
     left_out_count: 2,
+    guide: "",
     sources: [{ id: 1, name: "lecture.vtt", kind: "transcript", chars: 200 }],
     points: [
       { id: 1, kept: true, point: "Osmosis moves water toward higher solute concentration.", excerpt: "water goes where there's more stuff dissolved", source: "lecture.vtt", topic: "Osmosis", reason: "", category: "" },
@@ -97,6 +98,17 @@ export async function mockApi(page: Page, { totalCorrect = 0, llmConfigured = tr
       const title = /name="title"\r\n\r\n([^\r]*)/.exec(body)?.[1] ?? "Untitled";
       decks.splice(0, decks.length, deck(title));
       return json(route, decks[0], 201);
+    }
+    if (path === "/decks/1/guide/prompt") {
+      const prompt = "You write study guides... ## Quick review ... ```markdown";
+      return json(route, { prompt, chars: prompt.length });
+    }
+    if (path === "/decks/1/guide" && method === "PUT") {
+      const text = String(req.postDataJSON().guide);
+      const match = /```(?:markdown|md)?\s*\n([\s\S]*?)\n?```/i.exec(text);
+      if (!decks[0]) decks.push(deck("Bio midterm"));
+      decks[0].guide = (match ? match[1] : text).trim();
+      return json(route, decks[0]);
     }
     if (path === "/decks/1") return json(route, decks[0] ?? deck("Bio midterm"));
     const answer = /^\/questions\/(\d+)\/answer$/.exec(path);

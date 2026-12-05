@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { api } from "../api";
+import { StudyGuide } from "../components/StudyGuide";
 import type { Deck, Point } from "../types";
 
 type Filter = "all" | "kept" | "left";
@@ -61,7 +62,7 @@ export function DeckPage() {
   const navigate = useNavigate();
   const [deck, setDeck] = useState<Deck | null>(null);
   const [error, setError] = useState("");
-  const [tab, setTab] = useState<"review" | "questions">("review");
+  const [tab, setTab] = useState<"review" | "questions" | "guide">("review");
   const [filter, setFilter] = useState<Filter>("all");
 
   useEffect(() => {
@@ -117,9 +118,16 @@ export function DeckPage() {
         <button role="tab" aria-selected={tab === "questions"} onClick={() => setTab("questions")}>
           Questions
         </button>
+        <button role="tab" aria-selected={tab === "guide"} onClick={() => setTab("guide")}>
+          Study guide
+        </button>
       </div>
 
-      {tab === "review" ? (
+      {tab === "guide" ? (
+        <div role="tabpanel">
+          <StudyGuide deck={deck} onSaved={setDeck} />
+        </div>
+      ) : tab === "review" ? (
         <div className="sheet ruled" role="tabpanel">
           <div className="filter" role="radiogroup" aria-label="Show">
             {(

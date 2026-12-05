@@ -65,6 +65,7 @@ function summary(deck: StoredDeck): DeckSummary {
 function detail(deck: StoredDeck): Deck {
   return {
     ...summary(deck),
+    guide: deck.guide ?? "",
     sources: deck.sources.map(({ id, name, kind, chars }) => ({ id, name, kind, chars })),
     points: deck.points,
     questions: deck.questions.map(({ accepted: _accepted, ...q }) => q),
@@ -116,10 +117,9 @@ async function readSources(form: FormData): Promise<PromptSource[]> {
   return sources;
 }
 
-/** Rebuild prompts.chatgpt_prompt from the templates the server exported. */
-export function chatgptPrompt(sources: PromptSource[], count: number, kinds: string[]): string {
+function sourceBlocks(sources: PromptSource[]): string {
   const p = shared.prompt;
-  const blocks = sources
+  return sources
     .map((s) =>
       p.source_block
         .replace(p.name_token, () => s.name)
@@ -127,8 +127,34 @@ export function chatgptPrompt(sources: PromptSource[], count: number, kinds: str
         .replace(p.text_token, () => s.text.trim()),
     )
     .join("\n\n");
+}
+
+/** Rebuild prompts.chatgpt_prompt from the templates the server exported. */
+export function chatgptPrompt(sources: PromptSource[], count: number, kinds: string[]): string {
+  const p = shared.prompt;
   const template = p.templates[kinds.join(",") as keyof typeof p.templates];
-  return template.replace(p.count_token, String(count)).replace(p.material_token, () => blocks);
+  return template.replace(p.count_token, String(count)).replace(p.material_token, () => sourceBlocks(sources));
+}
+
+/** Rebuild prompts.chatgpt_guide_prompt from the template the server exported. */
+export function guidePrompt(sources: PromptSource[]): string {
+  const g = shared.guide_prompt;
+  return g.template.replace(g.material_token, () => sourceBlocks(sources));
+}
+
+const GUIDE_FENCE = /```(?:markdown|md)?\s*\n([\s\S]*?)\n?```/i;
+const MAX_GUIDE_CHARS = 200_000;
+
+/** Port of generation.clean_guide: keep the fenced block from a pasted ChatGPT reply. */
+export function cleanGuide(raw: string): string {
+  let text = (raw ?? "").trim();
+  const match = GUIDE_FENCE.exec(text);
+  if (match) text = match[1].trim();
+  if (!text) throw new LocalError("Paste the study guide first.", 400);
+  if (text.length > MAX_GUIDE_CHARS) {
+    throw new LocalError("That study guide is too long to save. Split the material into smaller study sets.", 400);
+  }
+  return text;
 }
 
 const later = <T>(fn: () => T): Promise<T> =>
@@ -223,6 +249,7 @@ export const localApi = {
       const deck: StoredDeck = {
         id: deckId,
         title: options.title,
+        guide: "",
         created_at: new Date().toISOString(),
         include_mc: options.includeMc,
         include_fill: options.includeFill,
@@ -239,6 +266,26 @@ export const localApi = {
       save(state);
       return detail(deck);
     }),
+
+  guidePrompt: (id: number) =>
+    later(() => {
+      const deck = findDeck(load(), id);
+      if (!deck.sources.length) throw new LocalError("This study set has no material to make a guide from.", 400);
+      const prompt = guidePrompt(deck.sources);
+      return { prompt, chars: prompt.length };
+    }),
+
+  saveGuide: (id: number, guide: string) =>
+    later(() => {
+      const state = load();
+      const deck = findDeck(state, id);
+      deck.guide = cleanGuide(guide);
+      save(state);
+      return detail(deck);
+    }),
+
+  generateGuide: (_id: number): Promise<Deck> =>
+    Promise.reject(new LocalError("This version has no AI key. Use ChatGPT instead.", 400)),
 
   deleteDeck: (id: number) =>
     later(() => {

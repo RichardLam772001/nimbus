@@ -29,7 +29,10 @@ def shared_data() -> dict:
         text = prompts.chatgpt_prompt([(NAME, KIND, TEXT)], COUNT, kinds)
         templates[",".join(kinds)] = text.replace(source_block, MATERIAL)
 
+    guide = prompts.chatgpt_guide_prompt([(NAME, KIND, TEXT)]).replace(source_block, MATERIAL)
+
     return {
+        "guide_prompt": {"template": guide, "material_token": MATERIAL},
         "prompt": {
             "templates": templates,
             "count_token": str(COUNT),

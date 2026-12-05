@@ -11,5 +11,7 @@ urlpatterns = [
     path("decks/prompt", views.DeckPromptView.as_view()),
     path("decks/import", views.DeckImportView.as_view()),
     path("decks/<int:pk>", views.DeckDetailView.as_view()),
+    path("decks/<int:pk>/guide", views.GuideView.as_view()),
+    path("decks/<int:pk>/guide/prompt", views.GuidePromptView.as_view()),
     path("questions/<int:pk>/answer", views.AnswerView.as_view()),
 ]

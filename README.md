@@ -67,6 +67,25 @@ Frontend: `VITE_API_URL` is the backend's URL. Leave it empty locally.
   - If the reply can't be used, the error says what to do, for example asking ChatGPT to continue a JSON answer that stopped partway.
 - **In the app (needs a key):** set `LLM_API_KEY`, or a provider's own key variable, and the app calls the model itself through LiteLLM. `GET /api/health` reports `llm_configured`, and the form only enables this option when a key is set.
 
+## Study guides
+
+Each study set has a **Study guide** tab: the material with the filler cut out, holding only what you need to learn it. It's organised by topic, with key terms in bold, and ends with a quick review.
+
+- **Same rules as questions.** It uses the same keep and leave-out rules as question sorting. `prompts.DECIDE_RULES` is shared, so tangents, logistics, repeats and anything the professor excluded are cut the same way.
+- **With ChatGPT:** copy the prompt, paste the reply. Only the ```markdown block is kept, so ChatGPT's "Here's your guide!" chatter is dropped.
+- **In the app:** with an API key, the full app can write the guide itself (`POST /api/decks/:id/guide`).
+- **Display:** guides are stored as Markdown and shown by a small renderer (`components/Markdown.tsx`) that builds React elements directly, so pasted text can never inject HTML. Printing the page prints just the guide.
+
+## Saved progress in the browser version
+
+People's progress lives in their browser's `localStorage`, so every release must read what every earlier release wrote. The rules, which are enforced in `src/local/store.ts` and tested in `src/local/store.test.ts` against a fixture saved exactly as the first public release saves data:
+
+1. **`version` stays `1` forever.** The first release wiped any state whose version wasn't 1, and a tab opened before a deploy keeps running old code. Changing `version` would let an old tab erase new data.
+2. **Schema changes bump `schema`** and add a step to `MIGRATIONS`. Steps only add or fill in fields. They never rename or remove anything, so older open tabs still understand the data.
+3. **Unknown fields are kept.** A newer release may have added them.
+4. **Unreadable data is backed up** to a `nimbus.local.backup.<time>` key before anything else happens, and so is everything before "Reset to starting data".
+5. **The snapshot only seeds new browsers.** It's never merged into or swapped for anyone's existing progress, so pushing a new snapshot only changes what brand-new visitors start with.
+
 ## How a study set is made
 
 1. **Read the files** (`backend/study/parsing.py`). PDF via pypdf (with page markers), PPTX via python-pptx (slide text and speaker notes), DOCX via python-docx (paragraphs and tables), text and Markdown as is, and VTT/SRT captions with timestamps, cue numbers, tags and repeated auto-caption lines removed. Audio goes through `litellm.transcription`. Each source gets a type (slides, notes, transcript or reading) based on its file type and name. Uploaded files are never stored, only their text.
@@ -175,6 +194,9 @@ To add a cat:
 | `POST /api/decks/import` (JSON) | `title`, `include_mc`, `include_fill`, `sources` (from `/decks/prompt`) and `reply` (ChatGPT's answer). Returns the study set, or a 400 that says how to fix the reply. |
 | `POST /api/decks` (multipart) | `title`, `files[]`, `pasted_text`, `pasted_kind`, `include_mc`, `include_fill`, `count` (5 to 60). Runs both model calls and returns the full study set. Returns 400 for bad input and 502 when the model call fails. Nothing is saved on failure. |
 | `GET /api/decks/:id`, `DELETE /api/decks/:id` | A study set with sources, kept and left-out points, and questions. |
+| `GET /api/decks/:id/guide/prompt` | The prompt to paste into ChatGPT to write the study guide. |
+| `PUT /api/decks/:id/guide` `{guide}` | Save a pasted study guide (the ```markdown block is extracted). |
+| `POST /api/decks/:id/guide` | Write the study guide with the app's model (needs a key). |
 | `POST /api/questions/:id/answer` `{answer}` | Grades the answer, feeds the chosen cat, and returns `correct`, `answer`, `explanation`, `kibble_earned`, `cat`, `progress` and `unlocked` (any cats this answer unlocked). |
 
 When `ACCESS_CODE` is set, every call except `/health` needs an `X-Access-Code` header.

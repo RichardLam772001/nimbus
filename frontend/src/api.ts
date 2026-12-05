@@ -50,6 +50,13 @@ const httpApi = {
   /** Make a study set from ChatGPT's reply. */
   importDeck: (body: ImportBody) => request<Deck>("/decks/import", { method: "POST", body: JSON.stringify(body) }),
   deleteDeck: (id: number) => request<void>(`/decks/${id}`, { method: "DELETE" }),
+  /** The prompt to paste into ChatGPT to write a study set's study guide. */
+  guidePrompt: (id: number) => request<{ prompt: string; chars: number }>(`/decks/${id}/guide/prompt`),
+  /** Save a study guide pasted from ChatGPT. */
+  saveGuide: (id: number, guide: string) =>
+    request<Deck>(`/decks/${id}/guide`, { method: "PUT", body: JSON.stringify({ guide }) }),
+  /** Write the study guide with the app's own model (needs an API key). */
+  generateGuide: (id: number) => request<Deck>(`/decks/${id}/guide`, { method: "POST" }),
   answer: (questionId: number, answer: string) =>
     request<AnswerResult>(`/questions/${questionId}/answer`, {
       method: "POST",

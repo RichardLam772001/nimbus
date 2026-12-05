@@ -111,6 +111,7 @@ def deck_summary(deck: Deck) -> dict:
 
 def deck_detail(deck: Deck) -> dict:
     data = deck_summary(deck)
+    data["guide"] = deck.guide
     data["sources"] = [
         {"id": s.id, "name": s.name, "kind": s.kind, "chars": len(s.text)} for s in deck.sources.all()
     ]
@@ -319,6 +320,47 @@ class DeckDetailView(APIView):
     def delete(self, request, pk: int):
         get_object_or_404(Deck, pk=pk).delete()
         return Response(status=status.HTTP_204_NO_CONTENT)
+
+
+def deck_sources(deck: Deck) -> list[generation.SourceInput]:
+    return [generation.SourceInput(s.name, s.kind, s.text) for s in deck.sources.all()]
+
+
+class GuidePromptView(APIView):
+    """The prompt to paste into ChatGPT to write a study set's study guide."""
+
+    def get(self, request, pk: int):
+        deck = get_object_or_404(Deck, pk=pk)
+        sources = deck_sources(deck)
+        if not sources:
+            return Response({"detail": "This study set has no material to make a guide from."}, status=400)
+        prompt = prompts.chatgpt_guide_prompt([(s.name, s.kind, s.text) for s in sources])
+        return Response({"prompt": prompt, "chars": len(prompt)})
+
+
+class GuideView(APIView):
+    def put(self, request, pk: int):
+        """Save a study guide pasted from ChatGPT."""
+        deck = get_object_or_404(Deck, pk=pk)
+        try:
+            deck.guide = generation.clean_guide(str(request.data.get("guide", "")))
+        except generation.ReplyError as exc:
+            return Response({"detail": str(exc)}, status=400)
+        deck.save(update_fields=["guide"])
+        return Response(deck_detail(deck))
+
+    def post(self, request, pk: int):
+        """Write the study guide with the app's own model (needs an API key)."""
+        deck = get_object_or_404(Deck, pk=pk)
+        sources = deck_sources(deck)
+        if not sources:
+            return Response({"detail": "This study set has no material to make a guide from."}, status=400)
+        try:
+            deck.guide = generation.write_guide(sources)
+        except llm.LLMError as exc:
+            return Response({"detail": str(exc)}, status=502)
+        deck.save(update_fields=["guide"])
+        return Response(deck_detail(deck))
 
 
 class AnswerView(APIView):

@@ -63,6 +63,8 @@ export interface Question {
 }
 
 export interface Deck extends DeckSummary {
+  /** Markdown study guide; empty until one is made. */
+  guide: string;
   sources: { id: number; name: string; kind: SourceKind; chars: number }[];
   points: Point[];
   questions: Question[];

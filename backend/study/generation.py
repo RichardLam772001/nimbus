@@ -1,6 +1,7 @@
 """Sort uploaded material, then write questions from what was kept."""
 
 import random
+import re
 from dataclasses import dataclass, field
 
 from django.db import transaction
@@ -248,3 +249,31 @@ def save_deck(
             )
             question.points.set(linked)
     return deck
+
+
+_GUIDE_FENCE = re.compile(r"```(?:markdown|md)?\s*\n(.*?)\n?```", re.DOTALL | re.IGNORECASE)
+MAX_GUIDE_CHARS = 200_000
+
+
+def clean_guide(text: str) -> str:
+    """Take the study guide out of a pasted ChatGPT reply: the fenced block if there is one."""
+    text = (text or "").strip()
+    match = _GUIDE_FENCE.search(text)
+    if match:
+        text = match.group(1).strip()
+    if not text:
+        raise ReplyError("Paste the study guide first.")
+    if len(text) > MAX_GUIDE_CHARS:
+        raise ReplyError("That study guide is too long to save. Split the material into smaller study sets.")
+    return text
+
+
+def write_guide(sources: list[SourceInput]) -> str:
+    """Write a study guide with the app's own model."""
+    text = llm.complete_text(
+        prompts.GUIDE_SYSTEM, prompts.guide_user([(s.name, s.kind, s.text) for s in sources])
+    )
+    try:
+        return clean_guide(text)
+    except ReplyError as exc:
+        raise llm.LLMError(str(exc)) from exc

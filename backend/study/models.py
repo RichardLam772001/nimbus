@@ -6,6 +6,7 @@ class Deck(models.Model):
     title = models.CharField(max_length=200)
     include_mc = models.BooleanField(default=True)
     include_fill = models.BooleanField(default=True)
+    guide = models.TextField(blank=True, default="")  # Markdown study guide
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:

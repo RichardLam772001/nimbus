@@ -119,3 +119,26 @@ describe("browser ports of the server rules", () => {
     expect(prompt).toContain("costs $& $1 dollars");
   });
 });
+
+describe("study guides in the browser version", () => {
+  it("builds the guide prompt from the study set's material and saves the pasted guide", async () => {
+    const [first] = await localApi.decks();
+    const { prompt, chars } = await localApi.guidePrompt(first.id);
+    expect(prompt).toContain("## Quick review");
+    expect(prompt).toContain("won't be on the");
+    expect(prompt).toContain("=== SOURCE:");
+    expect(prompt).not.toContain("<<<");
+    expect(chars).toBe(prompt.length);
+
+    const reply = "Here's your guide!\n```markdown\n# Neurons\n- **Neurons** carry signals\n```\nHope it helps.";
+    const deck = await localApi.saveGuide(first.id, reply);
+    expect(deck.guide).toBe("# Neurons\n- **Neurons** carry signals");
+    expect((await localApi.deck(first.id)).guide).toBe(deck.guide);
+  });
+
+  it("rejects an empty guide and has no in-app writer", async () => {
+    const [first] = await localApi.decks();
+    await expect(localApi.saveGuide(first.id, "   ")).rejects.toThrow("Paste the study guide");
+    await expect(localApi.generateGuide(first.id)).rejects.toThrow("ChatGPT");
+  });
+});

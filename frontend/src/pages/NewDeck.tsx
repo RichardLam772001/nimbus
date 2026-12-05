@@ -117,17 +117,29 @@ export function NewDeck() {
 
   if (chatgpt) {
     return (
-      <ChatGptSteps
-        title={title.trim()}
-        data={chatgpt}
-        busy={busy}
-        error={error}
-        onSubmit={importReply}
-        onBack={() => {
-          setChatgpt(null);
-          setError("");
-        }}
-      />
+      <main className="page narrow">
+        <h1>Make “{title.trim()}” with ChatGPT</h1>
+        <ChatGptSteps
+          prompt={chatgpt}
+          contents={`It has everything ChatGPT needs: what to keep and leave out, how to write the questions, the exact reply format, and your ${chatgpt.sources.length} ${chatgpt.sources.length === 1 ? "source" : "sources"}.`}
+          replyHint="Paste the whole answer, including the ```json block. If ChatGPT stops partway, ask it to continue and paste all of it."
+          submitLabel="Make study set"
+          busyLabel="Making study set…"
+          busy={busy}
+          error={error}
+          onSubmit={importReply}
+        />
+        <button
+          type="button"
+          className="link-button"
+          onClick={() => {
+            setChatgpt(null);
+            setError("");
+          }}
+        >
+          Change the material
+        </button>
+      </main>
     );
   }
 

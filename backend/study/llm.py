@@ -32,7 +32,7 @@ def parse_json_reply(text: str) -> dict:
     return value
 
 
-def complete_json(system: str, user: str, max_tokens: int = 16000) -> dict:
+def complete_text(system: str, user: str, max_tokens: int = 16000) -> str:
     import litellm
 
     try:
@@ -52,7 +52,11 @@ def complete_json(system: str, user: str, max_tokens: int = 16000) -> dict:
     choice = response.choices[0]
     if choice.finish_reason == "length":
         raise LLMError("The model ran out of room before finishing. Try fewer files at once.")
-    return parse_json_reply(choice.message.content or "")
+    return choice.message.content or ""
+
+
+def complete_json(system: str, user: str, max_tokens: int = 16000) -> dict:
+    return parse_json_reply(complete_text(system, user, max_tokens))
 
 
 def transcribe(filename: str, data: bytes) -> str:

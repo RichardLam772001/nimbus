@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "progress": { "kibble_total": 12, "streak": 2, "best_streak": 6, "total_correct": 12, "total_wrong": 4, "active_cat": "biscuit" },
+  "cats": {
+    "nimbus": { "name": "Nimbus", "fullness": 64.5, "kibble_eaten": 5, "updated_at": 1764900000000 },
+    "biscuit": { "name": "Sir Biscuit", "fullness": 88, "kibble_eaten": 7, "updated_at": 1764900000000 },
+    "pepper": { "name": "Pepper", "fullness": 50, "kibble_eaten": 0, "updated_at": 1764900000000 }
+  },
+  "decks": [
+    {
+      "id": 7,
+      "title": "Neuro week 2",
+      "created_at": "2026-12-05T10:00:00+00:00",
+      "include_mc": true,
+      "include_fill": true,
+      "question_count": 2,
+      "kept_count": 1,
+      "left_out_count": 1,
+      "sources": [{ "id": 1, "name": "Pasted text", "kind": "notes", "chars": 30, "text": "Neurons carry electrical signals." }],
+      "points": [
+        { "id": 70, "kept": true, "point": "Neurons carry electrical signals.", "excerpt": "Neurons carry", "source": "Pasted text", "topic": "Neurons", "reason": "", "category": "" },
+        { "id": 71, "kept": false, "point": "", "excerpt": "My cat is called Axon", "source": "Pasted text", "topic": "", "reason": "A story.", "category": "tangent" }
+      ],
+      "questions": [
+        { "id": 700, "kind": "mc", "prompt": "What do neurons carry?", "choices": ["Electrical signals", "Blood", "Bone", "Air"], "answer": "Electrical signals", "accepted": [], "explanation": "Neurons are signalling cells.", "topic": "Neurons", "times_seen": 3, "times_correct": 2 },
+        { "id": 701, "kind": "fill", "prompt": "____ carry electrical signals.", "choices": [], "answer": "Neurons", "accepted": ["neuron"], "explanation": "", "topic": "Neurons", "times_seen": 1, "times_correct": 0 }
+      ]
+    }
+  ]
+}
