@@ -1,0 +1,1144 @@
+{
+  "version": 1,
+  "exported_at": "2026-12-05T05:54:35.576450+00:00",
+  "progress": {
+    "kibble_total": 5,
+    "streak": 0,
+    "best_streak": 3,
+    "total_correct": 5,
+    "total_wrong": 6,
+    "active_cat": "nimbus"
+  },
+  "cats": {
+    "nimbus": {
+      "name": "Nimbus",
+      "fullness": 78.6,
+      "kibble_eaten": 5
+    },
+    "mochi": {
+      "name": "Mochi",
+      "fullness": 48.95,
+      "kibble_eaten": 0
+    },
+    "biscuit": {
+      "name": "Biscuit",
+      "fullness": 48.74,
+      "kibble_eaten": 0
+    },
+    "pebble": {
+      "name": "Pebble",
+      "fullness": 49.28,
+      "kibble_eaten": 0
+    },
+    "toast": {
+      "name": "Toast",
+      "fullness": 49.46,
+      "kibble_eaten": 0
+    }
+  },
+  "decks": [
+    {
+      "id": 1,
+      "title": "Test 1",
+      "created_at": "2026-12-05T05:48:33.429189+00:00",
+      "include_mc": true,
+      "include_fill": true,
+      "question_count": 24,
+      "kept_count": 40,
+      "left_out_count": 29,
+      "sources": [
+        {
+          "id": 1,
+          "name": "Pasted text",
+          "kind": "transcript",
+          "chars": 37774,
+          "text": "Holding on the pile. All right, so…\r\nThis Wednesday is our practical exam on the, the muscles.\r\nAnd the way that it's presented is… starts at 6 o'clock.\r\nEveryone gets an answer sheet. We need to write clearly.\r\nRight? We need to write clearly.\r\nEveryone gets an answer sheet, and you go to,\r\nStation where the muscles are. There's 80 questions, 8, 0.\r\nAnd it's all about, here is the muscle, either identify it, or\r\nWhat is the action or function?\r\nAction and function mean the same thing, or what is the insertion?\r\nWhat is the origin? That's it. Those are the questions. Those are the only questions that are going to be on the test. ID the muscle, which is the majority of the questions. The majority of 80 of them is ID the muscle, and whatever the tip of the line is touching, that's the muscle you're being asked to name. I am going to have the plastic models out.\r\nBut each plastic model is also going to have a picture, alright?\r\nSo… Any questions?\r\nThere's no review for the practical exam, because I gave a review sheet. Ready?\r\nSo… And the, the muscles come from the review sheet, but remember.\r\nWhen it comes to origin and insertion, there's only a list of muscles that I gave you that I want you to know for the origin and insertion.\r\nIs everyone understanding that?\r\nOkay. Yes.\r\nYeah, but all the muscles, you need to identify them and their action.\r\nBut there's only a certain group that you need to know\r\nThat you need to also identify them, and their action, and their insertion, and origin.\r\nOkay Alright.\r\nNo.\r\nthe nervous system. The nervous system is something that, that's talked about starting now, all the way into in the beginning of A&P2.\r\nAll right? The first thing that I want to talk about is the parts that we're working with.\r\nAll right? The parts that we're working with. When it comes to the nervous system.\r\nWe've got a special type of cell.\r\ncalled a neuron.\r\nNo, not epithelial cells.\r\nNot connective tissue, not muscles.\r\nThis type of cell is a neuron.\r\nThere are 4 categories of cells in the body.\r\nEpithelial cells, connective tissue, muscles, and nervous tissue. This is nervous tissue, and the specific cell is called a neuron. It's got a cell body.\r\nAnd a long tail called an axon.\r\nAll right?\r\nAnd the organs that we're working with here.\r\nWell, can anyone, contribute to this? Anybody know anything about the nervous system?\r\nEvo?\r\nYes, it is throughout the whole body.\r\nAnd what are the organs that we're working with here?\r\nJohn Olson.\r\nYes. The, the brain.\r\nIn the back of the brain, right over here, is a cauliflower-shaped structure called a cerebellum.\r\nIt's a cauliflower-shaped structure. How many people here have eaten cauliflower? Raise your hand.\r\nAlright. What do you mean, maybe? Excuse me now.\r\nWe have the, the brain.\r\nComing out of the brain is gonna be the spinal cord. And the spinal cord has a bump over here.\r\nAnd it comes, extends downwards. This bump over here, this egg-shaped bump over here, is called the palms.\r\nAll right.\r\nRight now, I'm describing the organs that we're working with here.\r\nAnd coming out of the brain and the spinal cord, we have nerves.\r\nNerves.\r\nA group of neurons called a nerve.\r\nNeurons are never found alone. It's always a group of them that produce a nerve.\r\nSo we have nerves that are coming out of the brain and the brain stem, and how many nerves are coming out of the brain and brain stem in my body?\r\nDenise?\r\nNo, 24. Hey.\r\nYou just missed it.\r\nIt's tw… there are 12 on each side.\r\nThe entire nervous system is symmetrical, just like the bones and the muscles, and the skeletal muscles\r\nIt's, symmetrical.\r\nBones…\r\nmuscles, skeletal muscles, and the nervous system is symmetrical. I'm not gonna draw all 12. These 3 represent the total of 12, but there's 12…\r\nOn the right side, 12 on the… What's the other side called?\r\nLeft, yeah. Whenever you have a right, you have a left.\r\nOkay.\r\nThere's a… there's a total of 24, 24 cranial nerves, and we have nerves that are coming out of the spinal cord.\r\nAnd how many nerves do we have here?\r\nComing out of the spinal cord, again, in my body.\r\nCome on, the answer's inside you, feel them. Okay?\r\nThis is the only class where the answer is actually, literally, inside you.\r\n31. 31 pairs. 31 on the right side, 31 on the left side.\r\nAlright.\r\nSo that's the first thing that I want to introduce to everyone.\r\nAbout the nervous system is that, what's involved here is the brain, the spinal cord.\r\n12 pairs of cranial nerves.\r\n31 pairs of spinal nerves.\r\nThat's what's involved here.\r\nAnd…\r\nIf I were to wrap it up, a general statement about the function of the nervous system, it works like this, as follows.\r\nwe have… Sensory.\r\nOkay? We have nerves that are going to pick up sensory. Sensory is going to be in the blue.\r\nAnd…\r\nThese nerves over here, Those 31 nerves.\r\nWe're going to start…\r\non the skin.\r\nThese 31 nerves are going to start on the skins.\r\nAnd they are going to sense.\r\nSome nerves have the ability, they're only located in one part of the body.\r\nThere are some nerves that have the ability to pick up light and color.\r\nAnd they're only located over… And…\r\nIn the eyes. You fooled me, you touched your nose. That's why I said, okay?\r\nAlright, now.\r\nWell…\r\nto pick up odor, you only have one nerve that has the ability to do that, alright? Some nerves… okay, it starts off with sensory, and I'm gonna tell you there's light, some nerve… there's one nerve in the body that picks up light and color.\r\nSome nerve… there's one nerve that picks up odor. What's another thing that we can sense?\r\nTouch? Yes.\r\nOkay? All these nerves starting on the skin are gonna pick up touch.\r\nDown?\r\nWell, there's only one nerve that can pick that up.\r\nThere's only one nerve that can pick that up.\r\nPaste? Paste?\r\nAgain, there's only one place in the body.\r\nThat you can taste, which… That's right.\r\nAlright? What's another thing that we can dance?\r\npain.\r\nOkay? Pain. Pain is another thing that we can sense, alright?\r\nEspecially physical pain.\r\nEmotional pain.\r\nOkay, what's another thing that we can sense?\r\nPressure?\r\nPleasure, yes. Okay.\r\nYes, pleasure as well, we can write that down.\r\nPulled shirt.\r\nIt was a pleasure meeting you. Okay.\r\nWhat's another thing that we can sense?\r\nTemperature? Yes, temperature.\r\nGoing overboard here.\r\nI'm gonna have to abbreviate temperature.\r\ntemperature, position, like, sometimes you can feel your off position. Make sure I got this on camera.\r\nNot blocking.\r\nYour position?\r\nmotion.\r\nlike, acceleration?\r\nyour position?\r\nlike, another thing would be, like, vibration?\r\nLike, how many earthquakes have we have been… have had so far?\r\nI've been through two of them so far.\r\nto earthquakes.\r\nOne time, yeah, and I was in the, an elevator one time.\r\nDuring one earthquake, and luckily the earth… nothing happened.\r\nAnd another time, I was, this was an earthquake, I think it was about, like, 2 years ago or so?\r\nAnybody remember that?\r\nYou do? Yeah.\r\nAnd the second one, I was, I was asleep, and I was having the best sleep of my life, and it was perfect until the earthquake, like, woke me up, like, that shaking vibration. So you can… that was something that I can sense. All right, is there anything else that we can sense?\r\nHere?\r\nOh, gosh.\r\nOkay, that's emotion. That's sort of like an emotional thing. There's no such thing as a sick scent.\r\nNo.\r\nLike, for example, one time, I,\r\nI had a friend that got lost in a, supermarket.\r\nAnd he text messaged me.\r\nHe's telling me that he's lost in the supermarket, and I try to send them good vibes through the text message.\r\nIt didn't work.\r\nIt didn't work. No, there's no such thing. They can't sense it.\r\nThat was something serious, like, imagine getting lost in a supermarket, I would be, like… That would be devastating.\r\nWouldn't know what to do.\r\nSo… Alright.\r\nThese are the things that we can sense. It starts out with these nerves right over here.\r\nThat can pick up… there are two types of sensory.\r\nEnvironmental sensory that we can sense, and then internal sensory.\r\nAlright? Internal sensory, and internal sensory would be like, I feel nauseous, I feel dizzy, I feel weak.\r\nI feel, tire.\r\nI feel pain.\r\nI don't feel anything.\r\nOkay, in that case, you don't have any sensory.\r\nThe way sensory works is these nerves\r\n12 over here, 31 over there.\r\nSome of them over here are gonna pick up light. There's only one nerve that can pick up light. There's only one nerve that can pick up sound. There's only one nerve that can pick up,\r\nOh, smell.\r\nThere's only one nerve… there's several nerves that can pick up taste, because there's several of… but there's only one place in the body that can pick up taste, which is your tongue.\r\nBecause one time, they served this bowl of soup, and I wanted to taste it without anyone\r\nnoticing, so I put my fingers in there, and I couldn't taste it with my fingers, yeah. Jared? Something like hunger, or is that… That's internal? Internal sensory, and it's because of, you feel the smooth muscle cramps.\r\nBecause there's no food within the intestines.\r\nSo you get those, stomach ramps. But the, the way sensory works is…\r\nWe're going to sense things.\r\nBy these nerves, they enter the back of the spinal cord.\r\nThey run up to this area right below the ponds. This area right over here is called the medulla oblongata.\r\nAgain, the way that it works is like this.\r\nThese nerves are gonna pick up sensory. The nerves below the medulla oblongata, there's a part of the spinal cord\r\nThere's a part of the spinal cord\r\nboard called the pons. Right below the pons is the medulla oblongata.\r\nThe sensory nerves enter the spinal cord on one side, They run up.\r\nAt the medulla oblongata, they cross over from the right side to the left side, and from the left side to the right side.\r\nThe nerves cross.\r\nRight? They cross over. And then, a second nerve\r\nA second nerve is going to sense, pick up that sensory.\r\nRelay it to a part of the brain called the thalamus. What I'm explaining here is the pathway of sensory.\r\nAnd again, starts out that you sense one of these.\r\nAlright? Maybe you sense a sound. Someone is talking to you. You sense…\r\nIt might be a,\r\nA car bonking its horn at you. It might be… Some kind of… whatever.\r\nOne of these sensories Strong enough to stimulate you to get your attention.\r\nAnd it's picked up by these sensory nerves, and I want you to understand that they enter the spinal cord from the back. It runs up… the nerve is gonna run up the spinal cord, and then it crosses over\r\nFrom one side of the spinal cord to the other.\r\nThe right side, those nerves are gonna cross over and enter the left side of the spinal cord. And those that are on the left side, they cross over to the right side.\r\nIt does happen. It does. I'm telling you that the nerves do cross over, specifically at the medulla oblongata.\r\nAnd then afterwards, a second nerve is gonna retake that sensory and send it to a part of the brain called the thalamus.\r\nAnd the function of the thalamus is to decipher all the sensory. It's gonna determine which sensory is important or not.\r\nTo send it to the top portion of the brain, which is called the cortex.\r\nListen, we get a lot of censoring.\r\nWe get a lot of visual sensory, we get a lot of audio sensory.\r\nLike, for example, when you're driving a car, how many people here are paying attention\r\nTo the curvature on the roads.\r\nHow many people are paying attention to the car ahead of them?\r\nHow many people are also paying attention?\r\nTo the leaves on the trees that you see as you're driving.\r\nYeah, okay.\r\nHow many people?\r\nI'm memorizing the numbers on the mailboxes on the houses as you're driving.\r\nSee, I was kidding, you actually weren't.\r\nBoris?\r\nOur body is receiving a lot of sensory.\r\nAll this sensory is going to the thalamus, and the thalamus is gonna say, this is important, this is important, this is not important, alright? There's no reason why we should pay attention to someone's, garbage cans that they have in front of their, garage. Jared? If, somebody's missing…\r\nWhat's the disconnect there? Like, for example, somebody who's blind. Yeah. They can't pick up light, color. Right, and then what… internally, like, what's the disconnect?\r\nThe… You won't… You won't have that sensory And it's…\r\nThe disconnect can be anywhere. It could be… it could be damaged on the eye, retinal damage.\r\nIt could be damage on the nerve, it could be a stroke in the occipital lobe.\r\nAny part of the track is affected.\r\nThe bottom line is, the person\r\nWould not be able to see.\r\nAnd you would never be able to, get that sensory.\r\nRight? I know I dealt with a lot of people.\r\nlost the ability to taste after getting COVID.\r\nHow many people have heard of that?\r\nYeah.\r\nThey said to me, everything tastes like\r\nDomino's Pizza. Cardboard box. Cardboard. Everything tastes like cardboard.\r\nSo… the, sensory.\r\nWhen you sense something, it could be addictive.\r\nNo.\r\nVivi, are you okay?\r\nNo, a minute ago, you weren't, itching.\r\nDo you have his cell phone?\r\nNo, please put it away.\r\nAlright? Let's put away… Because I… because I sense… That makes sense.\r\nYeah.\r\nthe, the distraction. It's a distraction in the classroom, okay? I've mentioned that before, right?\r\nI have. So… So why… why didn't we,\r\nfollow it through, okay? That goes for everybody.\r\nIf anyone needs to use their cell phone, you may do so, but just outside the classroom, alright? Because other people can sense it, and the way that I know somebody's using their cell phone is because other students are looking at them.\r\nI'm like, what are they all looking at?\r\nAlright.\r\nSo… Alright, the way that sensory works is…\r\nWe have the ability to sense all of these, and this is created by all these nerves. Whenever they're on the skin, they start on the skin, they're in the eyes.\r\nthe nose… ears… Alright?\r\nOn the face, whatever the case is. These nerves are going to sense something, and they start on the skin.\r\nThey start on the skin, and they run back, and as they're running back, they also\r\nAre going to, they're also going to come in contact with certain organs, like the kidneys.\r\nOkay?\r\nThe kidneys, the heart, the… the lungs.\r\nOkay?\r\nSo these nerves are gonna come back.\r\nThey're gonna come in contact with the internal organs.\r\nThey're gonna enter the spinal cord in the back, They run up, And then they cross over.\r\nFrom one side to the other.\r\nThen a second nerve is gonna take that sensory, relay it to the thalamus.\r\nThere's a part of the brain called the thalamus, and what is the function of the thalamus? To take all the sensory that we got.\r\nAnd decipher. This is important, this is important, this is not important.\r\nLike, for example, those of you who are, Come into our class.\r\nYou're probably paying attention to the doors, you're paying attention to the, the stairs as you're going down. How many people here are counting the tiles that are on the ceiling?\r\nBut you do see them.\r\nBut the reason why you don't pay attention to them is because your thalamus says, That's not important.\r\nAlright.\r\nThe thalamus… the function of the thalamus is to collect all the sensory that we gather from our eyes, our ears, our nose, whatever the case is, our internal body, and our thalamus is going to say, this is important, this is important, this sensory we should pay attention to.\r\nLet's forget about this, alright?\r\nForget about the color of the rug that's on the floor.\r\nAnd the fact that it needs to be vacuum.\r\nOkay?\r\nAnd, like, we don't pay attention to that, right?\r\nAnd how many people have paid attention to how many outlets are in this room?\r\nYou know, but you do know that there's… They're there. No, there's four.\r\nSo, the, I had to pay attention to that part.\r\nSo… The sensory that is important, it's relayed up to the cortex.\r\nThe cortex is going to determine\r\nLike, this is important or not.\r\nNow, there are certain things that can become, addictive.\r\nLike, certain things can stimulate your sensory\r\nCertain things can stimulate your sensory, which can lead to addiction.\r\nWhat is addiction?\r\nWhen you're showing signs of withdrawal, Yes.\r\nWhen you're showing signs of withdrawal, what are some things that are addictive?\r\nYes. Alcohol?\r\nGambling?\r\nCaffeine, nicotine, Caffeine? Nicotine?\r\nWhat else?\r\nWhat, real stuff, real addiction.\r\nHeroin? Heroin? That's a good addiction. Heroin mixed with cocaine? What is that called?\r\nYou guys don't know your drugs. What is heroin mixed with cocaine?\r\nAnd, fentanyl.\r\nI mean, they're gonna get high, they go all the way. I think every single drug, alright?\r\nSo…\r\nAnd what else? Anything that stimulates your sensory is going to be… can lead to addiction. Everything from bright light.\r\nLet's all admit it, cell phones?\r\nAnd the, the older that you get, the less likely you're… you're less likely to become addicted to something.\r\nIt usually… addiction usually happens at a young age, and it's carried over into, adulthood, late adulthood.\r\nSo, but those adults that… Like, who haven't… Become addicted to… Something when they were younger,\r\nThey don't… they never need to be… they never need to sober up.\r\nBecause they never were addicted to it.\r\nAlright.\r\nThey never… it wasn't part of the trend, and so forth.\r\nSo… sensory…\r\nThe sensory nerves are gonna run, they start at the skin, they're gonna run to the spinal cord. As they're running to the spinal cord, they're gonna come in contact\r\nwith an organ.\r\nNow, if there's a problem with an organ.\r\nIf there's a problem with an organ, the brain, the thalamus, cannot decipher. Is the problem, like, in the organ, or is the problem on the skin in that part of the body? Because the nerve touches both that part of the body, starting on the skin, and it touches the organ.\r\nAnd let's assume that someone is having a heart attack.\r\nThe nerve that's touching the skin is also touching the heart, and it runs back to a specific part of the brain, and the brain is gonna say, hmm.\r\nIs it the left shoulder?\r\nOr is it the heart? I don't know.\r\nThat's called referred pain.\r\nReferred payment.\r\nAnd it happens… And it happens because…\r\nOne nerve touches several different parts of the body, and the brain cannot decipher. The brain cannot pinpoint what exactly is the problem.\r\nSame thing with the gallbladder. People that have gallstones, they usually feel it. My right shoulder hurts. I must have pulled a muscle.\r\nYeah, no, you got gulf zones.\r\nOh, I think I got heartburn. No, you're having a heart attack.\r\nIn the middle. We're here.\r\nA public perfume.\r\nMeeting.\r\ngallstones over there. That's referred pain, and the reason that happens is… One nerve touches several things.\r\nAnd you can't really pinpoint what it is.\r\njust like it happened in my car. I had a, A check engine light.\r\nAnd, I went to the dealer.\r\nOne wire was… that's involved with the engine.\r\nSo we replaced the engine. I still had the check engine light.\r\nThat wire also touched the transmission.\r\nSo we replace a transmission.\r\nThat wire also touched the struts, so we replaced the struts, and that wire also touched the light bulb in the brake light, and that was the problem.\r\nThat wire touched four things. It touched the struts, the transmission, and the engine, and the brake light.\r\nThe real problem was the brake light.\r\nThe car did not know it, so it just gave an error message for the engine, the transmission, the struts, so we changed\r\nThe engine, the transmission, the struts, and then we found out it was just a light bulb that was broken.\r\nSo… And I told the mechanic, referred pain.\r\nReferred paint.\r\nAnyone ever have that? They give, like, really vague instructions when it comes to that. That's referred pain. So…\r\nIt starts with, sensory, and we could sense everything. We could sense all of this right here. We have limited, ability to sense, light color. Like, for example, other animals have, a more…\r\nkeen sense of, a more keen sense of sensory, alright?\r\nLike, for example, the…\r\nI guess, like, a hawk can see, like, a mouse in the field from a mile away.\r\nAlright? Whereas, and same thing with, sound and so forth, I,\r\nI know that, I have a friend of mine who can smell\r\nFrom… he can smell a person from 4 miles away.\r\nHe's an elephant.\r\nOkay.\r\nThey could also smell water.\r\nAlrighty.\r\n6 feet underneath the ground.\r\nThey could smell it.\r\nThey have the ability… they have that really good ability to, smell and so forth. And, no.\r\nOnce we've, processed that sensory.\r\nWe're gonna produce a motor response.\r\nSo after we've gotten the sense… once we've processed the sensory.\r\nThat's one function of the, the nervous system, is that we're… we sense.\r\nAnd what are we gonna do with that sensory? We're gonna process it. So there's a process.\r\nProcess mechanism that's going on.\r\nAnd then, we are going to respond.\r\nRight? We're going to respond.\r\nResponding works like this.\r\nResponding comes out.\r\nResponding comes out the, the frontal lobe over here.\r\nThe nerve is gonna bypass… bypass the thalamus. Remember, what was the function of the thalamus?\r\nIt's put some… That's right.\r\nAnd then, the cortex is going to produce a response. The response is in the red. It's also… it's called a motor response. A motor response.\r\nThat nerve is gonna come down, It also crosses over.\r\nThat nerve is also going to cross over from one side of the body to the other side at the medulla oblongato. So both sensory and motor do cross over.\r\nGonna run down, come out of the spinal cord in the front.\r\nRight?\r\nSame thing over here. And there's only one organ, only one organ, there's only one thing in the body\r\nThat we're gonna use to respond.\r\nAnd that is the skeletal muscles.\r\nThat's it.\r\nThe only thing that's gonna listen to us and move Are the skeletal muscles.\r\nThat's it.\r\nYou could ask the epithelial cells all day long to move. You could ask the bones, the connective tissue. They're not gonna listen to you. You could ask your tendons, ligaments, they're not gonna listen to you. Even your hair is not gonna listen to you.\r\nYeah.\r\nBecause, on my way over here, I was asking my hair, would you please comb yourself and move\r\nlike… Who wouldn't listen? The only thing…\r\nthat the nervous system uses to produce a response of the skeletal muscles. That's it.\r\nAnd the nerve that does it.\r\nstarts out in the, the frontal lobe over here, it's gonna run down, it does cross over. So, one side of the brain.\r\nControls the opposite side of the body.\r\nBecause the nerves do cross over for the motor.\r\nand sensory. They both cross over, I'm telling you.\r\nThat the front portion of the right side of the brain.\r\ncontrols the skeletal muscles on the left side. The right side controls the left side.\r\nThe left side controls the right side, because the nerves do cross over.\r\nAnd when the nerve is coming out of the spinal cord.\r\nIt's gonna criss-cross with another nerve.\r\nWith other nerves, And these nerves are gonna go to the skeletal muscles.\r\nThese nerves are also going to go to the skeletal muscles. This is called… where they're crossing over, it's called a plexus.\r\nThat's how it's organized in the body. That's how it's organized in the body.\r\nWhen the nerves are coming out of the spinal cord, up here, remember, all of this is symmetrical. When the nerves are coming out.\r\nThey're going to the skeletal muscles, and the nerves that are coming out of the spinal cord are going to criss-cross. That's called a plexus. There's a plexus up here, called the cervical and brachial plexus, then you have another plexus down here.\r\nWhich is called the lumbar plexus.\r\nAlright.\r\nAnd the only thing that produces that motor response\r\nthat carries out that motor response are the skeletal muscles, that's it. The brain has only one function, which is to control the skeletal muscles.\r\nAll right? Don't ask me why I keep doing this every time I say skeletal muscle. Alright, what?\r\nAll these nerves are going to be involved in sensory, and these are the specific types of sensory, but when we… when we're producing a response.\r\nwhen we're producing a response, the only thing that's going to carry out that response are the skeletal muscles. That's it. That's it. That's the only thing in the body that's going to carry out that motor response.\r\nNow, the brain is also going to influence…\r\nIt doesn't control it, but it does influence it.\r\nThe brain… does everyone have, this right over here?\r\nThe brain is going to influence\r\nDoesn't control it, but it does influence it.\r\nIt does influence the heart.\r\nthe smooth muscles.\r\nand the glands.\r\nThe heart, the smooth muscle, and the glands. We are going to influence it.\r\ninfluence those organs. Could someone explain to us, what do I mean by influence?\r\nLike, for example, I had a lot of people influence me.\r\nWhen I was, growing up.\r\nInfluence.\r\nIt could be a good influence, it could be a bad influence, right?\r\nDenise?\r\nThe flight… flight.\r\nLike, buddy?\r\nFlight or fight, that's right, to fight or flight response.\r\nCorrect.\r\nLike, it could make your heart raze.\r\nThat's right. Like, for example.\r\nThe heart's gonna beat on its own.\r\nThe heart is beating. But the brain can ask it, can you go higher?\r\nCan you beat faster?\r\nWe're in a situation where I need you to beat faster.\r\nOr, you could go slower.\r\nI think white coat syndrome, relatable. Yeah.\r\nThat can, because, what is white coat syndrome?\r\nWhere? Yeah.\r\nAnd your heart starts to race and so forth, because usually people associate that with, like, bad news or terminal news. You got cancer and so forth. It's life-changing news.\r\nYeah.\r\nSorry?\r\nfor them, I'm gonna bite.\r\nI'm hitting you up if you want, if you look at all but not.\r\nSo… Yeah, Jared?\r\nIt's the sweat glands to…\r\nSweat and so forth, or, the glands, like, the glands are going to produce, saliva.\r\nAll the time, but sometimes when you smell something.\r\nLike, the other day, I was cooking, Roadkill.\r\nRight.\r\nI found some raccoons that were hit, and…\r\nI know my neighbors were able to smell that.\r\nAnd they were producing a lot of saliva, so their glands are Okay.\r\nWhat happens is the brain is going to influence the heart, the smooth muscles in the body, and the glands by a system called the autonomic nervous system.\r\nIt's gonna use the auto… Let me get out of the way. Namek.\r\nNervous?\r\nsystem.\r\nThis is called the autonomic nervous system. It's automatic, you can't… you don't have conscious control over it.\r\nAnd there are two parts of this autonomic nervous system. There's the sympathetics.\r\nThe sympathetics and the nerves that are carrying the sympathetics are from,\r\nT1 to L1, all these nerves.\r\nComing out of the spinal cord are the sympathetics, from T1 to L1,\r\nThese nerves that are coming out of the spinal cord are these sympathetics. These are going to increase your heart.\r\nIf the brain needs the heart to, pump more blood, it's gonna… it's gonna ask it.\r\nto beat faster? Because we're in a situation right now\r\nWe're in a situation right now where I need you to beat faster.\r\nAnd the brain is also going to use another system to slow it down. That's called the parasympathetic.\r\nNow, the sympathetic and parasympathetic work opposite to each other.\r\nThe sympathetics and parasympathetics work opposite to each other. For the sympathetics.\r\nYou see these nerves that are coming out of the spinal cord right over here? It's gonna be cranial nerve number 10.\r\nNumber 10, that's carrying the parasympathetics.\r\nIt's called the vagus nerve, and it's carrying the parasympathetics. The parasympathetics are gonna slow down the heart.\r\nBut they're gonna also increase the digestive system. This is… the parasympathetic is described as\r\nThe part of the nervous system that's going to kick in, that's going to fire when you are resting and digesting.\r\nResting when you're sleeping, and digesting.\r\nBecause when you're sleeping, your parasympathetics are activated.\r\nYour parasympathetics are activated, and your parasympathetics are going to work opposite to the sympathetics.\r\nThe sympathetics are going to increase the heart. What are the parasympathetics going to do?\r\nDecrease it. And when you're sleeping, your heart does decrease.\r\nThe heart rate does decrease.\r\nThe parasympathetics also increase Your digestive system.\r\nStarts… you start breaking down the food.\r\nYes, you break down the food while you're sleeping.\r\nThat's why I always go to sleep on a full stomach.\r\nBeautiful summer, because when you're sleeping, you're gonna be digesting all the food and everything.\r\nThroughout the day, when you wake up, your sympathetics. Maybe I'm just not gonna talk about my personal life anymore, okay? A lot of people tend to, like…\r\nYeah. So, nerves are nothing?\r\nYes, we are.\r\nYes. There's, 12 cranial nerves coming out of here. Out of the 12, number 10,\r\nis the one that's carrying the parasympathetics to all the organs in the body. Kayla? Number 10 on both sides. Yes.\r\nAva?\r\nYes, you are.\r\nYeah, we're gonna go over them in lab.\r\nAnd, we… and we're gonna learn their, their function.\r\nAlright? But right now, what I want is everyone to understand, when it comes to our responses, what is… there's only one thing that carries out the response in the body, and those are the skeletal muscles.\r\nThat's it. The skeletal muscles. It carries out the response.\r\nNow, when it comes to the… sensory.\r\nIt's all these nerves that are going to carry all… everything in the body. Everything in the body has sensory. The epithelial cells, the connective tissue, the, the muscles definitely have sensory, the nerves have sensory, everything in the body has sensory, except… except for your nails and your hair.\r\nThat's why you can cut them and not feel them. The only two things in the body that do not have sensory\r\nare your hair and your nails. Those are the only two things in the body that do not have sensory. Everything else, the epithelial cells, everything in the body has sensory.\r\nRight? Everything in the body has sensory. Now, when it comes to motor, the response, there's only one organ that we can move.\r\nThat's the skeletal muscles.\r\nAnd the right side of the brain?\r\nControls the left side of the body.\r\nThe left side of the brain controls the right side. Why? Because I'd like everyone to learn that as the nerves are coming down.\r\nand also sensory, both sensory and motor, the nerves criss-cross\r\nFrom one side to the other, at this area right over here below the palms. This area right over here is called the medulla oblongata.\r\nThe nerves are criss-crossing there. What's another function of the medulla oblongata?\r\nDenise.\r\nYes, breathing. It's got a breathing component.\r\nAlright? And if somebody were to have a stroke over there.\r\nWhat's a stroke, by the way?\r\nEva?\r\nThe nerves dying. Yes, the nerves are dead.\r\nAnd, the medical term for a stroke… what's the medical term for a stroke?\r\nNo procedure, I was gonna say TIA.\r\nThat's a transit ischemic attack, no.\r\nStroke. What's the medical term for a stroke?\r\nCerebrovascular accident.\r\nCerebro, vascular, Accident.\r\nThat's the, term for stroke.\r\nWhich is also abbreviated Okay.\r\nSorry.\r\nZVA.\r\nI was thinking of, my favorite store in the whole wide world. Oh my god.\r\nYeah, ZVA, I was thinking of,\r\nCVS, I love that store. My gosh, I… you don't understand, I, like…\r\nAfter class, I go hang out there. Before class, I'm usually there.\r\nI, easily, 6-7 times a day, I'm at CVS.\r\nUntil they kicked me out.\r\nSo, alright.\r\nEnough about my personal life.\r\nIf the right side of the brain were to have a stroke.\r\nEspecially in the frontal lobe. Listen, the frontal lobe is involved in controlling the skeletal muscles. The right side controls the left.\r\nAnd the left side of the brain controls the right. So if somebody would have a stroke on one side of the brain… I could tell you right now, when somebody does have a stroke, it's not just isolated to one lobe.\r\nIt's several parts of the brain that are affected, but if the front… if the right side suffered a stroke.\r\nThe effects are always The left side, you don't move the skeletal muscles.\r\nYou can't move the skeletal muscles, that's called paralysis.\r\nYou're paralyzed on the left side.\r\nAlright?\r\nAnd you also don't feel.\r\nOn the left side. So, how does a stroke feel? Well, how many people here have had, like, say, their foot fall asleep?\r\nYou can't move it, you can't feel it, and it feels numb. That's how your one side of the body entirely feels.\r\nIt will feel numb, and it's paralyzed.\r\nAnd this is something you just can't shake off.\r\nWhen your foot falls asleep, it's because you're compressing the, the nerve. So you just uncompress it, shake it, and it takes a few minutes until sensory, and you can move it. Sensory comes back, and motor comes back.\r\nWith a stroke, it doesn't work that. It doesn't… You can't shake it off.\r\nAlright.\r\nSo… In short, The nervous system is composed of the brain, the spinal cord, all these nerves.\r\nMajor function is that it's gonna sense. All these nerves are going to sense. Everything in the body is going to sense. There is sensory in every single part of the body, except for what?\r\nAaron.\r\nThat's right.\r\nAll the sensory is gonna enter the spinal cord from the back, it goes up to the thalamus. What was the function of the thalamus?\r\nBZ?\r\nCorrect. And the thalamus does change throughout life.\r\nIt's changes throughout life. Like, for example, has anyone here been around small children?\r\nLike, sometimes a small kid will try to get your attention, they try to get your attention, and you're like, okay, okay, what is it?\r\nAnd they tell you something that's just so non-relevant.\r\nBut… But… They thought it was important for them.\r\nOkay.\r\nSo, yeah, Karen?\r\nIt doesn't react differently?\r\nS- yes, you can, yes. All right.\r\nlike, like, for example, sometimes I, I call my parents and they tell my parents, I haven't had breakfast yet, alright?\r\nThey're like, is your thumbs ever going to develop?\r\nThat was not important.\r\nOkay, well, I'm just telling you, like.\r\nI'm gonna… I'm gonna have breakfast, and before I do, though, I am gonna turn on the faucet, so the water comes down, so I can start brushing my teeth.\r\nI thought that was important to tell, yeah. Can your taste buds change that sense? Yes, definitely. Yes.\r\nOkay? And they tend to go down.\r\nDo you like things.\r\nIt's been beautiful.\r\ndon't really sound problem. Like, like, I…\r\nWhen I was younger, I used to be able to drink pure molasses, okay? Like, it was nothing.\r\nI… now… Instead of drinking, like.\r\n4 liters of soda for breakfast.\r\nnow I have to cut it down to, like, 3. I just… just not as strong. When I have, like, cake and… cake and soda for breakfast.\r\nit, I noticed that as I'm getting older, I have to, like, cut it down.\r\nOkay, maybe I just won't talk about my personal life.\r\nSo, the, the nervous system…\r\nOh, there's a structure right over here called the ponds. It's a landmark, it's a big egg-shaped structure, and anyone… anyone know the function of this structure?\r\nof the ponds.\r\nWell, it's got a respiratory component, and it also allows you\r\nTo connect one side of your body with the other.\r\nLike, do you know why I put these markers up here?\r\nI actually work for this company, Expo.\r\nDo you know what I do?\r\nI take the caps, and I put them on the marker, like this.\r\nAlright? Like… The, the cap?\r\nand the marker come on the conveyor belt, and I take the cap, and I put it on the marker, just like this.\r\nThat's what I do at the Expo. My job is to, Take the cap.\r\nAnd place it on the marker. Austin, please pay attention. You take the cap, and you put it on the marker.\r\nAlright. Dude, they at least come in different colors?\r\nYeah, do you know what happened?\r\nI know… But you can get fired for doing this.\r\nSee that?\r\nwhat allows us to do it, what allows me to do… I don't want to brag, but what allows me to do this is…\r\nmy palms.\r\nBut the pons allows you to produce an action connecting both parts of your body.\r\nThe Pons allows you to produce an action, connecting both parts of your body. Like, for example, another thing that I can do is I could put\r\nA thread and a needle, in the eye of a needle.\r\nDo that?\r\nBecause I have, pons, intact pons and so forth, and there are certain parts of the brain that have individual functions. There's parts of the brains that allow us to, memorize what we read, what we… what was said to us. It allows us to, memorize.\r\nAlright? There are parts of the brain that allows us to, learn.\r\nRight? There are parts of the brain that allows us to all learn. Learning and developmental of the brain takes place at what age?\r\nAt what age?\r\nDo we lose that connection?\r\nIt's age 15.\r\n15, right?\r\n15th, what does that mean?\r\nOh, you can learn anything.\r\nYou can learn anything at any age.\r\nBut after age 15, Let's assume that you try to learn a language.\r\nAlright?\r\nCan you learn it? Yes, you can.\r\nBut, you're going to learn it with an accent.\r\nWhereas small children, since the brain hasn't developed yet.\r\nSince the brain hasn't developed yet, they can learn a language.\r\nAnd pick it up without an accent.\r\nWhereas adults, they can learn the language.\r\nBut when they do speak it, they're going to have an accent. Like, I learned how to speak a language.\r\nAfter age 15.\r\nI learned, Spanish after age 15.\r\nAnd, a lot of people can sense my accent.\r\nWhen I tell them, yo, hablo espanol, they can sense the accent.\r\nLike, so… But, what else do we want to say about this?\r\nBack over here, there's a, we were talking about,\r\nThat broccoli, Roman lettuce, that… the cauliflower. That cauliflower structure right over here, the cerebellum, what is that involved in? Balance and coordination.\r\nRight? Balance and coordination. Like, for example, on my way here.\r\nI made it to pass sometimes, right? Well, because the cops were pulling me over.\r\nTo walk backwards, a straight line, And touch my nose.\r\nWith my eyes closed?\r\nOkay?\r\nAnd I told them, you're testing mine several thousand people.\r\nYou're testing my cerebellum.\r\nAlright, we'll stop over here."
+        }
+      ],
+      "points": [
+        {
+          "id": 1,
+          "kept": true,
+          "point": "The nervous system is composed of the brain, spinal cord, cranial nerves, and spinal nerves.",
+          "excerpt": "The brain, the spinal cord. 12 pairs of cranial nerves. 31 pairs of spinal nerves. That's what's involved here.",
+          "source": "Pasted text",
+          "topic": "Nervous system organization",
+          "reason": "",
+          "category": ""
+        },
+        {
+          "id": 2,
+          "kept": true,
+          "point": "A neuron is the specialized cell of nervous tissue. It has a cell body and a long extension called an axon.",
+          "excerpt": "This type of cell is called a neuron. It's got a cell body and a long tail called an axon.",
+          "source": "Pasted text",
+          "topic": "Nervous tissue",
+          "reason": "",
+          "category": ""
+        },
+        {
+          "id": 3,
+          "kept": true,
+          "point": "The body has four categories of tissue cells: epithelial, connective tissue, muscle, and nervous tissue.",
+          "excerpt": "There are 4 categories of cells in the body. Epithelial cells, connective tissue, muscles, and nervous tissue.",
+          "source": "Pasted text",
+          "topic": "Nervous tissue",
+          "reason": "",
+          "category": ""
+        },
+        {
+          "id": 4,
+          "kept": true,
+          "point": "A nerve is a group of neurons. Neurons are not found alone but are organized into groups that form nerves.",
+          "excerpt": "A group of neurons called a nerve. Neurons are never found alone. It's always a group of them that produce a nerve.",
+          "source": "Pasted text",
+          "topic": "Nervous system organization",
+          "reason": "",
+          "category": ""
+        },
+        {
+          "id": 5,
+          "kept": true,
+          "point": "The cerebellum is a cauliflower-shaped structure located at the back of the brain. Its functions include balance and coordination.",
+          "excerpt": "In the back of the brain, right over here, is a cauliflower-shaped structure called a cerebellum... balance and coordination.",
+          "source": "Pasted text",
+          "topic": "Brain structures",
+          "reason": "",
+          "category": ""
+        },
+        {
+          "id": 6,
+          "kept": true,
+          "point": "There are 12 pairs of cranial nerves, with 12 on the right side and 12 on the left side, for 24 total.",
+          "excerpt": "There are 12 on each side... There's a total of 24, 24 cranial nerves.",
+          "source": "Pasted text",
+          "topic": "Nervous system organization",
+          "reason": "",
+          "category": ""
+        },
+        {
+          "id": 7,
+          "kept": true,
+          "point": "There are 31 pairs of spinal nerves, with 31 on the right side and 31 on the left side.",
+          "excerpt": "31. 31 pairs. 31 on the right side, 31 on the left side.",
+          "source": "Pasted text",
+          "topic": "Nervous system organization",
+          "reason": "",
+          "category": ""
+        },
+        {
+          "id": 8,
+          "kept": true,
+          "point": "The nervous system is symmetrical, with corresponding nerves on the right and left sides of the body.",
+          "excerpt": "The entire nervous system is symmetrical, just like the bones and the muscles... It's symmetrical.",
+          "source": "Pasted text",
+          "topic": "Nervous system organization",
+          "reason": "",
+          "category": ""
+        },
+        {
+          "id": 9,
+          "kept": true,
+          "point": "Sensory function involves detecting information from the environment and from inside the body. Environmental sensory information includes light, color, sound, smell, taste, touch, pain, temperature, pressure, pleasure, position, motion, and vibration. Internal sensory information includes sensations such as nausea, dizziness, weakness, tiredness, pain, and hunger.",
+          "excerpt": "There are two types of sensory. Environmental sensory that we can sense, and then internal sensory. Internal sensory would be like, I feel nauseous, I feel dizzy, I feel weak. I feel tired. I feel pain.",
+          "source": "Pasted text",
+          "topic": "Sensory function",
+          "reason": "",
+          "category": ""
+        },
+        {
+          "id": 10,
+          "kept": true,
+          "point": "Different sensory receptors and nerves detect different types of information. Light and color are detected through the eyes, sound through the ears, smell through the nose, and taste through the tongue. Touch and other sensations are detected through the skin. Taste is detected at one location, the tongue, although several nerves contribute.",
+          "excerpt": "There's one nerve in the body that picks up light and color. There's one nerve that picks up odor... there's several nerves that can pick up taste, because there's several of... but there's only one place in the body that can pick up taste, which is your tongue.",
+          "source": "Pasted text",
+          "topic": "Sensory function",
+          "reason": "",
+          "category": ""
+        },
+        {
+          "id": 11,
+          "kept": true,
+          "point": "Sensory information is carried by nerves from the skin and sensory organs toward the spinal cord. Sensory nerves can also gather information from internal organs, including the kidneys, heart, and lungs.",
+          "excerpt": "These nerves are gonna come back. They're gonna come in contact with the internal organs. They're gonna enter the spinal cord in the back.",
+          "source": "Pasted text",
+          "topic": "Sensory pathways",
+          "reason": "",
+          "category": ""
+        },
+        {
+          "id": 12,
+          "kept": true,
+          "point": "Sensory nerves enter the spinal cord from the back, travel upward, and cross from one side to the other at the medulla oblongata.",
+          "excerpt": "The sensory nerves enter the spinal cord on one side, They run up. At the medulla oblongata, they cross over from the right side to the left side, and from the left side to the right side.",
+          "source": "Pasted text",
+          "topic": "Sensory pathways",
+          "reason": "",
+          "category": ""
+        },
+        {
+          "id": 13,
+          "kept": true,
+          "point": "After sensory information crosses at the medulla oblongata, a second nerve carries the information to the thalamus.",
+          "excerpt": "And then, a second nerve is going to sense, pick up that sensory. Relay it to a part of the brain called the thalamus.",
+          "source": "Pasted text",
+          "topic": "Sensory pathways",
+          "reason": "",
+          "category": ""
+        },
+        {
+          "id": 14,
+          "kept": true,
+          "point": "The thalamus receives and sorts sensory information, determining which information is important and should receive attention.",
+          "excerpt": "The function of the thalamus is to decipher all the sensory. It's gonna determine which sensory is important or not.",
+          "source": "Pasted text",
+          "topic": "Brain structures",
+          "reason": "",
+          "category": ""
+        },
+        {
+          "id": 15,
+          "kept": true,
+          "point": "Sensory information considered important by the thalamus is relayed to the cortex for further processing.",
+          "excerpt": "The sensory that is important, it's relayed up to the cortex.",
+          "source": "Pasted text",
+          "topic": "Sensory pathways",
+          "reason": "",
+          "category": ""
+        },
+        {
+          "id": 16,
+          "kept": true,
+          "point": "Damage anywhere along a sensory pathway can prevent a person from receiving that sensory information. For example, blindness can result from damage to the eye, the optic nerve, or the occipital lobe.",
+          "excerpt": "It could be damaged on the eye, retinal damage. It could be damage on the nerve, it could be a stroke in the occipital lobe. Any part of the track is affected. The bottom line is, the person would not be able to see.",
+          "source": "Pasted text",
+          "topic": "Sensory pathways",
+          "reason": "",
+          "category": ""
+        },
+        {
+          "id": 17,
+          "kept": true,
+          "point": "Sensory information can become a stimulus for addiction. Examples discussed include alcohol, gambling, caffeine, nicotine, heroin, cocaine, fentanyl, and cell phones.",
+          "excerpt": "Anything that stimulates your sensory is going to be... can lead to addiction. Everything from bright light. Let's all admit it, cell phones?",
+          "source": "Pasted text",
+          "topic": "Sensory function and addiction",
+          "reason": "",
+          "category": ""
+        },
+        {
+          "id": 18,
+          "kept": true,
+          "point": "Referred pain occurs when one nerve connects to multiple areas of the body, making it difficult for the brain to identify the precise location of the problem.",
+          "excerpt": "That's called referred pain. And it happens because... One nerve touches several different parts of the body, and the brain cannot decipher. The brain cannot pinpoint what exactly is the problem.",
+          "source": "Pasted text",
+          "topic": "Referred pain",
+          "reason": "",
+          "category": ""
+        },
+        {
+          "id": 19,
+          "kept": true,
+          "point": "Referred pain can cause an internal organ problem to be perceived as pain in another body area. Examples include heart problems causing shoulder pain and gallbladder problems causing right shoulder pain.",
+          "excerpt": "Let's assume that someone is having a heart attack... The nerve that's touching the skin is also touching the heart... Is it the left shoulder? Or is it the heart? I don't know. That's called referred pain. Same thing with the gallbladder. People that have gallstones, they usually feel it. My right shoulder hurts.",
+          "source": "Pasted text",
+          "topic": "Referred pain",
+          "reason": "",
+          "category": ""
+        },
+        {
+          "id": 20,
+          "kept": true,
+          "point": "The nervous system has three general functions: sensing information, processing that information, and producing a response.",
+          "excerpt": "Once we've gotten the sense... once we've processed the sensory. That's one function of the nervous system, is that we're... we sense. And what are we gonna do with that sensory? We're gonna process it. So there's a process. Process mechanism that's going on. And then, we are going to respond.",
+          "source": "Pasted text",
+          "topic": "Nervous system functions",
+          "reason": "",
+          "category": ""
+        },
+        {
+          "id": 21,
+          "kept": true,
+          "point": "A motor response originates in the frontal lobe. The motor nerve bypasses the thalamus, travels downward, and crosses to the opposite side at the medulla oblongata.",
+          "excerpt": "Responding comes out the frontal lobe over here. The nerve is gonna bypass... bypass the thalamus... That nerve is gonna come down, it also crosses over.",
+          "source": "Pasted text",
+          "topic": "Motor pathways",
+          "reason": "",
+          "category": ""
+        },
+        {
+          "id": 22,
+          "kept": true,
+          "point": "Motor nerves exit the spinal cord from the front and travel toward skeletal muscles to produce a response.",
+          "excerpt": "Gonna run down, come out of the spinal cord in the front... And these nerves are gonna go to the skeletal muscles.",
+          "source": "Pasted text",
+          "topic": "Motor pathways",
+          "reason": "",
+          "category": ""
+        },
+        {
+          "id": 23,
+          "kept": true,
+          "point": "Skeletal muscles are the structures that carry out voluntary motor responses. The nervous system uses skeletal muscles to produce movement.",
+          "excerpt": "The only thing that's gonna listen to us and move are the skeletal muscles. That's it.",
+          "source": "Pasted text",
+          "topic": "Motor function",
+          "reason": "",
+          "category": ""
+        },
+        {
+          "id": 24,
+          "kept": true,
+          "point": "The right side of the brain controls skeletal muscles on the left side of the body, and the left side of the brain controls skeletal muscles on the right side, because motor nerves cross over.",
+          "excerpt": "The right side controls the left side. The left side controls the right side, because the nerves do cross over.",
+          "source": "Pasted text",
+          "topic": "Motor pathways",
+          "reason": "",
+          "category": ""
+        },
+        {
+          "id": 25,
+          "kept": true,
+          "point": "A plexus is a network formed when nerves coming out of the spinal cord cross and connect with other nerves before traveling to skeletal muscles.",
+          "excerpt": "And when the nerve is coming out of the spinal cord. It's gonna criss-cross with another nerve. With other nerves... This is called... where they're crossing over, it's called a plexus.",
+          "source": "Pasted text",
+          "topic": "Nerve plexuses",
+          "reason": "",
+          "category": ""
+        },
+        {
+          "id": 26,
+          "kept": true,
+          "point": "The lecture identifies the cervical plexus, brachial plexus, and lumbar plexus as nerve plexuses.",
+          "excerpt": "There's a plexus up here, called the cervical and brachial plexus, then you have another plexus down here. Which is called the lumbar plexus.",
+          "source": "Pasted text",
+          "topic": "Nerve plexuses",
+          "reason": "",
+          "category": ""
+        },
+        {
+          "id": 27,
+          "kept": true,
+          "point": "The brain influences the heart, smooth muscles, and glands through the autonomic nervous system. These structures are not under direct conscious control.",
+          "excerpt": "The brain is going to influence the heart, the smooth muscles in the body, and the glands by a system called the autonomic nervous system.",
+          "source": "Pasted text",
+          "topic": "Autonomic nervous system",
+          "reason": "",
+          "category": ""
+        },
+        {
+          "id": 28,
+          "kept": true,
+          "point": "The autonomic nervous system operates automatically and does not require conscious control.",
+          "excerpt": "This is called the autonomic nervous system. It's automatic, you can't... you don't have conscious control over it.",
+          "source": "Pasted text",
+          "topic": "Autonomic nervous system",
+          "reason": "",
+          "category": ""
+        },
+        {
+          "id": 29,
+          "kept": true,
+          "point": "The sympathetic nervous system originates from spinal nerve levels T1 to L1 and increases heart activity.",
+          "excerpt": "The sympathetics and the nerves that are carrying the sympathetics are from, T1 to L1... These are going to increase your heart.",
+          "source": "Pasted text",
+          "topic": "Sympathetic nervous system",
+          "reason": "",
+          "category": ""
+        },
+        {
+          "id": 30,
+          "kept": true,
+          "point": "The sympathetic nervous system is associated with the fight-or-flight response and prepares the body for situations requiring increased activity.",
+          "excerpt": "The flight... flight. Like, buddy? Flight or fight, that's right, to fight or flight response. Correct. Like, for example, it could make your heart raise.",
+          "source": "Pasted text",
+          "topic": "Sympathetic nervous system",
+          "reason": "",
+          "category": ""
+        },
+        {
+          "id": 31,
+          "kept": true,
+          "point": "The parasympathetic nervous system works opposite to the sympathetic nervous system. It decreases heart rate and increases digestive activity.",
+          "excerpt": "The parasympathetic is gonna slow down the heart... The parasympathetics also increase your digestive system.",
+          "source": "Pasted text",
+          "topic": "Parasympathetic nervous system",
+          "reason": "",
+          "category": ""
+        },
+        {
+          "id": 32,
+          "kept": true,
+          "point": "The parasympathetic nervous system is associated with resting and digesting. It becomes active during rest and sleep, when heart rate decreases and digestion continues.",
+          "excerpt": "The parasympathetic is described as the part of the nervous system that's going to kick in... when you are resting and digesting.",
+          "source": "Pasted text",
+          "topic": "Parasympathetic nervous system",
+          "reason": "",
+          "category": ""
+        },
+        {
+          "id": 33,
+          "kept": true,
+          "point": "Cranial nerve number 10 is the vagus nerve. It carries parasympathetic signals to organs on both sides of the body.",
+          "excerpt": "It's gonna be cranial nerve number 10. Number 10, that's carrying the parasympathetics. It's called the vagus nerve.",
+          "source": "Pasted text",
+          "topic": "Parasympathetic nervous system",
+          "reason": "",
+          "category": ""
+        },
+        {
+          "id": 34,
+          "kept": true,
+          "point": "Most body structures have sensory capability. Hair and nails are the two exceptions identified in the lecture because they do not have sensory capability.",
+          "excerpt": "The only two things in the body that do not have sensory are your hair and your nails. Those are the only two things in the body that do not have sensory.",
+          "source": "Pasted text",
+          "topic": "Sensory function",
+          "reason": "",
+          "category": ""
+        },
+        {
+          "id": 35,
+          "kept": true,
+          "point": "The medulla oblongata is involved in the crossing of sensory and motor nerves and has a respiratory function.",
+          "excerpt": "The nerves are criss-crossing there. What's another function of the medulla oblongata? Yes, breathing. It's got a breathing component.",
+          "source": "Pasted text",
+          "topic": "Brain structures",
+          "reason": "",
+          "category": ""
+        },
+        {
+          "id": 36,
+          "kept": true,
+          "point": "A stroke is medically called a cerebrovascular accident (CVA).",
+          "excerpt": "Cerebrovascular accident. Cerebro, vascular, Accident. That's the term for stroke.",
+          "source": "Pasted text",
+          "topic": "Stroke",
+          "reason": "",
+          "category": ""
+        },
+        {
+          "id": 37,
+          "kept": true,
+          "point": "A stroke affecting the right side of the brain can cause paralysis and loss of sensation on the left side of the body. A stroke affecting the left side can cause these problems on the right side.",
+          "excerpt": "If the right side suffered a stroke... The effects are always the left side, you don't move the skeletal muscles... You're paralyzed on the left side. And you also don't feel on the left side.",
+          "source": "Pasted text",
+          "topic": "Stroke",
+          "reason": "",
+          "category": ""
+        },
+        {
+          "id": 38,
+          "kept": true,
+          "point": "Stroke-related paralysis and sensory loss are different from temporary numbness caused by compressing a nerve. With temporary compression, releasing the pressure can allow sensation and movement to return; stroke-related deficits cannot simply be shaken off.",
+          "excerpt": "When your foot falls asleep, it's because you're compressing the nerve. So you just uncompress it, shake it, and it takes a few minutes until sensory, and you can move it... With a stroke, it doesn't work that. You can't shake it off.",
+          "source": "Pasted text",
+          "topic": "Stroke",
+          "reason": "",
+          "category": ""
+        },
+        {
+          "id": 39,
+          "kept": true,
+          "point": "The pons is an egg-shaped structure in the brainstem located above the medulla oblongata. It has a respiratory component and helps coordinate actions connecting both sides of the body.",
+          "excerpt": "The pons... it's got a respiratory component, and it also allows you to connect one side of your body with the other.",
+          "source": "Pasted text",
+          "topic": "Brain structures",
+          "reason": "",
+          "category": ""
+        },
+        {
+          "id": 40,
+          "kept": true,
+          "point": "The lecture identifies age 15 as an important point in brain development and language learning. Children whose brains have not fully developed can acquire a language without an accent more easily, whereas people learning a language after age 15 may speak with an accent.",
+          "excerpt": "It's age 15... Since the brain hasn't developed yet, they can learn a language and pick it up without an accent. Whereas adults, they can learn the language. But when they do speak it, they're going to have an accent.",
+          "source": "Pasted text",
+          "topic": "Brain development and learning",
+          "reason": "",
+          "category": ""
+        },
+        {
+          "id": 41,
+          "kept": false,
+          "point": "",
+          "excerpt": "This Wednesday is our practical exam on the muscles. The way that it's presented is... starts at 6 o'clock. Everyone gets an answer sheet. There's 80 questions... ID the muscle, action or function, insertion, or origin.",
+          "source": "Pasted text",
+          "topic": "",
+          "reason": "Practical exam scheduling, station format, answer sheets, and question administration are course logistics rather than nervous system study content.",
+          "category": "logistics"
+        },
+        {
+          "id": 42,
+          "kept": false,
+          "point": "",
+          "excerpt": "There's no review for the practical exam, because I gave a review sheet. The muscles come from the review sheet... there's only a list of muscles that I gave you that I want you to know for the origin and insertion.",
+          "source": "Pasted text",
+          "topic": "",
+          "reason": "Instructions about the muscle practical exam's review sheet and which muscles require origin and insertion memorization.",
+          "category": "logistics"
+        },
+        {
+          "id": 43,
+          "kept": false,
+          "point": "",
+          "excerpt": "All right, so... This Wednesday... Everyone gets an answer sheet. We need to write clearly. Right? We need to write clearly.",
+          "source": "Pasted text",
+          "topic": "",
+          "reason": "Repeated instructions and introductory filler.",
+          "category": "filler"
+        },
+        {
+          "id": 44,
+          "kept": false,
+          "point": "",
+          "excerpt": "How many people here have eaten cauliflower? Raise your hand. What do you mean, maybe? Excuse me now.",
+          "source": "Pasted text",
+          "topic": "",
+          "reason": "Classroom interaction and humor unrelated to the anatomical function of the cerebellum.",
+          "category": "tangent"
+        },
+        {
+          "id": 45,
+          "kept": false,
+          "point": "",
+          "excerpt": "I was in an elevator one time during an earthquake... I was asleep, and I was having the best sleep of my life... until the earthquake woke me up.",
+          "source": "Pasted text",
+          "topic": "",
+          "reason": "Personal earthquake anecdotes used to illustrate vibration, not additional course concepts.",
+          "category": "tangent"
+        },
+        {
+          "id": 46,
+          "kept": false,
+          "point": "",
+          "excerpt": "I had a friend that got lost in a supermarket. And he text messaged me. He's telling me that he's lost in the supermarket, and I try to send them good vibes through the text message. It didn't work.",
+          "source": "Pasted text",
+          "topic": "",
+          "reason": "Personal humorous anecdote unrelated to examinable sensory concepts.",
+          "category": "tangent"
+        },
+        {
+          "id": 47,
+          "kept": false,
+          "point": "",
+          "excerpt": "Somebody's using their cell phone... If anyone needs to use their cell phone, you may do so, but just outside the classroom.",
+          "source": "Pasted text",
+          "topic": "",
+          "reason": "Classroom behavior and cell phone policy.",
+          "category": "logistics"
+        },
+        {
+          "id": 48,
+          "kept": false,
+          "point": "",
+          "excerpt": "One time, they served this bowl of soup, and I wanted to taste it without anyone noticing, so I put my fingers in there, and I couldn't taste it with my fingers.",
+          "source": "Pasted text",
+          "topic": "",
+          "reason": "Personal anecdote illustrating taste location; the relevant anatomical concept is already kept.",
+          "category": "tangent"
+        },
+        {
+          "id": 49,
+          "kept": false,
+          "point": "",
+          "excerpt": "I know I dealt with a lot of people who lost the ability to taste after getting COVID. They said everything tastes like Domino's Pizza. Cardboard box.",
+          "source": "Pasted text",
+          "topic": "",
+          "reason": "Anecdotal example of altered taste rather than a distinct examinable concept.",
+          "category": "tangent"
+        },
+        {
+          "id": 50,
+          "kept": false,
+          "point": "",
+          "excerpt": "How many people are paying attention to the curvature on the roads? How many people are memorizing the numbers on mailboxes? How many people are counting the tiles on the ceiling?",
+          "source": "Pasted text",
+          "topic": "",
+          "reason": "Illustrations of selective attention that repeat the thalamus concept without introducing new information.",
+          "category": "tangent"
+        },
+        {
+          "id": 51,
+          "kept": false,
+          "point": "",
+          "excerpt": "One time, I had a check engine light... We replaced the engine, transmission, and struts... The real problem was the brake light.",
+          "source": "Pasted text",
+          "topic": "",
+          "reason": "Personal car repair anecdote used as a humorous analogy for referred pain.",
+          "category": "tangent"
+        },
+        {
+          "id": 52,
+          "kept": false,
+          "point": "",
+          "excerpt": "A hawk can see a mouse in the field from a mile away... I have a friend of mine who can smell a person from 4 miles away. He's an elephant.",
+          "source": "Pasted text",
+          "topic": "",
+          "reason": "Humorous comparisons about animal sensory abilities that are not developed as course concepts.",
+          "category": "tangent"
+        },
+        {
+          "id": 53,
+          "kept": false,
+          "point": "",
+          "excerpt": "The other day, I was cooking roadkill. I found some raccoons that were hit...",
+          "source": "Pasted text",
+          "topic": "",
+          "reason": "Personal story unrelated to the function of glands.",
+          "category": "tangent"
+        },
+        {
+          "id": 54,
+          "kept": false,
+          "point": "",
+          "excerpt": "When I was growing up... I had a lot of people influence me. It could be a good influence, it could be a bad influence.",
+          "source": "Pasted text",
+          "topic": "",
+          "reason": "Personal discussion used to introduce the meaning of influence, not additional nervous system content.",
+          "category": "tangent"
+        },
+        {
+          "id": 55,
+          "kept": false,
+          "point": "",
+          "excerpt": "White coat syndrome... people associate that with bad news or terminal news. You got cancer and so forth.",
+          "source": "Pasted text",
+          "topic": "",
+          "reason": "Illustrative discussion of anxiety and increased heart rate. The relevant autonomic influence on the heart is already kept.",
+          "category": "tangent"
+        },
+        {
+          "id": 56,
+          "kept": false,
+          "point": "",
+          "excerpt": "That's why I always go to sleep on a full stomach. Beautiful summer... Maybe I'm just not gonna talk about my personal life anymore.",
+          "source": "Pasted text",
+          "topic": "",
+          "reason": "Personal comments and humor unrelated to the mechanism of parasympathetic activity.",
+          "category": "tangent"
+        },
+        {
+          "id": 57,
+          "kept": false,
+          "point": "",
+          "excerpt": "I easily, 6-7 times a day, I'm at CVS. Until they kicked me out.",
+          "source": "Pasted text",
+          "topic": "",
+          "reason": "Personal joke unrelated to the medical terminology for stroke.",
+          "category": "tangent"
+        },
+        {
+          "id": 58,
+          "kept": false,
+          "point": "",
+          "excerpt": "I actually work for this company, Expo. I take the caps, and I put them on the marker... You can get fired for doing this.",
+          "source": "Pasted text",
+          "topic": "",
+          "reason": "Personal humorous story illustrating coordination, not additional information about the pons.",
+          "category": "tangent"
+        },
+        {
+          "id": 59,
+          "kept": false,
+          "point": "",
+          "excerpt": "I made it to pass sometimes, right? Well, because the cops were pulling me over. To walk backwards, a straight line, and touch my nose with my eyes closed.",
+          "source": "Pasted text",
+          "topic": "",
+          "reason": "Personal anecdote about a roadside sobriety test used to illustrate cerebellar balance and coordination.",
+          "category": "tangent"
+        },
+        {
+          "id": 60,
+          "kept": false,
+          "point": "",
+          "excerpt": "The thalamus... determines which sensory is important or not. The sensory that is important, it's relayed up to the cortex.",
+          "source": "Pasted text",
+          "topic": "",
+          "reason": "The thalamus's role in sorting sensory information and relaying important information to the cortex is already covered in kept points 14 and 15.",
+          "category": "duplicate"
+        },
+        {
+          "id": 61,
+          "kept": false,
+          "point": "",
+          "excerpt": "The right side of the brain controls the left side of the body. The left side controls the right side.",
+          "source": "Pasted text",
+          "topic": "",
+          "reason": "The contralateral motor control relationship is already covered in kept point 24.",
+          "category": "duplicate"
+        },
+        {
+          "id": 62,
+          "kept": false,
+          "point": "",
+          "excerpt": "The only thing that's going to carry out that motor response are the skeletal muscles. That's it.",
+          "source": "Pasted text",
+          "topic": "",
+          "reason": "The role of skeletal muscles in motor responses is already covered in kept point 23.",
+          "category": "duplicate"
+        },
+        {
+          "id": 63,
+          "kept": false,
+          "point": "",
+          "excerpt": "The nerves do cross over from one side to the other at the medulla oblongata.",
+          "source": "Pasted text",
+          "topic": "",
+          "reason": "Sensory and motor nerve crossing at the medulla oblongata is already covered in kept points 12 and 21.",
+          "category": "duplicate"
+        },
+        {
+          "id": 64,
+          "kept": false,
+          "point": "",
+          "excerpt": "The only two things in the body that do not have sensory are your hair and your nails.",
+          "source": "Pasted text",
+          "topic": "",
+          "reason": "The lack of sensory capability in hair and nails is already covered in kept point 34.",
+          "category": "duplicate"
+        },
+        {
+          "id": 65,
+          "kept": false,
+          "point": "",
+          "excerpt": "The parasympathetics are going to work opposite to the sympathetics. The sympathetics are going to increase the heart. What are the parasympathetics going to do? Decrease it.",
+          "source": "Pasted text",
+          "topic": "",
+          "reason": "The opposing effects of the sympathetic and parasympathetic systems are already covered in kept points 29 and 31.",
+          "category": "duplicate"
+        },
+        {
+          "id": 66,
+          "kept": false,
+          "point": "",
+          "excerpt": "The right side suffered a stroke... You're paralyzed on the left side. And you also don't feel on the left side.",
+          "source": "Pasted text",
+          "topic": "",
+          "reason": "The opposite-side paralysis and sensory loss associated with a stroke are already covered in kept point 37.",
+          "category": "duplicate"
+        },
+        {
+          "id": 67,
+          "kept": false,
+          "point": "",
+          "excerpt": "The cerebellum... balance and coordination.",
+          "source": "Pasted text",
+          "topic": "",
+          "reason": "The cerebellum's location and function are already covered in kept point 5.",
+          "category": "duplicate"
+        },
+        {
+          "id": 68,
+          "kept": false,
+          "point": "",
+          "excerpt": "There's a part of the brain called the thalamus... The function of the thalamus is to collect all the sensory that we gather.",
+          "source": "Pasted text",
+          "topic": "",
+          "reason": "Repeated explanation of the thalamus's sensory filtering function, already covered in kept point 14.",
+          "category": "duplicate"
+        },
+        {
+          "id": 69,
+          "kept": false,
+          "point": "",
+          "excerpt": "All right, so... Any questions? Yeah. Right. Okay. So... Alright. Well... Okay.",
+          "source": "Pasted text",
+          "topic": "",
+          "reason": "Scattered conversational transitions, pauses, repeated acknowledgments, and classroom filler without substantive course content.",
+          "category": "filler"
+        }
+      ],
+      "questions": [
+        {
+          "id": 1,
+          "kind": "mc",
+          "prompt": "Which structure is the specialized cell of nervous tissue?",
+          "choices": [
+            "Connective tissue cell",
+            "Neuron",
+            "Epithelial cell",
+            "Skeletal muscle cell"
+          ],
+          "answer": "Neuron",
+          "explanation": "A neuron is the specialized cell of nervous tissue. It contains a cell body and an axon.",
+          "topic": "Nervous tissue",
+          "times_seen": 2,
+          "times_correct": 1,
+          "accepted": []
+        },
+        {
+          "id": 2,
+          "kind": "mc",
+          "prompt": "What is the primary difference between a neuron and a nerve?",
+          "choices": [
+            "A neuron is a muscle, while a nerve is connective tissue.",
+            "A neuron is a group of nerves, while a nerve is one neuron.",
+            "A neuron is an organ, while a nerve is a single cell.",
+            "A neuron is a cell, while a nerve is a group of neurons."
+          ],
+          "answer": "A neuron is a cell, while a nerve is a group of neurons.",
+          "explanation": "A neuron is an individual specialized nervous tissue cell. A nerve consists of a group of neurons organized together.",
+          "topic": "Nervous tissue",
+          "times_seen": 0,
+          "times_correct": 0,
+          "accepted": []
+        },
+        {
+          "id": 3,
+          "kind": "fill",
+          "prompt": "The long extension that projects from a neuron's cell body is called the ____.",
+          "choices": [],
+          "answer": "axon",
+          "explanation": "The axon is the long extension of a neuron. It is one of the defining structural components of the cell.",
+          "topic": "Nervous tissue",
+          "times_seen": 0,
+          "times_correct": 0,
+          "accepted": [
+            "axon"
+          ]
+        },
+        {
+          "id": 4,
+          "kind": "mc",
+          "prompt": "How many pairs of cranial nerves and spinal nerves are present in the body?",
+          "choices": [
+            "12 cranial pairs and 24 spinal pairs",
+            "12 cranial pairs and 31 spinal pairs",
+            "24 cranial pairs and 31 spinal pairs",
+            "31 cranial pairs and 12 spinal pairs"
+          ],
+          "answer": "12 cranial pairs and 31 spinal pairs",
+          "explanation": "There are 12 pairs of cranial nerves and 31 pairs of spinal nerves. Each pair has a nerve on the right and left sides.",
+          "topic": "Nervous system organization",
+          "times_seen": 0,
+          "times_correct": 0,
+          "accepted": []
+        },
+        {
+          "id": 5,
+          "kind": "fill",
+          "prompt": "The brain, spinal cord, cranial nerves, and spinal nerves make up the ____.",
+          "choices": [],
+          "answer": "nervous system",
+          "explanation": "These structures collectively make up the nervous system, which is responsible for sensing, processing, and responding to information.",
+          "topic": "Nervous system organization",
+          "times_seen": 0,
+          "times_correct": 0,
+          "accepted": [
+            "nervous system"
+          ]
+        },
+        {
+          "id": 6,
+          "kind": "mc",
+          "prompt": "Which brain structure is primarily responsible for balance and coordination?",
+          "choices": [
+            "Cerebellum",
+            "Medulla oblongata",
+            "Frontal lobe",
+            "Thalamus"
+          ],
+          "answer": "Cerebellum",
+          "explanation": "The cerebellum is located at the back of the brain and is involved in balance and coordination.",
+          "topic": "Brain structures",
+          "times_seen": 0,
+          "times_correct": 0,
+          "accepted": []
+        },
+        {
+          "id": 7,
+          "kind": "mc",
+          "prompt": "Which sequence correctly describes the sensory pathway discussed in class?",
+          "choices": [
+            "Sensory nerves enter the front of the spinal cord, cross at the thalamus, and relay information to the cerebellum.",
+            "Sensory nerves enter the back of the spinal cord, cross at the medulla oblongata, and relay information to the thalamus.",
+            "Sensory nerves enter the front of the spinal cord, cross at the cerebellum, and relay information to the medulla oblongata.",
+            "Sensory nerves enter the back of the spinal cord, cross at the cortex, and relay information to the pons."
+          ],
+          "answer": "Sensory nerves enter the back of the spinal cord, cross at the medulla oblongata, and relay information to the thalamus.",
+          "explanation": "Sensory nerves enter the spinal cord from the back and travel upward. They cross at the medulla oblongata before a second nerve relays the information to the thalamus.",
+          "topic": "Sensory pathways",
+          "times_seen": 0,
+          "times_correct": 0,
+          "accepted": []
+        },
+        {
+          "id": 8,
+          "kind": "fill",
+          "prompt": "Sensory nerves cross from one side of the body to the other at the ____.",
+          "choices": [],
+          "answer": "medulla oblongata",
+          "explanation": "The medulla oblongata is the crossing point described for sensory pathways. Nerves from the right cross to the left, and nerves from the left cross to the right.",
+          "topic": "Sensory pathways",
+          "times_seen": 0,
+          "times_correct": 0,
+          "accepted": [
+            "medulla oblongata",
+            "medulla"
+          ]
+        },
+        {
+          "id": 9,
+          "kind": "mc",
+          "prompt": "What is the primary function of the thalamus in the sensory pathway?",
+          "choices": [
+            "Sort sensory information and determine what is important.",
+            "Produce voluntary movement in skeletal muscles.",
+            "Control balance and coordination.",
+            "Connect the spinal nerves to the muscles."
+          ],
+          "answer": "Sort sensory information and determine what is important.",
+          "explanation": "The thalamus receives sensory information and filters it based on importance. Important sensory information is then relayed to the cortex.",
+          "topic": "Brain structures",
+          "times_seen": 1,
+          "times_correct": 0,
+          "accepted": []
+        },
+        {
+          "id": 10,
+          "kind": "fill",
+          "prompt": "The part of the brain that receives important sensory information after it is processed by the thalamus is the ____.",
+          "choices": [],
+          "answer": "cortex",
+          "explanation": "The thalamus filters sensory information and relays the important information to the cortex for further processing.",
+          "topic": "Sensory pathways",
+          "times_seen": 0,
+          "times_correct": 0,
+          "accepted": [
+            "cortex",
+            "cerebral cortex"
+          ]
+        },
+        {
+          "id": 11,
+          "kind": "mc",
+          "prompt": "A person loses the ability to see following damage to the optic nerve. Which explanation best describes why this happens?",
+          "choices": [
+            "The thalamus can no longer produce motor responses.",
+            "The cerebellum can no longer coordinate the eye muscles.",
+            "The spinal nerves can no longer control the sensory organs.",
+            "Damage anywhere along the sensory pathway can interrupt the information reaching the brain."
+          ],
+          "answer": "Damage anywhere along the sensory pathway can interrupt the information reaching the brain.",
+          "explanation": "Sensory information must travel through an intact pathway to reach the brain. Damage to the eye, sensory nerve, or relevant brain region can prevent the person from receiving that information.",
+          "topic": "Sensory pathways",
+          "times_seen": 1,
+          "times_correct": 0,
+          "accepted": []
+        },
+        {
+          "id": 12,
+          "kind": "mc",
+          "prompt": "A patient experiences shoulder pain during a heart attack even though the problem originates in the heart. What explains this?",
+          "choices": [
+            "Sensory loss caused by damage to the spinal cord.",
+            "Increased digestive activity caused by the parasympathetic system.",
+            "Motor paralysis caused by damage to the cerebellum.",
+            "Referred pain caused by a nerve connecting multiple body areas."
+          ],
+          "answer": "Referred pain caused by a nerve connecting multiple body areas.",
+          "explanation": "Referred pain occurs when one nerve connects multiple areas of the body. The brain has difficulty identifying the exact source of the pain, so an internal organ problem may be perceived elsewhere.",
+          "topic": "Referred pain",
+          "times_seen": 0,
+          "times_correct": 0,
+          "accepted": []
+        },
+        {
+          "id": 13,
+          "kind": "fill",
+          "prompt": "Pain perceived in a different body area from the actual source of the problem is called ____.",
+          "choices": [],
+          "answer": "referred pain",
+          "explanation": "Referred pain happens when a nerve connects multiple body areas, making it difficult for the brain to pinpoint the actual source of the problem.",
+          "topic": "Referred pain",
+          "times_seen": 1,
+          "times_correct": 1,
+          "accepted": [
+            "referred pain"
+          ]
+        },
+        {
+          "id": 14,
+          "kind": "mc",
+          "prompt": "Which sequence correctly represents the three general functions of the nervous system?",
+          "choices": [
+            "Respond, sense, process.",
+            "Sense, process, respond.",
+            "Sense, respond, process.",
+            "Process, respond, sense."
+          ],
+          "answer": "Sense, process, respond.",
+          "explanation": "The nervous system first detects sensory information, then processes it, and finally produces a response.",
+          "topic": "Nervous system functions",
+          "times_seen": 1,
+          "times_correct": 0,
+          "accepted": []
+        },
+        {
+          "id": 15,
+          "kind": "mc",
+          "prompt": "Which structure carries out the motor response that produces voluntary body movement?",
+          "choices": [
+            "Skeletal muscles",
+            "Glands",
+            "Epithelial cells",
+            "Smooth muscles"
+          ],
+          "answer": "Skeletal muscles",
+          "explanation": "The lecture identifies skeletal muscles as the structures that carry out motor responses. They receive signals from motor nerves and produce movement.",
+          "topic": "Motor pathways",
+          "times_seen": 0,
+          "times_correct": 0,
+          "accepted": []
+        },
+        {
+          "id": 16,
+          "kind": "fill",
+          "prompt": "A network formed when nerves cross and connect with other nerves as they leave the spinal cord is called a ____.",
+          "choices": [],
+          "answer": "plexus",
+          "explanation": "A plexus is a network of interconnected nerves. The lecture identifies the cervical, brachial, and lumbar plexuses.",
+          "topic": "Nerve plexuses",
+          "times_seen": 0,
+          "times_correct": 0,
+          "accepted": [
+            "plexus",
+            "nerve plexus"
+          ]
+        },
+        {
+          "id": 17,
+          "kind": "mc",
+          "prompt": "If the right side of the brain suffers a stroke affecting motor pathways, which side of the body is most likely to experience paralysis?",
+          "choices": [
+            "Right side",
+            "Left side",
+            "Both sides equally",
+            "Neither side"
+          ],
+          "answer": "Left side",
+          "explanation": "Motor nerves cross at the medulla oblongata. Therefore, the right side of the brain controls skeletal muscles on the left side of the body.",
+          "topic": "Motor pathways",
+          "times_seen": 1,
+          "times_correct": 1,
+          "accepted": []
+        },
+        {
+          "id": 18,
+          "kind": "mc",
+          "prompt": "Which statement best describes the relationship between the sympathetic and parasympathetic nervous systems?",
+          "choices": [
+            "They both increase heart rate and digestive activity.",
+            "They operate independently without influencing the same organs.",
+            "They generally produce opposite effects on organs.",
+            "They both control voluntary skeletal muscle movement."
+          ],
+          "answer": "They generally produce opposite effects on organs.",
+          "explanation": "The sympathetic system generally increases heart activity, while the parasympathetic system slows the heart and increases digestive activity.",
+          "topic": "Sympathetic nervous system",
+          "times_seen": 0,
+          "times_correct": 0,
+          "accepted": []
+        },
+        {
+          "id": 19,
+          "kind": "mc",
+          "prompt": "A person is resting and digesting after a meal. Which nervous system division is primarily associated with this state?",
+          "choices": [
+            "Somatic motor nervous system",
+            "Sympathetic nervous system",
+            "Parasympathetic nervous system",
+            "Sensory nervous system"
+          ],
+          "answer": "Parasympathetic nervous system",
+          "explanation": "The parasympathetic nervous system is associated with resting and digesting. It slows heart rate and increases digestive activity.",
+          "topic": "Parasympathetic nervous system",
+          "times_seen": 0,
+          "times_correct": 0,
+          "accepted": []
+        },
+        {
+          "id": 20,
+          "kind": "mc",
+          "prompt": "Which cranial nerve carries parasympathetic signals to organs throughout the body?",
+          "choices": [
+            "Cranial nerve VII, the facial nerve",
+            "Cranial nerve V, the trigeminal nerve",
+            "Cranial nerve X, the vagus nerve",
+            "Cranial nerve II, the optic nerve"
+          ],
+          "answer": "Cranial nerve X, the vagus nerve",
+          "explanation": "The vagus nerve is cranial nerve number 10. The lecture identifies it as carrying parasympathetic signals to the organs.",
+          "topic": "Parasympathetic nervous system",
+          "times_seen": 1,
+          "times_correct": 1,
+          "accepted": []
+        },
+        {
+          "id": 21,
+          "kind": "fill",
+          "prompt": "The medical term for a stroke is ____.",
+          "choices": [],
+          "answer": "cerebrovascular accident",
+          "explanation": "A stroke is medically referred to as a cerebrovascular accident, abbreviated CVA.",
+          "topic": "Stroke",
+          "times_seen": 1,
+          "times_correct": 1,
+          "accepted": [
+            "cerebrovascular accident",
+            "CVA"
+          ]
+        },
+        {
+          "id": 22,
+          "kind": "mc",
+          "prompt": "Which pair of structures does the lecture identify as lacking sensory capability?",
+          "choices": [
+            "Hair and nails",
+            "Skin and muscles",
+            "Heart and lungs",
+            "Bones and tendons"
+          ],
+          "answer": "Hair and nails",
+          "explanation": "The lecture identifies hair and nails as the two structures that do not have sensory capability. Other body structures are described as having sensory capability.",
+          "topic": "Sensory function",
+          "times_seen": 1,
+          "times_correct": 0,
+          "accepted": []
+        },
+        {
+          "id": 23,
+          "kind": "mc",
+          "prompt": "Which statement correctly describes the functions of the pons and medulla oblongata?",
+          "choices": [
+            "The pons produces voluntary movement, while the medulla oblongata controls taste.",
+            "The pons filters sensory information, while the medulla oblongata controls digestion.",
+            "The pons controls balance, while the medulla oblongata filters sensory information.",
+            "The pons helps coordinate actions connecting both sides of the body, while the medulla oblongata has a respiratory component."
+          ],
+          "answer": "The pons helps coordinate actions connecting both sides of the body, while the medulla oblongata has a respiratory component.",
+          "explanation": "The lecture describes the pons as helping coordinate actions involving both sides of the body. The medulla oblongata is involved in nerve crossing and has a respiratory function.",
+          "topic": "Brain structures",
+          "times_seen": 0,
+          "times_correct": 0,
+          "accepted": []
+        },
+        {
+          "id": 24,
+          "kind": "fill",
+          "prompt": "The lecture identifies age ____ as an important point in brain development related to learning a language without an accent.",
+          "choices": [],
+          "answer": "15",
+          "explanation": "The instructor identifies age 15 as an important point in brain development, explaining that children may acquire a language without an accent more easily before this age.",
+          "topic": "Brain development and learning",
+          "times_seen": 1,
+          "times_correct": 0,
+          "accepted": [
+            "15",
+            "fifteen",
+            "age 15"
+          ]
+        }
+      ]
+    }
+  ]
+}
