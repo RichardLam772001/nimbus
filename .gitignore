@@ -1,0 +1,20 @@
+# Python
+backend/.venv/
+__pycache__/
+*.pyc
+backend/db.sqlite3
+backend/staticfiles/
+backend/.env
+
+# Node
+frontend/node_modules/
+frontend/dist/
+frontend/.env
+frontend/.env.local
+frontend/test-results/
+frontend/playwright-report/
+
+.DS_Store
+frontend/cat-poses-preview.png
+frontend/e2e-pages/test-results/
+*.tsbuildinfo

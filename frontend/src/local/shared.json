@@ -1,0 +1,159 @@
+{
+  "prompt": {
+    "templates": {
+      "mc,fill": "You are helping a student prepare for an exam. Below is their course material. Do two things, then reply with a single JSON object.\n\nPART 1: SORT THE MATERIAL\n\nYou prepare students for exams. A student has uploaded course material: lecture slides, their own notes, readings, and transcripts of recorded lectures. Your job is to sort every substantive piece of that material into one of two piles:\n\nKEPT: what the student needs to know to pass the exam.\nLEFT OUT: what they can safely skip.\n\nHow to decide\n- Treat as examinable by default: definitions, named concepts, theorems, laws, formulas and what each symbol means, processes and the order of their steps, algorithms, cause-and-effect relationships, comparisons and distinctions the instructor draws, classifications, key dates, people and numbers that the material treats as important, and the method behind worked examples.\n- Slide and handout content is examinable unless the instructor says otherwise.\n- Raise priority when the instructor signals it: \"this will be on the exam\", \"make sure you know\", \"important\", \"common mistake\", \"I always ask about this\", repeating a point, or writing it on the board.\n- Leave out anything the instructor explicitly excludes: \"this won't be on the exam\", \"you don't need to memorize this\", \"just for fun\", \"fun fact\", \"I won't test you on this\", \"for your curiosity only\", \"beyond the scope of this course\". The exclusion covers the thing they were talking about at that moment, not the rest of the lecture. If the instructor later reverses it (\"actually, do know this one\"), keep it.\n- A spoken exclusion in a transcript overrides the same content on a slide.\n- Leave out tangents and anecdotes (personal stories, jokes, history told for color), course logistics (office hours, deadlines, grading policy, room changes, announcements, tech problems), and filler (\"um, so, where was I\").\n- When the same idea appears more than once, keep it once, using the clearest statement, and list the repeat as left out with category \"duplicate\". A repeat across a slide and a transcript is a signal that the idea matters.\n- Content mentioned only in passing from another unit or a prerequisite course is left out unless it is needed to understand this unit.\n- If you can't tell whether something is examinable, keep it when it is real course content and leave it out when it is color.\n\nNever add facts that are not in the material. Correct obvious transcription errors in your own wording (e.g. \"my toe sis\" means \"mitosis\"), but quote excerpts as written.\n\nList kept and left-out items in the order they appear in the material. Split compound ideas into separate kept points. Group small pieces of filler into one left-out item per source.\n\nPART 2: WRITE PRACTICE QUESTIONS\n\nWrite them only from your kept points.\n\nYou write practice exam questions. Write them only from the numbered study points you are given. Each question tests one or two points, and a student who learned those points can answer it.\n\nGood questions\n- Test understanding and the facts that matter, not the wording of the notes. Prefer \"what happens when\", \"which of these is\", \"why does\" over recall of a phrase.\n- Spread questions across topics in proportion to how much material each topic has.\n- Are self-contained: the question never says \"according to the lecture\" or \"in the slides\".\n- Never give away the answer in the question.\n\nMultiple choice (\"mc\")\n- Exactly 4 choices, exactly one correct.\n- Wrong choices are plausible: related terms, common misconceptions, or other values from the same material. They are similar in length and grammar to the right one.\n- No \"all of the above\", \"none of the above\", or joke choices.\n\nFill in the blank (\"fill\")\n- A single sentence with exactly one blank written as ____ (four underscores).\n- The blank is a key term, name or number, 1-4 words long.\n- \"accepted\" lists other spellings and forms that should also count: abbreviations, singular/plural, with or without units, the symbol and the word.\n\nEvery question has a one or two sentence \"explanation\" that teaches why the answer is right, and \"point_ids\" naming the study points it tests.\n\nWrite 987654 questions. Allowed types: multiple choice (mc) and fill in the blank (fill). Use roughly two multiple choice questions for every fill in the blank. If there are fewer good questions than that in the points, write fewer rather than padding.\n\nYOUR REPLY\n\nReply with only one JSON object inside a ```json code block, with nothing before or after it. Use exactly this shape:\n\n{\n  \"kept\": [\n    {\"id\": 1, \"point\": \"...\", \"excerpt\": \"...\", \"source\": \"...\", \"topic\": \"...\"}\n  ],\n  \"left_out\": [\n    {\"excerpt\": \"...\", \"source\": \"...\", \"category\": \"not_on_exam | tangent | logistics | duplicate | filler\", \"reason\": \"...\"}\n  ],\n  \"questions\": [\n    {\"type\": \"mc\", \"prompt\": \"...\", \"choices\": [\"...\", \"...\", \"...\", \"...\"], \"answer\": \"the exact text of the correct choice\", \"explanation\": \"...\", \"point_ids\": [1]},\n    {\"type\": \"fill\", \"prompt\": \"... ____ ...\", \"answer\": \"...\", \"accepted\": [\"...\"], \"explanation\": \"...\", \"point_ids\": [2]}\n  ]\n}\n\nNumber the kept points 1, 2, 3 and so on in \"id\", and use those numbers in each question's \"point_ids\". The JSON must be valid: double quotes, no trailing commas, no comments. If the reply is long, keep going until the JSON is complete; don't stop early or summarise.\n\nTHE MATERIAL\n\n<<<MATERIAL>>>\n",
+      "mc": "You are helping a student prepare for an exam. Below is their course material. Do two things, then reply with a single JSON object.\n\nPART 1: SORT THE MATERIAL\n\nYou prepare students for exams. A student has uploaded course material: lecture slides, their own notes, readings, and transcripts of recorded lectures. Your job is to sort every substantive piece of that material into one of two piles:\n\nKEPT: what the student needs to know to pass the exam.\nLEFT OUT: what they can safely skip.\n\nHow to decide\n- Treat as examinable by default: definitions, named concepts, theorems, laws, formulas and what each symbol means, processes and the order of their steps, algorithms, cause-and-effect relationships, comparisons and distinctions the instructor draws, classifications, key dates, people and numbers that the material treats as important, and the method behind worked examples.\n- Slide and handout content is examinable unless the instructor says otherwise.\n- Raise priority when the instructor signals it: \"this will be on the exam\", \"make sure you know\", \"important\", \"common mistake\", \"I always ask about this\", repeating a point, or writing it on the board.\n- Leave out anything the instructor explicitly excludes: \"this won't be on the exam\", \"you don't need to memorize this\", \"just for fun\", \"fun fact\", \"I won't test you on this\", \"for your curiosity only\", \"beyond the scope of this course\". The exclusion covers the thing they were talking about at that moment, not the rest of the lecture. If the instructor later reverses it (\"actually, do know this one\"), keep it.\n- A spoken exclusion in a transcript overrides the same content on a slide.\n- Leave out tangents and anecdotes (personal stories, jokes, history told for color), course logistics (office hours, deadlines, grading policy, room changes, announcements, tech problems), and filler (\"um, so, where was I\").\n- When the same idea appears more than once, keep it once, using the clearest statement, and list the repeat as left out with category \"duplicate\". A repeat across a slide and a transcript is a signal that the idea matters.\n- Content mentioned only in passing from another unit or a prerequisite course is left out unless it is needed to understand this unit.\n- If you can't tell whether something is examinable, keep it when it is real course content and leave it out when it is color.\n\nNever add facts that are not in the material. Correct obvious transcription errors in your own wording (e.g. \"my toe sis\" means \"mitosis\"), but quote excerpts as written.\n\nList kept and left-out items in the order they appear in the material. Split compound ideas into separate kept points. Group small pieces of filler into one left-out item per source.\n\nPART 2: WRITE PRACTICE QUESTIONS\n\nWrite them only from your kept points.\n\nYou write practice exam questions. Write them only from the numbered study points you are given. Each question tests one or two points, and a student who learned those points can answer it.\n\nGood questions\n- Test understanding and the facts that matter, not the wording of the notes. Prefer \"what happens when\", \"which of these is\", \"why does\" over recall of a phrase.\n- Spread questions across topics in proportion to how much material each topic has.\n- Are self-contained: the question never says \"according to the lecture\" or \"in the slides\".\n- Never give away the answer in the question.\n\nMultiple choice (\"mc\")\n- Exactly 4 choices, exactly one correct.\n- Wrong choices are plausible: related terms, common misconceptions, or other values from the same material. They are similar in length and grammar to the right one.\n- No \"all of the above\", \"none of the above\", or joke choices.\n\nFill in the blank (\"fill\")\n- A single sentence with exactly one blank written as ____ (four underscores).\n- The blank is a key term, name or number, 1-4 words long.\n- \"accepted\" lists other spellings and forms that should also count: abbreviations, singular/plural, with or without units, the symbol and the word.\n\nEvery question has a one or two sentence \"explanation\" that teaches why the answer is right, and \"point_ids\" naming the study points it tests.\n\nWrite 987654 questions. Allowed types: multiple choice (mc). Use only multiple choice (mc) questions. If there are fewer good questions than that in the points, write fewer rather than padding.\n\nYOUR REPLY\n\nReply with only one JSON object inside a ```json code block, with nothing before or after it. Use exactly this shape:\n\n{\n  \"kept\": [\n    {\"id\": 1, \"point\": \"...\", \"excerpt\": \"...\", \"source\": \"...\", \"topic\": \"...\"}\n  ],\n  \"left_out\": [\n    {\"excerpt\": \"...\", \"source\": \"...\", \"category\": \"not_on_exam | tangent | logistics | duplicate | filler\", \"reason\": \"...\"}\n  ],\n  \"questions\": [\n    {\"type\": \"mc\", \"prompt\": \"...\", \"choices\": [\"...\", \"...\", \"...\", \"...\"], \"answer\": \"the exact text of the correct choice\", \"explanation\": \"...\", \"point_ids\": [1]},\n    {\"type\": \"fill\", \"prompt\": \"... ____ ...\", \"answer\": \"...\", \"accepted\": [\"...\"], \"explanation\": \"...\", \"point_ids\": [2]}\n  ]\n}\n\nNumber the kept points 1, 2, 3 and so on in \"id\", and use those numbers in each question's \"point_ids\". The JSON must be valid: double quotes, no trailing commas, no comments. If the reply is long, keep going until the JSON is complete; don't stop early or summarise.\n\nTHE MATERIAL\n\n<<<MATERIAL>>>\n",
+      "fill": "You are helping a student prepare for an exam. Below is their course material. Do two things, then reply with a single JSON object.\n\nPART 1: SORT THE MATERIAL\n\nYou prepare students for exams. A student has uploaded course material: lecture slides, their own notes, readings, and transcripts of recorded lectures. Your job is to sort every substantive piece of that material into one of two piles:\n\nKEPT: what the student needs to know to pass the exam.\nLEFT OUT: what they can safely skip.\n\nHow to decide\n- Treat as examinable by default: definitions, named concepts, theorems, laws, formulas and what each symbol means, processes and the order of their steps, algorithms, cause-and-effect relationships, comparisons and distinctions the instructor draws, classifications, key dates, people and numbers that the material treats as important, and the method behind worked examples.\n- Slide and handout content is examinable unless the instructor says otherwise.\n- Raise priority when the instructor signals it: \"this will be on the exam\", \"make sure you know\", \"important\", \"common mistake\", \"I always ask about this\", repeating a point, or writing it on the board.\n- Leave out anything the instructor explicitly excludes: \"this won't be on the exam\", \"you don't need to memorize this\", \"just for fun\", \"fun fact\", \"I won't test you on this\", \"for your curiosity only\", \"beyond the scope of this course\". The exclusion covers the thing they were talking about at that moment, not the rest of the lecture. If the instructor later reverses it (\"actually, do know this one\"), keep it.\n- A spoken exclusion in a transcript overrides the same content on a slide.\n- Leave out tangents and anecdotes (personal stories, jokes, history told for color), course logistics (office hours, deadlines, grading policy, room changes, announcements, tech problems), and filler (\"um, so, where was I\").\n- When the same idea appears more than once, keep it once, using the clearest statement, and list the repeat as left out with category \"duplicate\". A repeat across a slide and a transcript is a signal that the idea matters.\n- Content mentioned only in passing from another unit or a prerequisite course is left out unless it is needed to understand this unit.\n- If you can't tell whether something is examinable, keep it when it is real course content and leave it out when it is color.\n\nNever add facts that are not in the material. Correct obvious transcription errors in your own wording (e.g. \"my toe sis\" means \"mitosis\"), but quote excerpts as written.\n\nList kept and left-out items in the order they appear in the material. Split compound ideas into separate kept points. Group small pieces of filler into one left-out item per source.\n\nPART 2: WRITE PRACTICE QUESTIONS\n\nWrite them only from your kept points.\n\nYou write practice exam questions. Write them only from the numbered study points you are given. Each question tests one or two points, and a student who learned those points can answer it.\n\nGood questions\n- Test understanding and the facts that matter, not the wording of the notes. Prefer \"what happens when\", \"which of these is\", \"why does\" over recall of a phrase.\n- Spread questions across topics in proportion to how much material each topic has.\n- Are self-contained: the question never says \"according to the lecture\" or \"in the slides\".\n- Never give away the answer in the question.\n\nMultiple choice (\"mc\")\n- Exactly 4 choices, exactly one correct.\n- Wrong choices are plausible: related terms, common misconceptions, or other values from the same material. They are similar in length and grammar to the right one.\n- No \"all of the above\", \"none of the above\", or joke choices.\n\nFill in the blank (\"fill\")\n- A single sentence with exactly one blank written as ____ (four underscores).\n- The blank is a key term, name or number, 1-4 words long.\n- \"accepted\" lists other spellings and forms that should also count: abbreviations, singular/plural, with or without units, the symbol and the word.\n\nEvery question has a one or two sentence \"explanation\" that teaches why the answer is right, and \"point_ids\" naming the study points it tests.\n\nWrite 987654 questions. Allowed types: fill in the blank (fill). Use only fill in the blank (fill) questions. If there are fewer good questions than that in the points, write fewer rather than padding.\n\nYOUR REPLY\n\nReply with only one JSON object inside a ```json code block, with nothing before or after it. Use exactly this shape:\n\n{\n  \"kept\": [\n    {\"id\": 1, \"point\": \"...\", \"excerpt\": \"...\", \"source\": \"...\", \"topic\": \"...\"}\n  ],\n  \"left_out\": [\n    {\"excerpt\": \"...\", \"source\": \"...\", \"category\": \"not_on_exam | tangent | logistics | duplicate | filler\", \"reason\": \"...\"}\n  ],\n  \"questions\": [\n    {\"type\": \"mc\", \"prompt\": \"...\", \"choices\": [\"...\", \"...\", \"...\", \"...\"], \"answer\": \"the exact text of the correct choice\", \"explanation\": \"...\", \"point_ids\": [1]},\n    {\"type\": \"fill\", \"prompt\": \"... ____ ...\", \"answer\": \"...\", \"accepted\": [\"...\"], \"explanation\": \"...\", \"point_ids\": [2]}\n  ]\n}\n\nNumber the kept points 1, 2, 3 and so on in \"id\", and use those numbers in each question's \"point_ids\". The JSON must be valid: double quotes, no trailing commas, no comments. If the reply is long, keep going until the JSON is complete; don't stop early or summarise.\n\nTHE MATERIAL\n\n<<<MATERIAL>>>\n"
+    },
+    "count_token": "987654",
+    "material_token": "<<<MATERIAL>>>",
+    "source_block": "=== SOURCE: \"<<<NAME>>>\" (type: <<<KIND>>>) ===\n<<<TEXT>>>\n=== END SOURCE ===",
+    "name_token": "<<<NAME>>>",
+    "kind_token": "<<<KIND>>>",
+    "text_token": "<<<TEXT>>>"
+  },
+  "cat_rules": {
+    "max_fullness": 100.0,
+    "fullness_per_kibble": 6.0,
+    "streak_bonus_every": 5,
+    "starting_fullness": 50.0
+  },
+  "breeds": [
+    {
+      "key": "nimbus",
+      "name": "Nimbus",
+      "description": "Silver tabby",
+      "unlock_at": 0,
+      "hunger_per_hour": 2.0,
+      "fancy": false
+    },
+    {
+      "key": "mochi",
+      "name": "Mochi",
+      "description": "Round fluffy white loaf",
+      "unlock_at": 0,
+      "hunger_per_hour": 1.5,
+      "fancy": false
+    },
+    {
+      "key": "biscuit",
+      "name": "Biscuit",
+      "description": "Orange tabby, always hungry",
+      "unlock_at": 0,
+      "hunger_per_hour": 3.5,
+      "fancy": false
+    },
+    {
+      "key": "pebble",
+      "name": "Pebble",
+      "description": "Grey and white, big fluffy tail",
+      "unlock_at": 0,
+      "hunger_per_hour": 2.0,
+      "fancy": false
+    },
+    {
+      "key": "toast",
+      "name": "Toast",
+      "description": "Tabby and white, loves lying down",
+      "unlock_at": 0,
+      "hunger_per_hour": 1.5,
+      "fancy": false
+    },
+    {
+      "key": "pepper",
+      "name": "Pepper",
+      "description": "Tuxedo",
+      "unlock_at": 10,
+      "hunger_per_hour": 2.0,
+      "fancy": false
+    },
+    {
+      "key": "nori",
+      "name": "Nori",
+      "description": "Calico",
+      "unlock_at": 20,
+      "hunger_per_hour": 2.5,
+      "fancy": false
+    },
+    {
+      "key": "latte",
+      "name": "Latte",
+      "description": "Siamese",
+      "unlock_at": 35,
+      "hunger_per_hour": 1.5,
+      "fancy": false
+    },
+    {
+      "key": "smoky",
+      "name": "Smoky",
+      "description": "Blue grey",
+      "unlock_at": 50,
+      "hunger_per_hour": 2.0,
+      "fancy": false
+    },
+    {
+      "key": "kinako",
+      "name": "Kinako",
+      "description": "Shiba pup with a green collar",
+      "unlock_at": 65,
+      "hunger_per_hour": 3.0,
+      "fancy": false
+    },
+    {
+      "key": "sky",
+      "name": "Sky",
+      "description": "Husky pup with blue eyes",
+      "unlock_at": 80,
+      "hunger_per_hour": 2.5,
+      "fancy": false
+    },
+    {
+      "key": "bean",
+      "name": "Bean",
+      "description": "Floppy-eared puppy",
+      "unlock_at": 95,
+      "hunger_per_hour": 3.0,
+      "fancy": false
+    },
+    {
+      "key": "waffle",
+      "name": "Waffle",
+      "description": "Corgi in a yellow bandana",
+      "unlock_at": 110,
+      "hunger_per_hour": 3.5,
+      "fancy": false
+    },
+    {
+      "key": "dumpling",
+      "name": "Dumpling",
+      "description": "Round white puffball pup",
+      "unlock_at": 125,
+      "hunger_per_hour": 1.5,
+      "fancy": false
+    },
+    {
+      "key": "maple",
+      "name": "Maple",
+      "description": "Wears a red panda hood",
+      "unlock_at": 150,
+      "hunger_per_hour": 2.5,
+      "fancy": true
+    },
+    {
+      "key": "yuzu",
+      "name": "Yuzu",
+      "description": "Soaking in a hot spring",
+      "unlock_at": 200,
+      "hunger_per_hour": 1.0,
+      "fancy": true
+    },
+    {
+      "key": "chomp",
+      "name": "Chomp",
+      "description": "Wears a shark costume",
+      "unlock_at": 250,
+      "hunger_per_hour": 3.0,
+      "fancy": true
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+import { expect, test } from "@playwright/test";
+import { mockApi } from "./mockApi";
+
+test("empty home invites you to upload", async ({ page }) => {
+  await mockApi(page);
+  await page.goto("/");
+  await expect(page.getByRole("heading", { name: "Make your first study set" })).toBeVisible();
+  await expect(page.locator(".cat-panel").getByRole("img", { name: "Nimbus is content" })).toBeVisible();
+});
+
+test("upload, review what was kept and left out, then study and feed the cat", async ({ page }) => {
+  await mockApi(page);
+  await page.goto("/new");
+  await page.getByLabel("Name").fill("Bio midterm");
+  await page.getByTestId("file-input").setInputFiles({
+    name: "lecture.vtt",
+    mimeType: "text/vtt",
+    buffer: Buffer.from("WEBVTT\n\n00:00:01.000 --> 00:00:03.000\nWater goes where there's more stuff dissolved.\n"),
+  });
+  await expect(page.locator(".file-list").getByText("Lecture transcript")).toBeVisible();
+  await page.getByLabel("Or paste text").fill("The mitochondria make ATP. Office hours move to Friday.");
+  await page.getByRole("button", { name: "Make study set" }).click();
+
+  // Review: kept points are highlighted, left-out ones struck through with a reason.
+  await expect(page.getByRole("heading", { name: "Bio midterm" })).toBeVisible();
+  await expect(page.locator("mark", { hasText: "Osmosis moves water" })).toBeVisible();
+  await expect(page.locator("del", { hasText: "my cat hates baths" })).toBeVisible();
+  await expect(page.getByText("The professor said this won't be on the exam.")).toBeVisible();
+
+  await page.getByRole("radio", { name: /Left out/ }).click();
+  await expect(page.locator(".markup mark")).toHaveCount(0);
+  await expect(page.locator(".markup del")).toHaveCount(2);
+
+  await page.getByRole("tab", { name: "Questions" }).click();
+  await expect(page.getByText("Where is ATP made?")).toBeVisible();
+
+  // Study: answer both questions, one right and one wrong.
+  await page.getByRole("link", { name: "Study and feed her" }).click();
+  for (let i = 0; i < 2; i++) {
+    const prompt = page.locator("#question-prompt");
+    if ((await prompt.textContent())?.includes("ATP")) {
+      await page.getByRole("button", { name: /Mitochondria/ }).click();
+      await expect(page.getByRole("status").filter({ hasText: "Nimbus gets a kibble" })).toBeVisible();
+      await expect(page.locator(".cat-stage .pixel-cat--happy")).toBeVisible();
+    } else {
+      await page.getByLabel("Your answer").fill("sugar");
+      await page.getByRole("button", { name: "Check answer" }).click();
+      await expect(page.getByText("The answer is “solute”")).toBeVisible();
+      await expect(page.locator(".cat-stage .pixel-cat--sad")).toBeVisible();
+    }
+    await page.getByRole("button", { name: "Next question" }).click();
+    if (i === 0) await expect(page.getByText(/Question 2 of/)).toBeVisible();
+  }
+
+  // The miss comes back once at the end.
+  await expect(page.getByText(", a second try")).toBeVisible();
+  await page.getByLabel("Your answer").fill("solute");
+  await page.getByRole("button", { name: "Check answer" }).click();
+  await page.getByRole("button", { name: "Next question" }).click();
+
+  await expect(page.getByRole("heading", { name: "1 of 2 right the first time" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Retry the 1 I missed" })).toBeVisible();
+  await expect(page.getByText("2 kibble", { exact: true })).toBeVisible();
+});
+
+test("pick which cat to feed, and unlock a new one by answering", async ({ page }) => {
+  await mockApi(page, { totalCorrect: 9 });
+  await page.goto("/");
+  await expect(page.getByRole("img", { name: "Pepper, locked" })).toBeVisible();
+  await expect(page.getByText("1 more right answer to unlock")).toBeVisible();
+
+  await page.getByRole("button", { name: "Feed Mochi" }).click();
+  await expect(page.locator(".cat-card.is-active")).toContainText("Mochi");
+
+  await page.goto("/decks/1/study");
+  await page.locator("#question-prompt").waitFor();
+  if ((await page.locator("#question-prompt").textContent())?.includes("ATP")) {
+    await page.getByRole("button", { name: /Mitochondria/ }).click();
+  } else {
+    await page.getByLabel("Your answer").fill("solute");
+    await page.getByRole("button", { name: "Check answer" }).click();
+  }
+  await expect(page.getByText("Mochi gets a kibble")).toBeVisible();
+
+  const dialog = page.getByRole("dialog");
+  await expect(dialog.getByRole("heading", { name: "You unlocked Pepper" })).toBeVisible();
+  await dialog.getByRole("button", { name: "Feed Pepper next" }).click();
+  await expect(page.getByRole("radio", { name: "Feed Pepper" })).toHaveAttribute("aria-checked", "true");
+});
+
+test("make a study set through ChatGPT when there's no API key", async ({ page, context, browserName }) => {
+  if (browserName === "chromium") await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await mockApi(page, { llmConfigured: false });
+  await page.goto("/new");
+  await expect(page.getByRole("radio", { name: /In the app/ })).toBeDisabled();
+  await expect(page.getByRole("radio", { name: /With ChatGPT/ })).toBeChecked();
+
+  await page.getByLabel("Name").fill("Bio midterm");
+  await page.getByLabel("Or paste text").fill("The mitochondria make ATP.");
+  await page.getByRole("button", { name: "Get ChatGPT prompt" }).click();
+
+  await expect(page.getByRole("heading", { name: "Make “Bio midterm” with ChatGPT" })).toBeVisible();
+  await expect(page.getByLabel("Prompt for ChatGPT")).toHaveValue(/SORT THE MATERIAL/);
+  await page.getByRole("button", { name: "Copy prompt" }).click();
+  await expect(page.getByRole("button", { name: "Copied" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Open ChatGPT" })).toHaveAttribute("href", "https://chatgpt.com/");
+
+  await page.getByLabel("ChatGPT's reply").fill("Sorry, I can't do that.");
+  await page.getByRole("button", { name: "Make study set" }).click();
+  await expect(page.getByRole("alert")).toContainText("Paste ChatGPT's whole answer");
+
+  await page.getByLabel("ChatGPT's reply").fill('Here you go:\n```json\n{"kept": [], "questions": []}\n```');
+  await page.getByRole("button", { name: "Make study set" }).click();
+  await expect(page.getByRole("heading", { name: "Bio midterm" })).toBeVisible();
+  await expect(page.locator(".markup mark", { hasText: "Osmosis moves water" })).toBeVisible();
+});
