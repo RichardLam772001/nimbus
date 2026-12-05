@@ -1,6 +1,6 @@
 import { render } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { Markdown, parseMarkdown, plainText, speechParts } from "./Markdown";
+import { guideSections, Markdown, parseMarkdown, plainText, speechParts, spokenText } from "./Markdown";
 
 const GUIDE = `# The nervous system
 
@@ -85,5 +85,28 @@ describe("Markdown", () => {
   it("takes the formatting marks out of spoken text", () => {
     expect(plainText("**Bold**, __also bold__, *italic* and `code`")).toBe("Bold, also bold, italic and code");
     expect(plainText("2 * 3 * 4")).toBe("2 * 3 * 4");
+  });
+
+  it("reads text the way a person would say it", () => {
+    expect(spokenText("1. Nervous System Overview")).toBe("Nervous System Overview");
+    expect(spokenText("2.3 Reflex arcs")).toBe("Reflex arcs");
+    expect(spokenText("IV. The cortex")).toBe("The cortex");
+    expect(spokenText("Stimulus → receptor → brain")).toBe("Stimulus to receptor to brain");
+    expect(spokenText("Fight vs. flight, e.g. running & hiding 🏃")).toBe("Fight versus flight, for example running and hiding");
+    expect(spokenText("~31 pairs, i.e. one per segment")).toBe("about 31 pairs, that is one per segment");
+    expect(spokenText("A group of neurons")).toBe("A group of neurons");
+    expect(spokenText("12 pairs of cranial nerves")).toBe("12 pairs of cranial nerves");
+  });
+
+  it("folds the guide into sections, keeping a lone title above them", () => {
+    const { intro, sections } = guideSections(parseMarkdown(GUIDE));
+    expect(intro).toEqual([{ type: "heading", level: 1, text: "The nervous system" }]);
+    expect(sections.map((s) => [s.heading.text, s.start, s.parts])).toEqual([
+      ["Functions", 1, 5],
+      ["Cells", 6, 4],
+      ["Quick review", 10, 2],
+    ]);
+    // Sections cover every spoken part after the intro, in order.
+    expect(sections.reduce((n, s) => n + s.parts, 1)).toBe(speechParts(GUIDE).length);
   });
 });

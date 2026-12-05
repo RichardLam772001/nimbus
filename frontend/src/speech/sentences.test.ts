@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { splitSentences } from "./sentences";
+import { speechChunks, splitSentences } from "./sentences";
 
 describe("splitSentences", () => {
   it("splits at sentence ends and keeps the punctuation", () => {
@@ -22,5 +22,18 @@ describe("splitSentences", () => {
 
   it("ignores empty text", () => {
     expect(splitSentences("   ")).toEqual([]);
+  });
+
+  it("joins short sentences for the natural voice, keeping the first on its own", () => {
+    expect(speechChunks("The nervous system consists of: Brain. Spinal cord. 12 pairs of cranial nerves. 31 pairs of spinal nerves.")).toEqual([
+      "The nervous system consists of: Brain.",
+      "Spinal cord. 12 pairs of cranial nerves. 31 pairs of spinal nerves.",
+    ]);
+    const long = Array.from({ length: 12 }, (_, i) => `Sentence number ${i + 1} is here.`).join(" ");
+    const chunks = speechChunks(long);
+    expect(chunks[0]).toBe("Sentence number 1 is here.");
+    expect(chunks.every((c) => c.length <= 160)).toBe(true);
+    expect(chunks.join(" ")).toBe(long);
+    expect(speechChunks("")).toEqual([]);
   });
 });

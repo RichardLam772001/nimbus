@@ -6,7 +6,7 @@ import type { ReactNode } from "react";
  * `code`. It builds React elements directly, so pasted text can never inject HTML.
  */
 
-type Block =
+export type Block =
   | { type: "heading"; level: number; text: string }
   | { type: "paragraph"; text: string }
   | { type: "quote"; text: string }
@@ -115,9 +115,32 @@ export function plainText(text: string): string {
     .trim();
 }
 
+const SAY: [RegExp, string][] = [
+  // Heading numbers: "1. Overview" is read as "Overview", not "one dot overview".
+  [/^(?:\d+(?:\.\d+)+\.?|(?:\d+|[IVX]+|[A-H])[.):])\s+/, ""],
+  [/\be\.g\.,?/gi, "for example"],
+  [/\bi\.e\.,?/gi, "that is"],
+  [/\betc\./gi, "et cetera."],
+  [/\s+vs\.?\s+/gi, " versus "],
+  [/\s*(?:→|->|⇒|=>)\s*/g, " to "],
+  [/\s+&\s+/g, " and "],
+  [/\bw\/\s*/gi, "with "],
+  [/~\s*(?=\d)/g, "about "],
+  // Emoji, arrows and decorative symbols aren't read out.
+  [/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}]/gu, ""],
+  [/^[\s:;,.–—-]+/, ""],
+];
+
+/** Text as it should be said: no formatting marks, numbering or symbols. */
+export function spokenText(text: string): string {
+  let t = plainText(text);
+  for (const [pattern, replacement] of SAY) t = t.replace(pattern, replacement);
+  return t.replace(/\s+/g, " ").trim();
+}
+
 /** End a spoken line with punctuation so voices pause between lines. */
 function sentence(text: string): string {
-  const t = plainText(text);
+  const t = spokenText(text);
   return !t || /[.!?:;…]["'”’)]*$/.test(t) ? t : `${t}.`;
 }
 
@@ -145,20 +168,70 @@ function partProps(part: number | undefined, active: number | undefined) {
   return { "data-part": part, className: part === active ? "is-reading" : undefined };
 }
 
+/** How many spoken parts these top-level blocks make (see speechParts). */
+export function countParts(blocks: Block[]): number {
+  return blocks.reduce((n, b) => n + (b.type === "list" ? b.items.length : b.type === "rule" ? 0 : 1), 0);
+}
+
+export interface GuideSection {
+  heading: Extract<Block, { type: "heading" }>;
+  /** Everything under the heading, up to the next heading of the same level or higher. */
+  blocks: Block[];
+  /** The heading's part number; the section's parts run from here. */
+  start: number;
+  /** Parts in the section, the heading included. */
+  parts: number;
+}
+
+/**
+ * Splits a guide into the sections it can be folded and played by. Sections start
+ * at the highest heading level used more than once, so a lone title on top
+ * ("# The nervous system") stays above them as the intro.
+ */
+export function guideSections(blocks: Block[]): { intro: Block[]; sections: GuideSection[] } {
+  const levels = blocks.flatMap((b) => (b.type === "heading" ? [b.level] : []));
+  const repeated = [...new Set(levels)].sort().find((l) => levels.filter((x) => x === l).length > 1);
+  const level = repeated ?? Math.min(...levels);
+  const intro: Block[] = [];
+  const sections: GuideSection[] = [];
+  let part = 0;
+  for (const block of blocks) {
+    // A bigger heading before the first section is the guide's title.
+    const title = block.type === "heading" && block.level < level && !sections.length;
+    if (block.type === "heading" && block.level <= level && !title) {
+      sections.push({ heading: block, blocks: [], start: part, parts: 1 });
+      part += 1;
+      continue;
+    }
+    const current = sections[sections.length - 1];
+    if (current) current.blocks.push(block);
+    else intro.push(block);
+    const n = countParts([block]);
+    if (current) current.parts += n;
+    part += n;
+  }
+  // The divider lines between sections are drawn by the sections themselves.
+  const trim = (list: Block[]) => {
+    while (list.length && list[list.length - 1].type === "rule") list.pop();
+  };
+  trim(intro);
+  for (const s of sections) trim(s.blocks);
+  return { intro, sections };
+}
+
 /**
  * Top-level blocks and top-level list items are numbered in the same order as
- * speechParts. Nested blocks get no number.
+ * speechParts, counting from `start`. Nested blocks get no number.
  */
-function renderBlocks(blocks: Block[], key = "", active?: number): ReactNode[] {
-  const top = key === "";
-  let part = 0;
+export function renderBlocks(blocks: Block[], key = "", active?: number, start = 0): ReactNode[] {
+  const top = !key.includes("-");
+  let part = start;
   return blocks.map((block, i) => {
     const k = `${key}${i}`;
     const own = top && block.type !== "list" && block.type !== "rule" ? partProps(part++, active) : {};
     switch (block.type) {
       case "heading": {
-        // The page already has an h1, so guide headings start one level down.
-        const Tag = (["h2", "h3", "h4", "h5", "h6", "h6"] as const)[block.level - 1];
+        const Tag = headingTag(block.level);
         return (
           <Tag key={k} {...own}>
             {inline(block.text)}
@@ -195,6 +268,9 @@ function renderBlocks(blocks: Block[], key = "", active?: number): ReactNode[] {
     }
   });
 }
+
+/** The page already has an h1, so guide headings start one level down. */
+export const headingTag = (level: number) => (["h2", "h3", "h4", "h5", "h6", "h6"] as const)[level - 1];
 
 export function Markdown({ text, className, active }: { text: string; className?: string; active?: number }) {
   return <div className={className}>{renderBlocks(parseMarkdown(text), "", active)}</div>;

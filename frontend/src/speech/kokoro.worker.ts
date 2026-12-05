@@ -11,8 +11,11 @@ declare const self: DedicatedWorkerGlobalScope;
 
 // Serve the speech runtime (about 21 MB) from this site, not a CDN, so it's the
 // exact version we tested and the browser caches it with everything else.
+// The runtime's own loader (mjs) is served too: when the page can use several
+// CPU cores, the runtime starts its helper threads from that file.
 env.wasmPaths = {
   wasm: new URL("../../node_modules/onnxruntime-web/dist/ort-wasm-simd-threaded.jsep.wasm", import.meta.url).href,
+  mjs: new URL("../../node_modules/onnxruntime-web/dist/ort-wasm-simd-threaded.jsep.mjs", import.meta.url).href,
 };
 
 export const MODEL_ID = "onnx-community/Kokoro-82M-v1.0-ONNX";

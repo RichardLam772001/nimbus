@@ -3,7 +3,10 @@ import { browserEngine, browserSpeechSupported, sortVoices } from "../speech/bro
 import { DOWNLOAD_MB, isDownloaded, natural, naturalSupported, removeDownload, type LoadState } from "../speech/natural";
 import { loadSettings, NATURAL_VOICES, RATES, saveSettings, type VoiceSettings } from "../speech/settings";
 import { useReader } from "../speech/useReader";
-import { Markdown, speechParts } from "./Markdown";
+import { api } from "../api";
+import type { Cat } from "../types";
+import { GuideSections } from "./GuideSections";
+import { guideSections, parseMarkdown, speechParts } from "./Markdown";
 
 const mb = (bytes: number) => Math.round(bytes / 1_000_000);
 
@@ -34,9 +37,34 @@ function useNaturalState() {
   return { state, cached };
 }
 
+/** The unlocked cats, who take turns cheering at the end of each section. */
+function useGuideCats() {
+  const [cats, setCats] = useState<Pick<Cat, "key" | "name">[]>([{ key: "nimbus", name: "Nimbus" }]);
+  useEffect(() => {
+    let live = true;
+    api
+      .cats()
+      .then(({ cats, progress }) => {
+        const unlocked = cats.filter((c) => c.unlocked);
+        // The cat being fed goes first.
+        unlocked.sort((a, b) => Number(b.key === progress.active_cat) - Number(a.key === progress.active_cat));
+        if (live && unlocked.length) setCats(unlocked);
+      })
+      .catch(() => {});
+    return () => {
+      live = false;
+    };
+  }, []);
+  return cats;
+}
+
 /** The study guide, with a player that reads it aloud and highlights the part being read. */
 export function GuideReader({ text }: { text: string }) {
   const parts = useMemo(() => speechParts(text), [text]);
+  const { intro, sections } = useMemo(() => guideSections(parseMarkdown(text)), [text]);
+  const [collapsed, setCollapsed] = useState<Set<number>>(new Set());
+  const [finished, setFinished] = useState<Record<number, number>>({});
+  const cats = useGuideCats();
   const [settings, setSettings] = useState<VoiceSettings>(loadSettings);
   const voices = useBrowserVoices();
   const { state: naturalState, cached } = useNaturalState();
@@ -60,6 +88,45 @@ export function GuideReader({ text }: { text: string }) {
   useEffect(() => {
     if (useNatural && cached && naturalState.status === "absent") natural.load();
   }, [useNatural, cached, naturalState.status]);
+
+  const sectionOf = (part: number) => sections.findIndex((s) => part >= s.start && part < s.start + s.parts);
+  // The section played on its own, if one is: reading stops at its last part.
+  const playingSection =
+    reader.status !== "idle" && reader.end !== null ? sections.findIndex((s) => s.start + s.parts - 1 === reader.end) : -1;
+
+  function toggle(section: number) {
+    setCollapsed((old) => {
+      const next = new Set(old);
+      if (next.has(section)) next.delete(section);
+      else next.add(section);
+      return next;
+    });
+  }
+
+  function playSection(section: number) {
+    const s = sections[section];
+    if (useNatural) natural.unlock();
+    setCollapsed((old) => {
+      const next = new Set(old);
+      next.delete(section);
+      return next;
+    });
+    reader.playRange(s.start, s.start + s.parts - 1);
+  }
+
+  // Open a folded section when reading reaches it, and cheer when a section is read to the end.
+  const previous = useRef(-1);
+  useEffect(() => {
+    const was = previous.current;
+    previous.current = reader.index;
+    const now = reader.index >= 0 ? sectionOf(reader.index) : -1;
+    const before = was >= 0 ? sectionOf(was) : -1;
+    if (now >= 0 && now !== before && collapsed.has(now)) toggle(now);
+    const s = sections[before];
+    const readToEnd = s && was === s.start + s.parts - 1 && (reader.index > was || (reader.index < 0 && reader.status === "idle"));
+    if (readToEnd) setFinished((f) => ({ ...f, [before]: (f[before] ?? 0) + 1 }));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [reader.index]);
 
   // Keep the part being read on screen.
   useEffect(() => {
@@ -87,7 +154,13 @@ export function GuideReader({ text }: { text: string }) {
 
   const englishVoices = voices.filter((v) => v.lang.toLowerCase().startsWith("en"));
   const shownVoices = englishVoices.length ? englishVoices : voices;
-  const where = reader.index >= 0 ? `Part ${reader.index + 1} of ${parts.length}` : `${parts.length} parts`;
+  const current = reader.index >= 0 ? sections[sectionOf(reader.index)] : undefined;
+  const where =
+    reader.index < 0
+      ? `${parts.length} parts`
+      : playingSection >= 0 && current
+        ? `Part ${reader.index - current.start + 1} of ${current.parts} in this section`
+        : `Part ${reader.index + 1} of ${parts.length}`;
   const downloading = naturalState.status === "downloading" ? naturalState : null;
 
   return (
@@ -104,7 +177,7 @@ export function GuideReader({ text }: { text: string }) {
             type="button"
             className="button small"
             onClick={reader.next}
-            disabled={reader.index < 0 || reader.index >= parts.length - 1}
+            disabled={reader.index < 0 || reader.index >= (reader.end ?? parts.length - 1)}
           >
             Next
           </button>
@@ -245,7 +318,28 @@ export function GuideReader({ text }: { text: string }) {
       </section>
 
       <article className="sheet guide" aria-label="Study guide" ref={article}>
-        <Markdown text={text} active={reader.index >= 0 ? reader.index : undefined} />
+        {sections.length > 1 && (
+          <div className="guide__fold">
+            <button type="button" className="link-button" onClick={() => setCollapsed(new Set(sections.map((_, i) => i)))}>
+              Collapse all
+            </button>
+            <button type="button" className="link-button" onClick={() => setCollapsed(new Set())}>
+              Expand all
+            </button>
+          </div>
+        )}
+        <GuideSections
+          intro={intro}
+          sections={sections}
+          active={reader.index >= 0 ? reader.index : undefined}
+          collapsed={collapsed}
+          onToggle={toggle}
+          playing={playingSection >= 0 ? playingSection : null}
+          onPlay={playSection}
+          onStop={reader.stop}
+          cats={cats}
+          finished={finished}
+        />
       </article>
     </>
   );

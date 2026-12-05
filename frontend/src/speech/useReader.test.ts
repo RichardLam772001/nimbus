@@ -33,7 +33,7 @@ describe("useReader", () => {
     act(() => result.current.play());
     expect(result.current.status).toBe("playing");
     expect(result.current.index).toBe(0);
-    expect(fake.prepared).toEqual(["Two."]);
+    expect(fake.prepared).toEqual(["Two.", "Three."]);
     await fake.finishPart();
     await waitFor(() => expect(result.current.index).toBe(1));
     await fake.finishPart();
@@ -104,5 +104,22 @@ describe("useReader", () => {
     act(() => result.current.play());
     unmount();
     expect(stopped).toBe(true);
+  });
+
+  it("plays one section on its own and stops at its end", async () => {
+    const fake = fakeEngine();
+    const parts = ["Intro.", "Section A.", "A point.", "Section B."];
+    const { result } = renderHook(() => useReader(parts, fake.engine, OPTIONS));
+    act(() => result.current.playRange(1, 2));
+    expect(result.current.index).toBe(1);
+    expect(result.current.end).toBe(2);
+    // Nothing past the section is prepared.
+    expect(fake.prepared).toEqual(["A point."]);
+    await fake.finishPart();
+    await waitFor(() => expect(result.current.index).toBe(2));
+    await fake.finishPart();
+    await waitFor(() => expect(result.current.status).toBe("idle"));
+    expect(result.current.end).toBeNull();
+    expect(fake.spoken).toEqual(["Section A.", "A point."]);
   });
 });

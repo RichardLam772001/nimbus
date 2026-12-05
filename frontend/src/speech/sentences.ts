@@ -30,3 +30,23 @@ export function splitSentences(text: string, max = 220): string[] {
   }
   return out;
 }
+
+/**
+ * Pieces for the natural voice: each call to the model has a fixed cost, so short
+ * sentences ("Brain." "Spinal cord.") are joined up to `max` characters. The first
+ * sentence stays on its own, so the first audio of a part is ready quickly.
+ */
+export function speechChunks(text: string, max = 160): string[] {
+  const [first, ...rest] = splitSentences(text);
+  if (first === undefined) return [];
+  const out = [first];
+  let chunk = "";
+  for (const sentence of rest) {
+    if (chunk && chunk.length + sentence.length + 1 > max) {
+      out.push(chunk);
+      chunk = sentence;
+    } else chunk = chunk ? `${chunk} ${sentence}` : sentence;
+  }
+  if (chunk) out.push(chunk);
+  return out;
+}

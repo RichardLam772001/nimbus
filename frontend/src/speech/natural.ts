@@ -6,12 +6,14 @@
  */
 import { aborted, type Engine, type SpeakOptions } from "./engine";
 import type { FromWorker, ToWorker } from "./kokoroMessages";
-import { splitSentences } from "./sentences";
+import { speechChunks } from "./sentences";
 
 /** Roughly what the first download costs, for the button label. */
 export const DOWNLOAD_MB = 115;
 const MODEL_URL = "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX/resolve/main/onnx/model_quantized.onnx";
 const CACHES = ["transformers-cache", "kokoro-voices"];
+/** Pieces of generated audio kept for replays, oldest dropped first. */
+const MAX_CACHED = 150;
 
 export type LoadState =
   | { status: "absent" }
@@ -144,6 +146,8 @@ class NaturalVoice implements Engine {
       // Failed or dropped jobs are forgotten so they're retried next time.
       audio.catch(() => this.audio.delete(key));
       this.audio.set(key, audio);
+      // Keep the most recent audio only: about 100 KB a second adds up over a long guide.
+      if (this.audio.size > MAX_CACHED) this.audio.delete(this.audio.keys().next().value!);
       this.send({ type: "generate", id, text, voice, speed: rate });
     }
     return audio;
@@ -151,14 +155,14 @@ class NaturalVoice implements Engine {
 
   /** Queue the next part too, so the model never sits idle between parts. */
   prepare(text: string, options: SpeakOptions) {
-    for (const piece of splitSentences(text)) void this.generate(piece, options).catch(() => {});
+    for (const piece of speechChunks(text)) void this.generate(piece, options).catch(() => {});
   }
 
   async speak(text: string, options: SpeakOptions, signal: AbortSignal) {
     if (signal.aborted) throw aborted();
     this.load();
     this.unlock();
-    const pieces = splitSentences(text);
+    const pieces = speechChunks(text);
     // Drop queued work from wherever the reader was before (a skip or a restart).
     signal.addEventListener("abort", () => this.send({ type: "clear" }), { once: true });
     // Queue every piece now: the model makes audio a little slower than it plays,

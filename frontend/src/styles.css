@@ -1345,6 +1345,171 @@ li.is-reading::marker {
   color: var(--blue-dark);
 }
 
+/* Sections: each opens, closes and plays on its own. */
+.guide__fold {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+  margin: -1rem 0 0.5rem;
+  font-size: var(--step--1);
+}
+.guide-section {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 2px dotted var(--peg);
+}
+.guide-section__head {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.guide .guide-section__head > :is(h2, h3, h4, h5, h6) {
+  flex: 1;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.guide-section__toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  width: 100%;
+  padding: 0.25rem 0.25rem 0.25rem 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.guide-section__chevron {
+  flex: none;
+  width: 0;
+  height: 0;
+  border-left: 0.42em solid var(--ink-soft);
+  border-top: 0.3em solid transparent;
+  border-bottom: 0.3em solid transparent;
+  transform: rotate(90deg);
+  transition: transform 0.15s;
+}
+.is-collapsed .guide-section__chevron {
+  transform: none;
+}
+.guide-section__toggle:hover .guide-section__chevron {
+  border-left-color: var(--blue);
+}
+.guide-section__play {
+  flex: none;
+}
+.guide-section__play.is-playing {
+  background: var(--blue);
+  color: #fff;
+}
+.guide-section__body {
+  padding-top: 0.5rem;
+}
+.guide-section.is-current.is-collapsed .guide-section__head {
+  background: var(--blue-soft);
+  border-radius: 8px;
+}
+
+/* A cat at the end of each section, cheering you on. Pet her for another line. */
+.cheer-cat {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.75rem;
+  margin: 1rem 0 0.25rem;
+}
+.cheer-cat--right {
+  flex-direction: row-reverse;
+}
+.cheer-cat__pet {
+  flex: none;
+  width: 96px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.cheer-cat__pet .pixel-cat {
+  width: 96px;
+  margin: 0 auto;
+}
+.cheer-cat__bubble {
+  position: relative;
+  max-width: 19rem;
+  margin: 0 0 1.4rem;
+  padding: 0.45rem 0.8rem;
+  background: var(--card);
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  box-shadow: 0 3px 0 var(--line);
+  font-size: var(--step--1);
+  font-weight: 700;
+  line-height: 1.35;
+}
+.cheer-cat__name {
+  font-family: var(--pixel);
+  font-weight: 400;
+  color: var(--ink-soft);
+}
+.cheer-cat__bubble::after {
+  content: "";
+  position: absolute;
+  bottom: 10px;
+  width: 10px;
+  height: 10px;
+  background: var(--card);
+  border: 2px solid var(--line);
+  transform: rotate(45deg);
+}
+.cheer-cat--left .cheer-cat__bubble::after {
+  left: -7px;
+  border-top: 0;
+  border-right: 0;
+}
+.cheer-cat--right .cheer-cat__bubble::after {
+  right: -7px;
+  border-bottom: 0;
+  border-left: 0;
+}
+/* She trots in from the side the first time she scrolls into view. */
+@media (prefers-reduced-motion: no-preference) {
+  .cheer-cat .cheer-cat__pet,
+  .cheer-cat .cheer-cat__bubble {
+    opacity: 0;
+  }
+  .cheer-cat.is-in .cheer-cat__pet {
+    animation: trot-in-left 0.7s steps(7, jump-none) forwards;
+  }
+  .cheer-cat--right.is-in .cheer-cat__pet {
+    animation-name: trot-in-right;
+  }
+  .cheer-cat.is-in .cheer-cat__bubble {
+    animation: pop-in 0.25s 0.6s steps(3, jump-none) forwards;
+  }
+}
+@keyframes trot-in-left {
+  0% { opacity: 1; transform: translate(-120px, 0); }
+  20% { transform: translate(-90px, -8px); }
+  40% { transform: translate(-60px, 0); }
+  60% { transform: translate(-30px, -8px); }
+  80% { transform: translate(-6px, 0); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes trot-in-right {
+  0% { opacity: 1; transform: translate(120px, 0); }
+  20% { transform: translate(90px, -8px); }
+  40% { transform: translate(60px, 0); }
+  60% { transform: translate(30px, -8px); }
+  80% { transform: translate(6px, 0); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes pop-in {
+  from { opacity: 0; transform: scale(0.6); }
+  to { opacity: 1; transform: none; }
+}
+
 /* ---------- Read aloud ---------- */
 
 .reader {
@@ -1492,6 +1657,15 @@ li.is-reading::marker {
   .guide .is-reading {
     background: none;
     box-shadow: none;
+  }
+  .guide__fold,
+  .guide-section__play,
+  .guide-section__chevron,
+  .cheer-cat {
+    display: none !important;
+  }
+  .guide-section__body[hidden] {
+    display: block !important;
   }
 }
 

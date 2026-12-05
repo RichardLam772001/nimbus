@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 import { mockApi } from "./mockApi";
 
 test("empty home invites you to upload", async ({ page }) => {
@@ -134,9 +134,9 @@ test("make a study guide with ChatGPT and read it", async ({ page }) => {
   await expect(page.getByRole("button", { name: "Make a new study guide" })).toBeVisible();
 });
 
-test("listen to the study guide with the built-in voice; the natural voice downloads only when asked", async ({ page }) => {
-  // A stand-in for the browser's voices, so the test is the same on every machine.
-  await page.addInitScript(() => {
+/** A stand-in for the browser's voices, so the tests are the same on every machine. Each line takes `ms` to "say". */
+async function fakeVoices(page: Page, ms = 1000) {
+  await page.addInitScript((ms) => {
     const said: string[] = [];
     (window as unknown as { said: string[] }).said = said;
     let current: SpeechSynthesisUtterance | null = null;
@@ -150,7 +150,7 @@ test("listen to the study guide with the built-in voice; the natural voice downl
       speak(u: SpeechSynthesisUtterance) {
         current = u;
         said.push(u.text);
-        timer = setTimeout(() => u.onend?.(new Event("end") as SpeechSynthesisEvent), 1000);
+        timer = setTimeout(() => u.onend?.(new Event("end") as SpeechSynthesisEvent), ms);
       },
       cancel() {
         clearTimeout(timer);
@@ -160,7 +160,11 @@ test("listen to the study guide with the built-in voice; the natural voice downl
       },
     };
     Object.defineProperty(window, "speechSynthesis", { value: synth });
-  });
+  }, ms);
+}
+
+test("listen to the study guide with the built-in voice; the natural voice downloads only when asked", async ({ page }) => {
+  await fakeVoices(page);
   const modelRequests: string[] = [];
   await page.route(/huggingface\.co|hf\.co/, (route) => {
     modelRequests.push(route.request().url());
@@ -211,3 +215,49 @@ test("listen to the study guide with the built-in voice; the natural voice downl
   await page.getByRole("button", { name: "Keep the built-in voice" }).click();
   await expect(page.getByRole("radio", { name: "Built-in" })).toBeChecked();
 });
+
+test("fold sections, play just one, and get cheered on by the cats", async ({ page }) => {
+  await fakeVoices(page, 300);
+  await mockApi(page, { llmConfigured: false });
+  await page.goto("/decks/1");
+  await page.getByRole("tab", { name: "Study guide" }).click();
+  const reply = [
+    "```markdown",
+    "# The nervous system",
+    "## 1. Cells",
+    "- **Neurons** carry signals",
+    "- Glia support neurons",
+    "## 2. Pathways",
+    "- Stimulus → receptor → brain",
+    "```",
+  ].join("\n");
+  await page.getByLabel("ChatGPT's reply").fill(reply);
+  await page.getByRole("button", { name: "Save study guide" }).click();
+
+  const guide = page.getByRole("article", { name: "Study guide" });
+  const cells = guide.getByRole("button", { name: "1. Cells", exact: true });
+  await expect(cells).toHaveAttribute("aria-expanded", "true");
+  await cells.click();
+  await expect(cells).toHaveAttribute("aria-expanded", "false");
+  await expect(guide.getByText("Glia support neurons")).toBeHidden();
+  await page.getByRole("button", { name: "Expand all" }).click();
+  await expect(guide.getByText("Glia support neurons")).toBeVisible();
+
+  // Play only the second section: it is read, and reading stops at its end.
+  await guide.getByRole("button", { name: "Play this section: 2. Pathways" }).click();
+  await expect(guide.getByRole("button", { name: "Stop" })).toBeVisible();
+  await expect(page.getByText(/in this section/)).toBeVisible();
+  await expect(guide.getByRole("button", { name: "Stop" })).toHaveCount(0, { timeout: 5000 });
+  expect(await page.evaluate(() => (window as unknown as { said: string[] }).said)).toEqual([
+    "Pathways.",
+    "Stimulus to receptor to brain.",
+  ]);
+
+  // A cat waits at the end of each section, and says something new when petted.
+  const cat = guide.locator(".cheer-cat").first();
+  await cat.scrollIntoViewIfNeeded();
+  const before = await cat.locator(".cheer-cat__bubble").textContent();
+  await cat.getByRole("button", { name: /^Pet / }).click();
+  await expect(cat.locator(".cheer-cat__bubble")).not.toHaveText(before ?? "");
+});
+

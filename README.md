@@ -80,6 +80,10 @@ Each study set has a **Study guide** tab: the material with the filler cut out, 
 
 The study guide has a player: **Read aloud**, pause and resume, back and next, stop, speed, and a choice of speaker. It reads one part at a time (a heading, a paragraph, or a list item with its sub-points) and highlights the part being read, scrolling it into view.
 
+The guide is folded into sections (`guideSections` in `Markdown.tsx`): each opens and closes on its own, and its **Play** button reads just that section and stops. Sections start at the highest heading level that's used more than once, so a lone title stays on top. One of the unlocked cats sits at the end of each section with something encouraging to say, cheers when the section has been read to the end, and says something new when petted.
+
+Text is cleaned up before it's spoken (`spokenText`): formatting marks and heading numbers ("1. Overview" is read "Overview", not "one dot overview") are dropped, symbols like → and & are said as words, and e.g., i.e. and vs. are expanded.
+
 There are two voices, and both are free and work in the GitHub Pages version:
 
 - **Built-in (the default).** The voices that come with the browser and operating system (the Web Speech API). Instant, offline, and nothing to download. Quality depends on the device: good on Mac, iPhone and Edge, plainer elsewhere. Text is spoken a sentence at a time, which avoids Chrome's habit of cutting off long speech after about 15 seconds.
@@ -88,8 +92,10 @@ There are two voices, and both are free and work in the GitHub Pages version:
 How the natural voice runs (`src/speech/`):
 
 - The model runs in a Web Worker (`kokoro.worker.ts`), so the page stays smooth. Its code (about 2 MB) is only loaded once someone opts in, and the main bundle doesn't include it.
-- It runs on the CPU (WebAssembly). On a recent Mac it makes speech about 1.25× slower than it plays, so there are short pauses between sentences. The player queues the whole current part and the next part, so the model never sits idle. WebGPU with the same model was slower in testing, and the full-precision GPU model is 326 MB. Multi-threading would help, but it needs cross-origin isolation headers, which GitHub Pages can't send.
-- Generated audio is kept in memory by speaker, speed and sentence, so pausing and resuming or going back replays instantly.
+- It runs on the CPU (WebAssembly), on several cores. Multi-threading needs the page to be cross-origin isolated (the `Cross-Origin-Opener-Policy` and `Cross-Origin-Embedder-Policy` headers). The dev and preview servers send them (`vite.config.ts`). GitHub Pages can't, so the built site installs a small service worker (`public/coi-sw.js`, registered by `src/isolation.ts`) that adds them; it takes effect from the second page load, or straight away (one reload) for someone who already uses the natural voice. Third-party files must allow cross-origin use under these headers; the Google Fonts stylesheet has `crossorigin` for that.
+- Speed on a recent Mac: multi-threaded, it makes speech in about 0.6× the time it takes to play, so playback is continuous after a short start (about a second for the first sentence). Single-threaded it's about 1.25×, which means pauses. WebGPU with the same model was slower in testing.
+- The player keeps the model three parts ahead, so a buffer builds up. Short sentences are joined into pieces of up to 160 characters (`speechChunks`), because each call to the model has a fixed cost; the first sentence of each part stays on its own so it starts quickly.
+- Generated audio is kept in memory by speaker, speed and text (the most recent 150 pieces), so pausing and resuming or going back replays instantly.
 
 Voice settings live in their own `localStorage` key, `nimbus.readaloud`, apart from study progress. Bad or unknown values fall back to the defaults.
 
