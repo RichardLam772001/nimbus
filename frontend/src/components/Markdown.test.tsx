@@ -1,6 +1,6 @@
 import { render } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { Markdown, parseMarkdown } from "./Markdown";
+import { Markdown, parseMarkdown, plainText, speechParts } from "./Markdown";
 
 const GUIDE = `# The nervous system
 
@@ -54,5 +54,36 @@ describe("Markdown", () => {
       { type: "list", ordered: false, items: [{ text: "first line continues here", children: [] }] },
       { type: "paragraph", text: "A paragraph that wraps." },
     ]);
+  });
+
+  it("splits the guide into spoken parts that match the numbered parts on screen", () => {
+    const parts = speechParts(GUIDE);
+    expect(parts).toEqual([
+      "The nervous system.",
+      "Functions.",
+      "The nervous system has three jobs:",
+      "Sense changes inside and outside the body.",
+      "Process the information.",
+      "Respond with action.",
+      "Cells.",
+      "Neurons carry signals. Dendrites receive them. The axon sends them on.",
+      "Glia support neurons.",
+      "The professor said this will be on the exam.",
+      "Quick review.",
+      "Sense, process, respond.",
+    ]);
+    const { container } = render(<Markdown text={GUIDE} active={7} />);
+    const numbered = [...container.querySelectorAll("[data-part]")];
+    expect(numbered.map((el) => Number(el.getAttribute("data-part")))).toEqual(parts.map((_, i) => i));
+    // Nested items belong to their parent's part, so they get no number of their own.
+    expect(container.querySelectorAll("li li[data-part]")).toHaveLength(0);
+    const reading = container.querySelectorAll(".is-reading");
+    expect(reading).toHaveLength(1);
+    expect(reading[0].textContent).toMatch(/^Neurons carry signals/);
+  });
+
+  it("takes the formatting marks out of spoken text", () => {
+    expect(plainText("**Bold**, __also bold__, *italic* and `code`")).toBe("Bold, also bold, italic and code");
+    expect(plainText("2 * 3 * 4")).toBe("2 * 3 * 4");
   });
 });

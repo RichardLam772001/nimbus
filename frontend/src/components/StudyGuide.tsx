@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { api } from "../api";
 import { ChatGptSteps } from "./ChatGptSteps";
-import { Markdown } from "./Markdown";
+import { GuideReader } from "./GuideReader";
 import type { Deck } from "../types";
 
 interface Props {
@@ -45,9 +45,7 @@ export function StudyGuide({ deck, onSaved }: Props) {
   if (!making && deck.guide) {
     return (
       <div className="guide-wrap">
-        <article className="sheet guide" aria-label="Study guide">
-          <Markdown text={deck.guide} />
-        </article>
+        <GuideReader text={deck.guide} />
         <div className="guide__actions">
           <button type="button" className="link-button" onClick={() => setMaking(true)}>
             Make a new study guide

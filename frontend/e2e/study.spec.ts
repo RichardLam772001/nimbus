@@ -133,3 +133,81 @@ test("make a study guide with ChatGPT and read it", async ({ page }) => {
   await expect(guide).not.toContainText("Sure!");
   await expect(page.getByRole("button", { name: "Make a new study guide" })).toBeVisible();
 });
+
+test("listen to the study guide with the built-in voice; the natural voice downloads only when asked", async ({ page }) => {
+  // A stand-in for the browser's voices, so the test is the same on every machine.
+  await page.addInitScript(() => {
+    const said: string[] = [];
+    (window as unknown as { said: string[] }).said = said;
+    let current: SpeechSynthesisUtterance | null = null;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const synth = {
+      speaking: false,
+      pending: false,
+      getVoices: () => [],
+      addEventListener() {},
+      removeEventListener() {},
+      speak(u: SpeechSynthesisUtterance) {
+        current = u;
+        said.push(u.text);
+        timer = setTimeout(() => u.onend?.(new Event("end") as SpeechSynthesisEvent), 1000);
+      },
+      cancel() {
+        clearTimeout(timer);
+        const u = current;
+        current = null;
+        u?.onerror?.({ error: "interrupted" } as SpeechSynthesisErrorEvent);
+      },
+    };
+    Object.defineProperty(window, "speechSynthesis", { value: synth });
+  });
+  const modelRequests: string[] = [];
+  await page.route(/huggingface\.co|hf\.co/, (route) => {
+    modelRequests.push(route.request().url());
+    return route.abort();
+  });
+
+  await mockApi(page, { llmConfigured: false });
+  await page.goto("/decks/1");
+  await page.getByRole("tab", { name: "Study guide" }).click();
+  const reply = "```markdown\n# Osmosis\n## Key ideas\n- **Osmosis** moves water toward higher solute concentration\n- Cells swell in pure water\n```";
+  await page.getByLabel("ChatGPT's reply").fill(reply);
+  await page.getByRole("button", { name: "Save study guide" }).click();
+
+  const guide = page.getByRole("article", { name: "Study guide" });
+  await expect(page.getByRole("radio", { name: "Built-in" })).toBeChecked();
+  await page.getByRole("button", { name: "Read aloud" }).click();
+  await expect(guide.locator(".is-reading")).toHaveText("Osmosis");
+  await expect(guide.locator(".is-reading")).toHaveText(/Osmosis moves water/);
+  await page.getByRole("button", { name: "Pause" }).click();
+  await expect(page.getByRole("button", { name: "Resume" })).toBeVisible();
+  await expect(guide.locator(".is-reading")).toHaveText(/Osmosis moves water/);
+  await page.getByRole("button", { name: "Next" }).click();
+  await expect(guide.locator(".is-reading")).toHaveText("Cells swell in pure water");
+  await page.getByRole("button", { name: "Resume" }).click();
+  await expect(page.getByText("4 parts")).toBeVisible();
+  expect(await page.evaluate(() => (window as unknown as { said: string[] }).said)).toEqual([
+    "Osmosis.",
+    "Key ideas.",
+    "Osmosis moves water toward higher solute concentration.",
+    "Cells swell in pure water.",
+  ]);
+
+  // Choosing the natural voice explains the download; nothing is fetched until the button is pressed.
+  await page.getByRole("radio", { name: "Natural" }).check();
+  await expect(page.getByText(/one-time download of about 115 MB/)).toBeVisible();
+  await expect(page.getByRole("button", { name: "Read aloud" })).toBeDisabled();
+  await page.waitForTimeout(500);
+  expect(modelRequests).toEqual([]);
+  await page.getByRole("button", { name: "Download natural voice (115 MB)" }).click();
+  await expect(page.getByRole("alert")).toContainText("The download didn't finish");
+  expect(modelRequests.length).toBeGreaterThan(0);
+  await expect(page.getByRole("button", { name: "Try again" })).toBeVisible();
+
+  // The choice is remembered, and the built-in voice is one click away.
+  await page.reload();
+  await page.getByRole("tab", { name: "Study guide" }).click();
+  await expect(page.getByRole("radio", { name: "Natural" })).toBeChecked();
+  await page.getByRole("button", { name: "Keep the built-in voice" }).click();
+  await expect(page.getByRole("radio", { name: "Built-in" })).toBeChecked();
+});

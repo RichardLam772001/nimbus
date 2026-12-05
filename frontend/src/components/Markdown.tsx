@@ -101,19 +101,82 @@ export function inline(text: string): ReactNode[] {
   });
 }
 
-function renderBlocks(blocks: Block[], key = ""): ReactNode[] {
+/** Markdown with the formatting marks taken out, for reading aloud. */
+export function plainText(text: string): string {
+  return text
+    .split(INLINE)
+    .map((part) => {
+      if (/^(\*\*|__)[^*_]+\1$/.test(part)) return part.slice(2, -2);
+      if (/^`[^`]+`$/.test(part) || /^\*[^*\s][^*]*\*$/.test(part)) return part.slice(1, -1);
+      return part;
+    })
+    .join("")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+/** End a spoken line with punctuation so voices pause between lines. */
+function sentence(text: string): string {
+  const t = plainText(text);
+  return !t || /[.!?:;…]["'”’)]*$/.test(t) ? t : `${t}.`;
+}
+
+function itemText(item: Item): string {
+  const nested = item.children.flatMap((block) => (block.type === "list" ? block.items.map(itemText) : []));
+  return [sentence(item.text), ...nested].filter(Boolean).join(" ");
+}
+
+/**
+ * The guide split into the parts it is read aloud in: each heading, paragraph,
+ * quote and top-level list item (with its sub-points). Part numbers match the
+ * `data-part` attributes Markdown renders, so the part being read can be highlighted.
+ */
+export function speechParts(text: string): string[] {
+  const parts: string[] = [];
+  for (const block of parseMarkdown(text)) {
+    if (block.type === "list") parts.push(...block.items.map(itemText));
+    else if (block.type !== "rule") parts.push(sentence(block.text));
+  }
+  return parts;
+}
+
+function partProps(part: number | undefined, active: number | undefined) {
+  if (part === undefined) return {};
+  return { "data-part": part, className: part === active ? "is-reading" : undefined };
+}
+
+/**
+ * Top-level blocks and top-level list items are numbered in the same order as
+ * speechParts. Nested blocks get no number.
+ */
+function renderBlocks(blocks: Block[], key = "", active?: number): ReactNode[] {
+  const top = key === "";
+  let part = 0;
   return blocks.map((block, i) => {
     const k = `${key}${i}`;
+    const own = top && block.type !== "list" && block.type !== "rule" ? partProps(part++, active) : {};
     switch (block.type) {
       case "heading": {
         // The page already has an h1, so guide headings start one level down.
         const Tag = (["h2", "h3", "h4", "h5", "h6", "h6"] as const)[block.level - 1];
-        return <Tag key={k}>{inline(block.text)}</Tag>;
+        return (
+          <Tag key={k} {...own}>
+            {inline(block.text)}
+          </Tag>
+        );
       }
       case "paragraph":
-        return <p key={k}>{inline(block.text)}</p>;
+        return (
+          <p key={k} {...own}>
+            {inline(block.text)}
+          </p>
+        );
       case "quote":
-        return <blockquote key={k}>{inline(block.text)}</blockquote>;
+        return (
+          <blockquote key={k} {...own}>
+            {inline(block.text)}
+          </blockquote>
+        );
       case "rule":
         return <hr key={k} />;
       case "list": {
@@ -121,7 +184,7 @@ function renderBlocks(blocks: Block[], key = ""): ReactNode[] {
         return (
           <Tag key={k}>
             {block.items.map((item, j) => (
-              <li key={j}>
+              <li key={j} {...(top ? partProps(part++, active) : {})}>
                 {inline(item.text)}
                 {item.children.length > 0 && renderBlocks(item.children, `${k}-${j}-`)}
               </li>
@@ -133,6 +196,6 @@ function renderBlocks(blocks: Block[], key = ""): ReactNode[] {
   });
 }
 
-export function Markdown({ text, className }: { text: string; className?: string }) {
-  return <div className={className}>{renderBlocks(parseMarkdown(text))}</div>;
+export function Markdown({ text, className, active }: { text: string; className?: string; active?: number }) {
+  return <div className={className}>{renderBlocks(parseMarkdown(text), "", active)}</div>;
 }

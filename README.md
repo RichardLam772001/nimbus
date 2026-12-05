@@ -76,6 +76,23 @@ Each study set has a **Study guide** tab: the material with the filler cut out, 
 - **In the app:** with an API key, the full app can write the guide itself (`POST /api/decks/:id/guide`).
 - **Display:** guides are stored as Markdown and shown by a small renderer (`components/Markdown.tsx`) that builds React elements directly, so pasted text can never inject HTML. Printing the page prints just the guide.
 
+## Reading the guide aloud
+
+The study guide has a player: **Read aloud**, pause and resume, back and next, stop, speed, and a choice of speaker. It reads one part at a time (a heading, a paragraph, or a list item with its sub-points) and highlights the part being read, scrolling it into view.
+
+There are two voices, and both are free and work in the GitHub Pages version:
+
+- **Built-in (the default).** The voices that come with the browser and operating system (the Web Speech API). Instant, offline, and nothing to download. Quality depends on the device: good on Mac, iPhone and Edge, plainer elsewhere. Text is spoken a sentence at a time, which avoids Chrome's habit of cutting off long speech after about 15 seconds.
+- **Natural (opt in).** [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M), an Apache-2.0 speech model, run in the browser by [kokoro-js](https://www.npmjs.com/package/kokoro-js). Nothing is downloaded until someone presses **Download natural voice**. Then their browser fetches the 92 MB model (8-bit) from Hugging Face, plus a 21 MB speech runtime served from this site. The browser keeps both, so later visits start in under a second and work offline. **Remove it** deletes the download. The guide text never leaves the device.
+
+How the natural voice runs (`src/speech/`):
+
+- The model runs in a Web Worker (`kokoro.worker.ts`), so the page stays smooth. Its code (about 2 MB) is only loaded once someone opts in, and the main bundle doesn't include it.
+- It runs on the CPU (WebAssembly). On a recent Mac it makes speech about 1.25× slower than it plays, so there are short pauses between sentences. The player queues the whole current part and the next part, so the model never sits idle. WebGPU with the same model was slower in testing, and the full-precision GPU model is 326 MB. Multi-threading would help, but it needs cross-origin isolation headers, which GitHub Pages can't send.
+- Generated audio is kept in memory by speaker, speed and sentence, so pausing and resuming or going back replays instantly.
+
+Voice settings live in their own `localStorage` key, `nimbus.readaloud`, apart from study progress. Bad or unknown values fall back to the defaults.
+
 ## Saved progress in the browser version
 
 People's progress lives in their browser's `localStorage`, so every release must read what every earlier release wrote. The rules, which are enforced in `src/local/store.ts` and tested in `src/local/store.test.ts` against a fixture saved exactly as the first public release saves data:
@@ -263,6 +280,8 @@ frontend/
     components/CatPanel.tsx  the cat being fed: speech bubble, bowl, renaming
     components/CatPicker.tsx every cat (choose who to feed, see what's locked) and the study-mode switcher
     components/UnlockDialog.tsx
+    components/StudyGuide.tsx, GuideReader.tsx, Markdown.tsx   the guide, its player, and the Markdown renderer
+    speech/                  read-aloud: browser voice, Kokoro worker and client, playback hook, settings
     pages/                   Home, NewDeck, DeckPage (kept and left out), Study
     lib/studyQueue.ts        round logic
     styles.css               design tokens and all styles

@@ -1269,7 +1269,7 @@ del {
 
 /* ---------- Study guide ---------- */
 
-.tabs + [role="tabpanel"] > .guide-wrap > .guide,
+.tabs + [role="tabpanel"] > .guide-wrap > :first-child,
 .tabs + [role="tabpanel"] > .guide-maker > .guide-intro {
   border-top-left-radius: 0;
 }
@@ -1332,6 +1332,134 @@ del {
 .guide__actions {
   margin-top: 1rem;
 }
+.guide [data-part] {
+  scroll-margin: 6rem;
+  border-radius: 6px;
+  transition: background-color 0.2s;
+}
+.guide .is-reading {
+  background: var(--blue-soft);
+  box-shadow: -0.5rem 0 0 var(--blue-soft), 0.5rem 0 0 var(--blue-soft);
+}
+li.is-reading::marker {
+  color: var(--blue-dark);
+}
+
+/* ---------- Read aloud ---------- */
+
+.reader {
+  display: grid;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem;
+  margin-bottom: 1rem;
+}
+/* On wide screens the player stays in reach while you scroll a long guide. */
+@media (min-width: 861px) {
+  .reader--active {
+    position: sticky;
+    top: 0.75rem;
+    z-index: 2;
+  }
+}
+.reader__controls,
+.reader__settings,
+.reader__natural-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+}
+.reader__where {
+  margin-left: auto;
+  font-family: var(--pixel);
+  color: var(--ink-soft);
+}
+.reader__settings label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 700;
+}
+.reader__settings select {
+  font: inherit;
+  font-weight: 500;
+  max-width: 14rem;
+  padding: 0.2rem 0.5rem;
+  border: var(--edge) solid var(--line);
+  border-radius: var(--radius-control);
+  background: var(--card);
+  color: var(--ink);
+}
+.reader__engine {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  border: 0;
+  padding: 0;
+  margin: 0 0.5rem 0 0;
+}
+.reader__engine legend {
+  float: left;
+  font-weight: 700;
+  margin-right: 0.25rem;
+}
+.reader__engine label {
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.reader__engine input {
+  accent-color: var(--blue-dark);
+}
+.reader__natural {
+  border-top: 2px dotted var(--peg);
+  padding-top: 0.75rem;
+}
+.reader__natural p,
+.reader__note {
+  margin: 0 0 0.5rem;
+  color: var(--ink-soft);
+}
+.reader__note {
+  margin: 0;
+}
+@media (max-width: 560px) {
+  .reader {
+    padding: 0.85rem;
+  }
+  .reader__controls {
+    gap: 0.4rem;
+  }
+  .reader__controls .button.small {
+    padding-inline: 0.6rem;
+  }
+  .reader__where {
+    flex-basis: 100%;
+    margin-left: 0;
+    font-size: var(--step--1);
+  }
+  .reader__settings {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.5rem 0.75rem;
+  }
+  .reader__engine {
+    grid-column: 1 / -1;
+  }
+  .reader__settings > label {
+    display: contents;
+  }
+  .reader__settings select {
+    max-width: none;
+    width: 100%;
+  }
+}
+.reader__natural progress {
+  width: 100%;
+  max-width: 28rem;
+  height: 0.9rem;
+  accent-color: var(--blue);
+}
 .guide-maker {
   display: grid;
   gap: 1.5rem;
@@ -1351,6 +1479,7 @@ del {
   .topbar,
   .deck-head,
   .tabs,
+  .reader,
   .guide__actions,
   .local-note {
     display: none !important;
@@ -1359,6 +1488,10 @@ del {
     border: 0;
     box-shadow: none;
     padding: 0;
+  }
+  .guide .is-reading {
+    background: none;
+    box-shadow: none;
   }
 }
 
