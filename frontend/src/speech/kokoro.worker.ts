@@ -1,8 +1,8 @@
 /// <reference lib="webworker" />
 /**
  * Runs the Kokoro voice model off the main thread, so the page stays smooth
- * while audio is generated. Jobs run one at a time, in order; "clear" drops the
- * ones that haven't started (used when the reader skips or stops).
+ * while audio is generated. The page runs a few of these side by side and hands
+ * each one job at a time; jobs that arrive while one runs wait their turn.
  */
 import { env, KokoroTTS } from "kokoro-js";
 import type { FromWorker, ToWorker } from "./kokoroMessages";
@@ -61,9 +61,11 @@ async function pump() {
     const job = queue.shift()!;
     try {
       const tts = await load();
+      const started = performance.now();
       const audio = await tts.generate(job.text, { voice: job.voice as "af_heart", speed: job.speed });
       const samples = audio.audio as Float32Array;
-      post({ type: "audio", id: job.id, samples, rate: audio.sampling_rate }, [samples.buffer]);
+      const ms = Math.round(performance.now() - started);
+      post({ type: "audio", id: job.id, samples, rate: audio.sampling_rate, ms }, [samples.buffer]);
     } catch (error) {
       post({ type: "error", id: job.id, message: error instanceof Error ? error.message : String(error) });
     }

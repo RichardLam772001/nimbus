@@ -36,4 +36,12 @@ describe("splitSentences", () => {
     expect(chunks.join(" ")).toBe(long);
     expect(speechChunks("")).toEqual([]);
   });
+
+  it("starts a long first sentence with its opening phrase", () => {
+    expect(speechChunks("Nervous system: Responsible for sensing information, processing it, and producing a response.")).toEqual([
+      "Nervous system:",
+      "Responsible for sensing information, processing it, and producing a response.",
+    ]);
+    expect(speechChunks("Short one, really.")).toEqual(["Short one, really."]);
+  });
 });

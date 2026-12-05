@@ -32,6 +32,7 @@ vi.mock("../speech/natural", () => ({
     load: naturalMock.load,
     unlock: naturalMock.unlock,
     speak: vi.fn(() => new Promise(() => {})),
+    warm: vi.fn(),
   },
 }));
 

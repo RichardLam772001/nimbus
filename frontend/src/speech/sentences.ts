@@ -37,8 +37,11 @@ export function splitSentences(text: string, max = 220): string[] {
  * sentence stays on its own, so the first audio of a part is ready quickly.
  */
 export function speechChunks(text: string, max = 160): string[] {
-  const [first, ...rest] = splitSentences(text);
-  if (first === undefined) return [];
+  const [whole, ...more] = splitSentences(text);
+  if (whole === undefined) return [];
+  // A long first sentence starts with its opening phrase ("Nervous system:"), so
+  // there's something to play while the rest of it is made.
+  const [first, ...rest] = [...openingPhrase(whole), ...more];
   const out = [first];
   let chunk = "";
   for (const sentence of rest) {
@@ -49,4 +52,11 @@ export function speechChunks(text: string, max = 160): string[] {
   }
   if (chunk) out.push(chunk);
   return out;
+}
+
+/** Split a long sentence after its first comma, colon or dash, if that leaves a short opening. */
+function openingPhrase(sentence: string): string[] {
+  if (sentence.length < 70) return [sentence];
+  const match = /^(.{8,60}?[,:;—–])\s+(.{20,})$/s.exec(sentence);
+  return match ? [match[1], match[2]] : [sentence];
 }

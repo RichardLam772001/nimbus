@@ -84,6 +84,24 @@ export function GuideReader({ text }: { text: string }) {
     saveSettings(next);
   }
 
+  // Once the natural voice is ready, quietly make the start of every section, so
+  // Play starts at once wherever it's pressed.
+  const voiceKey = `${settings.naturalVoice}|${settings.rate}`;
+  useEffect(() => {
+    if (!useNatural || naturalState.status !== "ready") return;
+    const openings = new Set<number>();
+    for (let i = 0; i < Math.min(2, parts.length); i++) openings.add(i);
+    for (const s of sections) {
+      openings.add(s.start);
+      if (s.parts > 1) openings.add(s.start + 1);
+    }
+    natural.warm(
+      [...openings].sort((a, b) => a - b).map((i) => parts[i]),
+      { rate: settings.rate, voice: settings.naturalVoice },
+    );
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [useNatural, naturalState.status, parts, sections, voiceKey]);
+
   // Already downloaded on an earlier visit: start it up from the cache, no network needed.
   useEffect(() => {
     if (useNatural && cached && naturalState.status === "absent") natural.load();
