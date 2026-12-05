@@ -118,7 +118,9 @@ export function QuestionCard({ question, result, submitting, onAnswer, onNext }:
         <div className={`feedback ${result.correct ? "feedback--right" : "feedback--wrong"}`} role="status">
           <p className="feedback__head">
             {result.correct
-              ? result.kibble_earned > 1
+              ? result.pets_earned > 0
+                ? `Right. ${result.cat.name} is too full to eat, so you earned her ${result.pets_earned > 1 ? `${result.pets_earned} pets` : "a pet"}. Give it next to her.`
+                : result.kibble_earned > 1
                 ? `Right. ${result.progress.streak} in a row earns ${result.cat.name} a bonus kibble.`
                 : `Right. ${result.cat.name} gets a kibble.`
               : question.kind === "fill"
@@ -150,12 +152,14 @@ export function Study() {
   const [bowl, setBowl] = useState(0);
   const [turn, setTurn] = useState(0);
   const [earned, setEarned] = useState(0);
+  const [petsEarned, setPetsEarned] = useState(0);
 
   const begin = useCallback((ids: number[]) => {
     setRound(startRound(ids));
     setResult(null);
     setMood(undefined);
     setEarned(0);
+    setPetsEarned(0);
     setBowl(0);
   }, []);
 
@@ -202,9 +206,10 @@ export function Study() {
         setMood(res.correct ? "happy" : "sad");
         setTurn((t) => t + 1);
         if (res.correct) {
-          setFeedKey((k) => k + 1);
+          if (res.kibble_earned > 0) setFeedKey((k) => k + 1);
           setBowl((b) => b + res.kibble_earned);
           setEarned((e) => e + res.kibble_earned);
+          setPetsEarned((p) => p + res.pets_earned);
         }
       } catch (e) {
         setError(e instanceof Error ? e.message : String(e));
@@ -286,7 +291,9 @@ export function Study() {
               {stats.right} of {stats.asked} right the first time
             </h2>
             <p>
-              You fed her {earned} kibble this round.
+              {petsEarned > 0
+                ? `You fed her ${earned} kibble and earned ${petsEarned} ${petsEarned === 1 ? "pet" : "pets"} this round.`
+                : `You fed her ${earned} kibble this round.`}
               {stats.missed.length > 0 && " The ones you missed are worth another look."}
             </p>
             <div className="finished__actions">
@@ -314,7 +321,7 @@ export function Study() {
           turn={turn}
           size="small"
         />
-        {active?.mood === "full" && !mood && <p className="study__hint">She's full. Pick someone hungrier below.</p>}
+        {active?.mood === "full" && !mood && <p className="study__hint">She's full, so right answers earn her pets instead. Or pick someone hungrier below.</p>}
         <CatSwitcher />
       </aside>
 

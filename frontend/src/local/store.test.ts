@@ -21,8 +21,10 @@ describe("progress from the first public release", () => {
   it("keeps every study set, answer count, cat and name", async () => {
     write(release1);
     const cats = await localApi.cats();
-    expect(cats.progress).toEqual(release1.progress);
-    expect(cats.cats.find((c) => c.key === "biscuit")).toMatchObject({ name: "Sir Biscuit", unlocked: true, kibble_eaten: 7 });
+    // Everything from release 1 is kept; later releases only add fields with starting values.
+    expect(cats.progress).toEqual({ ...release1.progress, pets_banked: 0 });
+    expect(cats.cats.find((c) => c.key === "biscuit")).toMatchObject({ name: "Sir Biscuit", unlocked: true, kibble_eaten: 7, pets: 0 });
+    expect(cats.cats.find((c) => c.key === "biscuit")!.happiness).toBeGreaterThan(0);
     const deck = await localApi.deck(7);
     expect(deck.title).toBe("Neuro week 2");
     expect(deck.questions.find((q) => q.id === 700)).toMatchObject({ times_seen: 3, times_correct: 2 });

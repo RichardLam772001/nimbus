@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
 import { api } from "../api";
-import type { AnswerResult, Cat, CatsResponse, Progress } from "../types";
+import type { AnswerResult, Cat, CatsResponse, Interaction, PetResult, Progress } from "../types";
 
 interface CatContextValue {
   cats: Cat[];
@@ -11,6 +11,8 @@ interface CatContextValue {
   feedNext: (key: string) => Promise<void>;
   rename: (key: string, name: string) => Promise<void>;
   applyAnswer: (result: AnswerResult) => void;
+  /** Spend an earned pet on the cat being fed. */
+  pet: (kind: Interaction) => Promise<PetResult>;
 }
 
 const CatContext = createContext<CatContextValue | null>(null);
@@ -45,8 +47,17 @@ export function CatProvider({ children }: { children: ReactNode }) {
   const progress = data?.progress ?? null;
   const active = cats.find((c) => c.key === progress?.active_cat) ?? null;
 
+  const pet = useCallback(
+    async (kind: Interaction) => {
+      const result = await api.petCat(progress?.active_cat ?? "nimbus", kind);
+      setData((prev) => prev && { progress: result.progress, cats: prev.cats.map((c) => (c.key === result.cat.key ? result.cat : c)) });
+      return result;
+    },
+    [progress?.active_cat],
+  );
+
   return (
-    <CatContext.Provider value={{ cats, progress, active, refresh, feedNext, rename, applyAnswer }}>
+    <CatContext.Provider value={{ cats, progress, active, refresh, feedNext, rename, applyAnswer, pet }}>
       {children}
     </CatContext.Provider>
   );

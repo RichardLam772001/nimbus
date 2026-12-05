@@ -67,6 +67,15 @@ Frontend: `VITE_API_URL` is the backend's URL. Leave it empty locally.
   - If the reply can't be used, the error says what to do, for example asking ChatGPT to continue a JSON answer that stopped partway.
 - **In the app (needs a key):** set `LLM_API_KEY`, or a provider's own key variable, and the app calls the model itself through LiteLLM. `GET /api/health` reports `llm_configured`, and the form only enables this option when a key is set.
 
+## More questions
+
+The **Questions** tab has **More questions**, which adds questions to a study set you already have. It's the same round trip: copy a prompt into ChatGPT, paste the reply back. You pick how many (5 to 20).
+
+- The prompt (`prompts.chatgpt_more_prompt`) has the question rules, the set's kept study points (numbered), and every question the set already has, with the instruction not to repeat or reword them.
+- ChatGPT replies with `{"questions": [...]}` in a ```json block. Its questions go through the same checks as always, and only the question types the set uses are kept.
+- Repeats are skipped when they're added: a question whose wording matches one the set has (ignoring case and punctuation) isn't added twice. If everything was a repeat, the dialog says so and stays open.
+- With an API key, **Write them in the app** does it without ChatGPT.
+
 ## Study guides
 
 Each study set has a **Study guide** tab: the material with the filler cut out, holding only what you need to learn it. It's organised by topic, with key terms in bold, and ends with a quick review.
@@ -160,7 +169,8 @@ The five starters and the five pups are drawn from a reference sheet of pixel pe
 - Right answers feed whichever cat you chose. Pick one with **Feed [name]** on the home page, or with the small cat buttons beside the questions.
 - A right answer earns 1 kibble, which adds 6% to how full she is. Every 5th right answer in a row earns a bonus kibble.
 - A wrong answer resets the streak and makes her sad. Nothing is taken away.
-- Because each cat gets hungry at her own rate, the cats need feeding at different times. A cat under 25% is marked hungry. At 90% or more she's full, and the study screen suggests feeding someone else.
+- Because each cat gets hungry at her own rate, the cats need feeding at different times. A cat under 25% is marked hungry. At 90% or more she's full.
+- **A full cat doesn't eat.** A right answer while she's full earns a **pet** instead of kibble, so cats are never overfed. Pets wait beside her until you choose one: head pat, chin scratch, ear scritch, belly rub or brush. Each pet adds 10% happiness, and she reacts with hearts and a line that depends on what you chose. Happiness wears off at 1% an hour, slower than hunger, and is shown as five hearts under her fullness. Earned pets can go to any unlocked cat.
 - When an answer crosses an unlock threshold, a dialog introduces the new cat and offers to start feeding her.
 - Click a cat's name to rename her.
 
@@ -215,6 +225,7 @@ To add a cat:
 | `GET /api/cats` | All cats (locked and unlocked), how full each one is, her mood, and overall progress, including which cat is being fed. |
 | `PATCH /api/cats/:key` `{name}` | Rename an unlocked cat. |
 | `POST /api/cats/:key/feed-next` | Choose which cat right answers feed. |
+| `POST /api/cats/:key/pet` `{kind}` | Spend an earned pet (`head_pat`, `chin_scratch`, `ear_scritch`, `belly_rub`, `brush`). Returns the cat, now happier, and `progress`. 400 when no pets are left. |
 | `GET /api/decks` | List study sets with counts. |
 | `POST /api/decks/prompt` (multipart) | Same fields as `POST /api/decks`. Returns `prompt`, `chars` and the parsed `sources`, for pasting into ChatGPT. No model call is made. |
 | `POST /api/decks/import` (JSON) | `title`, `include_mc`, `include_fill`, `sources` (from `/decks/prompt`) and `reply` (ChatGPT's answer). Returns the study set, or a 400 that says how to fix the reply. |
@@ -223,7 +234,10 @@ To add a cat:
 | `GET /api/decks/:id/guide/prompt` | The prompt to paste into ChatGPT to write the study guide. |
 | `PUT /api/decks/:id/guide` `{guide}` | Save a pasted study guide (the ```markdown block is extracted). |
 | `POST /api/decks/:id/guide` | Write the study guide with the app's model (needs a key). |
-| `POST /api/questions/:id/answer` `{answer}` | Grades the answer, feeds the chosen cat, and returns `correct`, `answer`, `explanation`, `kibble_earned`, `cat`, `progress` and `unlocked` (any cats this answer unlocked). |
+| `GET /api/decks/:id/questions/prompt?count=10` | The prompt to paste into ChatGPT for more questions (1 to 30). |
+| `PUT /api/decks/:id/questions` `{reply}` | Add the questions in ChatGPT's reply, skipping repeats. Returns `added` and the study set. |
+| `POST /api/decks/:id/questions` `{count}` | Write more questions with the app's model (needs a key). |
+| `POST /api/questions/:id/answer` `{answer}` | Grades the answer, feeds the chosen cat, and returns `correct`, `answer`, `explanation`, `kibble_earned`, `pets_earned` (instead of kibble when she's full), `cat`, `progress` and `unlocked` (any cats this answer unlocked). |
 
 When `ACCESS_CODE` is set, every call except `/health` needs an `X-Access-Code` header.
 

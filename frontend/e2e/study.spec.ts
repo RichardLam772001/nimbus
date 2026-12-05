@@ -261,3 +261,52 @@ test("fold sections, play just one, and get cheered on by the cats", async ({ pa
   await expect(cat.locator(".cheer-cat__bubble")).not.toHaveText(before ?? "");
 });
 
+test("a full cat earns pets instead of kibble, and you choose how to pet her", async ({ page }) => {
+  await mockApi(page);
+  await page.goto("/");
+  await page.getByRole("button", { name: "Feed Toast" }).click();
+  await page.goto("/decks/1/study");
+  await expect(page.getByText(/right answers earn her pets instead/)).toBeVisible();
+
+  const prompt = page.locator("#question-prompt");
+  if ((await prompt.textContent())?.includes("ATP")) await page.getByRole("button", { name: /Mitochondria/ }).click();
+  else {
+    await page.getByLabel("Your answer").fill("solute");
+    await page.getByRole("button", { name: "Check answer" }).click();
+  }
+  await expect(page.getByRole("status").filter({ hasText: "Toast is too full to eat, so you earned her a pet" })).toBeVisible();
+
+  const panel = page.getByRole("region", { name: /Toast, the cat you're feeding/ });
+  await expect(panel.getByText("You earned a pet.")).toBeVisible();
+  await expect(panel.getByRole("meter", { name: "How happy she is" })).toHaveAttribute("aria-valuenow", "50");
+  await panel.getByRole("button", { name: "Belly rub" }).click();
+  await expect(panel.locator(".speech")).toContainText("It's a trap");
+  await expect(panel.getByRole("meter", { name: "How happy she is" })).toHaveAttribute("aria-valuenow", "60");
+  await expect(panel.getByRole("button", { name: "Belly rub" })).toHaveCount(0);
+});
+
+test("add more questions to a study set through ChatGPT", async ({ page }) => {
+  await mockApi(page, { llmConfigured: false });
+  await page.goto("/decks/1");
+  await page.getByRole("tab", { name: "Questions" }).click();
+  await page.getByRole("button", { name: "More questions" }).click();
+
+  const dialog = page.getByRole("dialog", { name: /More questions for/ });
+  await expect(dialog.getByLabel("Prompt for ChatGPT")).toHaveValue(/Write 10 questions/);
+  await dialog.getByLabel("How many").selectOption("5");
+  await expect(dialog.getByLabel("Prompt for ChatGPT")).toHaveValue(/Write 5 questions/);
+
+  const fresh = { type: "mc", prompt: "Which organelle makes ATP?", choices: ["Golgi", "Mitochondrion", "Lysosome", "Nucleus"], answer: "Mitochondrion" };
+  const repeat = { type: "mc", prompt: "Where is ATP made?", choices: ["Nucleus", "Mitochondria", "Ribosome", "Vacuole"], answer: "Mitochondria" };
+  await dialog.getByLabel("ChatGPT's reply").fill(JSON.stringify({ questions: [repeat] }));
+  await dialog.getByRole("button", { name: "Add these questions" }).click();
+  await expect(dialog.getByRole("alert")).toContainText("already has");
+
+  await dialog.getByLabel("ChatGPT's reply").fill("```json\n" + JSON.stringify({ questions: [fresh, repeat] }) + "\n```");
+  await dialog.getByRole("button", { name: "Add these questions" }).click();
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await expect(page.getByRole("status").filter({ hasText: "Added 1 new question" })).toBeVisible();
+  await expect(page.getByText("Which organelle makes ATP?")).toBeVisible();
+  await expect(page.getByText("3 questions", { exact: true })).toBeVisible();
+});
+

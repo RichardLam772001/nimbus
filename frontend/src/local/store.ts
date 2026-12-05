@@ -25,7 +25,7 @@ export const STORAGE_KEY = "nimbus.local.v1";
 export const BACKUP_PREFIX = "nimbus.local.backup.";
 
 /** The current schema. Bump it and add a step to MIGRATIONS when the stored shape changes. */
-export const SCHEMA = 2;
+export const SCHEMA = 3;
 
 export interface StoredQuestion extends Question {
   accepted: string[];
@@ -41,6 +41,10 @@ export interface StoredCat {
   name: string;
   fullness: number;
   kibble_eaten: number;
+  happiness: number;
+  /** When happiness was last written; it wears off from here. */
+  happy_at: number;
+  pets: number;
   updated_at: number;
 }
 
@@ -54,14 +58,14 @@ export interface State {
 
 interface Snapshot {
   progress: Progress;
-  cats: Record<string, Omit<StoredCat, "updated_at">>;
+  cats: Record<string, Omit<StoredCat, "updated_at" | "happiness" | "happy_at" | "pets"> & Partial<StoredCat>>;
   decks: StoredDeck[];
 }
 
 // snapshot.json is optional: without it the browser version starts empty.
 const found = import.meta.glob<Snapshot>("./snapshot.json", { eager: true, import: "default" });
 const snapshot: Snapshot = found["./snapshot.json"] ?? {
-  progress: { kibble_total: 0, streak: 0, best_streak: 0, total_correct: 0, total_wrong: 0, active_cat: "nimbus" },
+  progress: { kibble_total: 0, streak: 0, best_streak: 0, total_correct: 0, total_wrong: 0, active_cat: "nimbus", pets_banked: 0 },
   cats: {},
   decks: [],
 };
@@ -77,6 +81,17 @@ const MIGRATIONS: Record<number, (state: Loose) => void> = {
   // 2: study guides. Each study set gets an empty guide.
   2: (state) => {
     for (const deck of state.decks ?? []) deck.guide ??= "";
+  },
+  // 3: pets. Cats get happiness and a pet count; progress keeps the pets earned while a cat was full.
+  3: (state) => {
+    for (const cat of Object.values<Loose>(state.cats ?? {})) {
+      if (cat && typeof cat === "object") {
+        cat.happiness ??= 50;
+        cat.happy_at ??= Date.now();
+        cat.pets ??= 0;
+      }
+    }
+    if (state.progress && typeof state.progress === "object") state.progress.pets_banked ??= 0;
   },
 };
 
@@ -97,6 +112,7 @@ export function normalize(state: Loose, now = Date.now()): State {
   p.total_correct = num(p.total_correct);
   p.total_wrong = num(p.total_wrong);
   p.active_cat = str(p.active_cat, "nimbus");
+  p.pets_banked = num(p.pets_banked);
 
   if (!state.cats || typeof state.cats !== "object" || Array.isArray(state.cats)) state.cats = {};
   for (const [key, cat] of Object.entries<Loose>(state.cats)) {
@@ -107,6 +123,9 @@ export function normalize(state: Loose, now = Date.now()): State {
     cat.name = str(cat.name, key.charAt(0).toUpperCase() + key.slice(1));
     cat.fullness = num(cat.fullness, 50);
     cat.kibble_eaten = num(cat.kibble_eaten);
+    cat.happiness = num(cat.happiness, 50);
+    cat.happy_at = num(cat.happy_at, now);
+    cat.pets = num(cat.pets);
     cat.updated_at = num(cat.updated_at, now);
   }
 
@@ -134,7 +153,7 @@ export function normalize(state: Loose, now = Date.now()): State {
 
 function fromSnapshot(now = Date.now()): State {
   const cats: Record<string, StoredCat> = {};
-  for (const [key, c] of Object.entries(snapshot.cats)) cats[key] = { ...c, updated_at: now };
+  for (const [key, c] of Object.entries(snapshot.cats)) cats[key] = { happiness: 50, pets: 0, ...c, updated_at: now, happy_at: now };
   const state: Loose = {
     version: 1,
     schema: 1,

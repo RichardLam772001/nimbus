@@ -1,4 +1,4 @@
-import type { AnswerResult, CatsResponse, ChatGptPrompt, Deck, DeckSummary, ImportBody } from "./types";
+import type { AnswerResult, CatsResponse, ChatGptPrompt, Deck, DeckSummary, ImportBody, Interaction, MoreQuestionsResult, PetResult } from "./types";
 
 const BASE = (import.meta.env.VITE_API_URL ?? "").replace(/\/$/, "");
 const CODE_KEY = "nimbus.accessCode";
@@ -42,6 +42,9 @@ const httpApi = {
   renameCat: (key: string, name: string) =>
     request<CatsResponse>(`/cats/${key}`, { method: "PATCH", body: JSON.stringify({ name }) }),
   feedNext: (key: string) => request<CatsResponse>(`/cats/${key}/feed-next`, { method: "POST" }),
+  /** Spend an earned pet on a head pat, belly rub and so on. */
+  petCat: (key: string, kind: Interaction) =>
+    request<PetResult>(`/cats/${key}/pet`, { method: "POST", body: JSON.stringify({ kind }) }),
   decks: () => request<DeckSummary[]>("/decks"),
   deck: (id: number) => request<Deck>(`/decks/${id}`),
   createDeck: (form: FormData) => request<Deck>("/decks", { method: "POST", body: form }),
@@ -57,6 +60,15 @@ const httpApi = {
     request<Deck>(`/decks/${id}/guide`, { method: "PUT", body: JSON.stringify({ guide }) }),
   /** Write the study guide with the app's own model (needs an API key). */
   generateGuide: (id: number) => request<Deck>(`/decks/${id}/guide`, { method: "POST" }),
+  /** The prompt to paste into ChatGPT for more questions in a study set. */
+  moreQuestionsPrompt: (id: number, count: number) =>
+    request<{ prompt: string; chars: number }>(`/decks/${id}/questions/prompt?count=${count}`),
+  /** Add the questions from ChatGPT's reply to the study set. */
+  importMoreQuestions: (id: number, reply: string) =>
+    request<MoreQuestionsResult>(`/decks/${id}/questions`, { method: "PUT", body: JSON.stringify({ reply }) }),
+  /** Write more questions with the app's own model (needs an API key). */
+  generateMoreQuestions: (id: number, count: number) =>
+    request<MoreQuestionsResult>(`/decks/${id}/questions`, { method: "POST", body: JSON.stringify({ count }) }),
   answer: (questionId: number, answer: string) =>
     request<AnswerResult>(`/questions/${questionId}/answer`, {
       method: "POST",

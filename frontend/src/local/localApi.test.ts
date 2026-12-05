@@ -141,4 +141,45 @@ describe("study guides in the browser version", () => {
     await expect(localApi.saveGuide(first.id, "   ")).rejects.toThrow("Paste the study guide");
     await expect(localApi.generateGuide(first.id)).rejects.toThrow("ChatGPT");
   });
+
+  it("earns pets instead of kibble when she's full, and spends them on her", async () => {
+    const deck = await localApi.deck((await localApi.decks())[0].id);
+    const q = deck.questions.find((x) => x.kind === "mc")!;
+    const state = JSON.parse(localStorage.getItem(STORAGE_KEY)!);
+    state.cats.nimbus.fullness = 95;
+    state.cats.nimbus.updated_at = Date.now();
+    state.progress.active_cat = "nimbus";
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+
+    const right = await localApi.answer(q.id, q.answer);
+    expect(right).toMatchObject({ correct: true, kibble_earned: 0, pets_earned: 1 });
+    expect(right.progress.pets_banked).toBe(1);
+    expect(right.cat.fullness).toBeCloseTo(95, 0);
+
+    const happyBefore = right.cat.happiness!;
+    const petted = await localApi.petCat("nimbus", "belly_rub");
+    expect(petted.cat.happiness).toBeCloseTo(Math.min(happyBefore + 10, 100), 0);
+    expect(petted.cat.pets).toBe(1);
+    expect(petted.progress.pets_banked).toBe(0);
+    await expect(localApi.petCat("nimbus", "head_pat")).rejects.toThrow("Answer a question right");
+  });
+
+  it("adds more questions from ChatGPT's reply, skipping repeats", async () => {
+    const made = await localApi.importDeck({ title: "Neuro", include_mc: true, include_fill: true, reply: JSON.stringify(REPLY), sources: [{ name: "Pasted text", kind: "notes", text: "Neurons carry signals. Glia support neurons." }] });
+    const { prompt } = await localApi.moreQuestionsPrompt(made.id, 6);
+    expect(prompt).toContain("Write 6 questions");
+    expect(prompt).toContain("1. [Neurons] Neurons carry signals.");
+    expect(prompt).toContain("2. [Glia] Glia support neurons.");
+    expect(prompt).toContain("- What supports neurons?");
+    expect(prompt).not.toContain("<<<");
+
+    const fresh = { type: "mc", prompt: "Which cells carry signals?", choices: ["Neurons", "Glia", "Fat", "Bone"], answer: "Neurons", explanation: "", point_ids: [1] };
+    const repeat = { ...REPLY.questions[0] };
+    const result = await localApi.importMoreQuestions(made.id, "```json\n" + JSON.stringify({ questions: [fresh, repeat] }) + "\n```");
+    expect(result.added).toBe(1);
+    expect(result.deck.questions.map((q) => q.prompt)).toEqual(["What supports neurons?", "____ carry signals.", "Which cells carry signals?"]);
+    expect(result.deck.questions[2].topic).toBe("Neurons");
+    await expect(localApi.importMoreQuestions(made.id, "no json here")).rejects.toThrow("Couldn't find the questions");
+  });
 });
+

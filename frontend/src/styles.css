@@ -547,6 +547,76 @@ legend {
   font-variant-numeric: tabular-nums;
 }
 
+/* Happiness: pixel hearts, drawn on a 7×6 grid like the cats. */
+.hearts {
+  display: inline-flex;
+  gap: 4px;
+}
+.heart {
+  display: inline-block;
+  width: 14px;
+  height: 12px;
+  background: var(--peg);
+  clip-path: polygon(14.29% 0, 42.86% 0, 42.86% 16.67%, 57.14% 16.67%, 57.14% 0, 85.71% 0, 85.71% 16.67%, 100% 16.67%, 100% 50%, 85.71% 50%, 85.71% 66.67%, 71.43% 66.67%, 71.43% 83.33%, 57.14% 83.33%, 57.14% 100%, 42.86% 100%, 42.86% 83.33%, 28.57% 83.33%, 28.57% 66.67%, 14.29% 66.67%, 14.29% 50%, 0 50%, 0 16.67%, 14.29% 16.67%);
+}
+.heart.is-full {
+  background: #e0607a;
+}
+.fullness-row + .fullness-row {
+  margin-top: 0.35rem;
+}
+
+/* Pets: earned by right answers while she's too full to eat. */
+.pet-actions {
+  margin-top: 0.9rem;
+  padding: 0.75rem;
+  background: var(--red-soft);
+  border: 2px solid var(--line);
+  border-radius: var(--radius-control);
+}
+.pet-actions__label {
+  margin: 0 0 0.5rem;
+  font-weight: 700;
+}
+.pet-actions__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem;
+}
+.pet-hearts {
+  position: absolute;
+  left: 30%;
+  top: 10%;
+  pointer-events: none;
+}
+.pet-hearts .heart {
+  position: absolute;
+  width: 21px;
+  height: 18px;
+  opacity: 0;
+  animation: float-heart 1.6s steps(8, jump-none) forwards;
+}
+.pet-hearts .heart:nth-child(2) {
+  left: 28px;
+  animation-delay: 0.25s;
+}
+.pet-hearts .heart:nth-child(3) {
+  left: -24px;
+  animation-delay: 0.5s;
+}
+@keyframes float-heart {
+  0% { opacity: 1; transform: translateY(0); }
+  80% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-56px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pet-hearts .heart {
+    animation: none;
+    opacity: 1;
+  }
+}
+
 /* Cat picker */
 
 .cat-picker {
@@ -1025,6 +1095,67 @@ del {
 .markup__quote {
   color: var(--ink-soft);
   font-size: var(--step--1);
+}
+
+.question-list__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+}
+.question-list__count {
+  margin: 0;
+  font-family: var(--pixel);
+  font-size: var(--step-1);
+}
+.notice {
+  margin: 0 0 0.75rem;
+  padding: 0.6rem 0.9rem;
+  background: var(--green-soft);
+  border: 2px solid var(--green);
+  border-radius: var(--radius-control);
+  font-weight: 700;
+}
+
+/* More questions: a ChatGPT round trip in a dialog. */
+.more-questions {
+  width: min(46rem, 94vw);
+  max-height: 92vh;
+  padding: 1.5rem;
+  color: var(--ink);
+  background: var(--board);
+  border: var(--edge) solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--lift);
+}
+.more-questions::backdrop {
+  background: rgba(74, 44, 32, 0.45);
+}
+.more-questions__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.more-questions__head h2 {
+  margin: 0;
+}
+.more-questions__count {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 1rem;
+  font-weight: 700;
+}
+.more-questions .steps {
+  margin: 0;
+  padding: 0;
+}
+@media (max-width: 560px) {
+  .more-questions {
+    padding: 1rem;
+  }
 }
 
 .question-list {

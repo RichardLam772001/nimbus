@@ -1,4 +1,4 @@
-import type { Mood } from "../types";
+import type { Interaction, Mood } from "../types";
 
 /** What a cat "says" in her speech bubble, picked by mood and rotated by a counter. */
 const LINES: Record<Mood, string[]> = {
@@ -53,4 +53,32 @@ export function cheerLine(turn: number): string {
 
 export function doneLine(turn: number): string {
   return DONE[turn % DONE.length];
+}
+
+/** The things you can do for a cat who's too full to eat, in the order they're offered. */
+export const INTERACTIONS: { kind: Interaction; label: string }[] = [
+  { kind: "head_pat", label: "Head pat" },
+  { kind: "chin_scratch", label: "Chin scratch" },
+  { kind: "ear_scritch", label: "Ear scritch" },
+  { kind: "belly_rub", label: "Belly rub" },
+  { kind: "brush", label: "Brush" },
+];
+
+const REACTIONS: Record<Interaction, string[]> = {
+  head_pat: ["Mrrp! Head pats are the best.", "She pushes her head into your hand for more.", "Bonk. She head-butts you back."],
+  chin_scratch: ["Purrrrr… right there.", "Her eyes go all squinty.", "She tilts her chin up. More, please."],
+  ear_scritch: ["Scritch scritch. She melts.", "One ear flops. Total bliss.", "She leans her whole weight into it."],
+  belly_rub: ["It's a trap! …Okay, she allows it.", "She grabs your hand with all four paws, then purrs.", "Belly rubs, just this once. Don't tell anyone."],
+  brush: ["Sleek and shiny now.", "So fluffy she could float away.", "She rolls over for the other side."],
+};
+
+export function reactionLine(kind: Interaction, turn = 0): string {
+  const options = REACTIONS[kind];
+  return options[turn % options.length];
+}
+
+/** What she says while you have pets to give her. */
+export function wantsPetLine(turn = 0): string {
+  const options = ["Too full for kibble. A pet, though? Yes please.", "I couldn't eat another bite. Scratches?", "Stuffed. Belly rubs are allowed. Maybe."];
+  return options[turn % options.length];
 }

@@ -22,7 +22,9 @@ const BREEDS = [
 ] as const;
 
 export async function mockApi(page: Page, { totalCorrect = 0, llmConfigured = true } = {}) {
-  const progress = { kibble_total: totalCorrect, streak: 0, best_streak: 0, total_correct: totalCorrect, total_wrong: 0, active_cat: "nimbus" };
+  const progress = { kibble_total: totalCorrect, streak: 0, best_streak: 0, total_correct: totalCorrect, total_wrong: 0, active_cat: "nimbus", pets_banked: 0 };
+  const happiness: Record<string, number> = {};
+  const pets: Record<string, number> = {};
   const fullness: Record<string, number> = {
     nimbus: 30, mochi: 15, biscuit: 60, pebble: 50, toast: 92, pepper: 95, nori: 45, latte: 70, smoky: 20,
     kinako: 65, sky: 40, bean: 18, waffle: 55, dumpling: 80, maple: 55, yuzu: 92, chomp: 40,
@@ -36,6 +38,8 @@ export async function mockApi(page: Page, { totalCorrect = 0, llmConfigured = tr
       fullness: unlocked ? f : null,
       mood: !unlocked ? "locked" : mood ?? (f < 25 ? "hungry" : f >= 90 ? "full" : "content"),
       kibble_eaten: 0,
+      happiness: unlocked ? (happiness[key] ?? 50) : null,
+      pets: pets[key] ?? 0,
     };
   };
   const cats = () => ({ progress, cats: BREEDS.map((b) => cat(b[0])) });
@@ -92,6 +96,35 @@ export async function mockApi(page: Page, { totalCorrect = 0, llmConfigured = tr
       progress.active_cat = feed[1];
       return json(route, cats());
     }
+    const pet = /^\/cats\/(\w+)\/pet$/.exec(path);
+    if (pet) {
+      if (progress.pets_banked < 1) return json(route, { detail: "Answer a question right to earn another pet." }, 400);
+      progress.pets_banked -= 1;
+      happiness[pet[1]] = Math.min(100, (happiness[pet[1]] ?? 50) + 10);
+      pets[pet[1]] = (pets[pet[1]] ?? 0) + 1;
+      return json(route, { kind: req.postDataJSON().kind, cat: cat(pet[1], "happy"), progress });
+    }
+    if (path === "/decks/1/questions/prompt") {
+      const count = new URL(req.url()).searchParams.get("count");
+      const prompt = `Write ${count} questions... QUESTIONS THE STUDENT ALREADY HAS\n- Where is ATP made? ... \`\`\`json`;
+      return json(route, { prompt, chars: prompt.length });
+    }
+    if (path === "/decks/1/questions" && method === "PUT") {
+      const text = String(req.postDataJSON().reply);
+      const match = /\{[\s\S]*\}/.exec(text);
+      if (!match) return json(route, { detail: "Couldn't find the questions in that reply." }, 400);
+      if (!decks[0]) decks.push(deck("Bio midterm"));
+      const d = decks[0];
+      const seen = new Set(d.questions.map((q: any) => q.prompt));
+      let added = 0;
+      for (const q of JSON.parse(match[0]).questions) {
+        if (seen.has(q.prompt)) continue;
+        d.questions.push({ id: 100 + d.questions.length, kind: q.type, prompt: q.prompt, choices: q.choices ?? [], answer: q.answer, explanation: q.explanation ?? "", topic: "", times_seen: 0, times_correct: 0 });
+        added++;
+      }
+      d.question_count = d.questions.length;
+      return json(route, { added, deck: d });
+    }
     if (path === "/decks" && method === "GET") return json(route, decks);
     if (path === "/decks" && method === "POST") {
       const body = req.postData() ?? "";
@@ -118,16 +151,21 @@ export async function mockApi(page: Page, { totalCorrect = 0, llmConfigured = tr
       const correct = given === q.answer.toLowerCase() || given === "solutes";
       const before = progress.total_correct;
       progress.streak = correct ? progress.streak + 1 : 0;
-      progress.kibble_total += correct ? 1 : 0;
+      const full = fullness[progress.active_cat] >= 90;
+      const kibble = correct && !full ? 1 : 0;
+      const petsEarned = correct && full ? 1 : 0;
+      progress.kibble_total += kibble;
+      progress.pets_banked += petsEarned;
       progress.total_correct += correct ? 1 : 0;
       progress.total_wrong += correct ? 0 : 1;
-      fullness[progress.active_cat] = Math.min(100, fullness[progress.active_cat] + (correct ? 6 : 0));
+      fullness[progress.active_cat] = Math.min(100, fullness[progress.active_cat] + kibble * 6);
       const unlocked = BREEDS.filter((b) => before < b[3] && b[3] <= progress.total_correct).map((b) => cat(b[0]));
       return json(route, {
         correct,
         answer: q.answer,
         explanation: q.explanation,
-        kibble_earned: correct ? 1 : 0,
+        kibble_earned: kibble,
+        pets_earned: petsEarned,
         cat: cat(progress.active_cat, correct ? "happy" : "sad"),
         progress,
         unlocked,

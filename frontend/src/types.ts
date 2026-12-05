@@ -10,6 +10,24 @@ export interface Cat {
   fullness: number | null;
   mood: Mood;
   kibble_eaten: number;
+  /** 0-100; null while locked. Pets raise it, and it slowly wears off. */
+  happiness: number | null;
+  /** Head pats, belly rubs and so on she's had. */
+  pets: number;
+}
+
+/** What you can do for a cat who's too full to eat. */
+export type Interaction = "head_pat" | "chin_scratch" | "belly_rub" | "ear_scritch" | "brush";
+
+export interface PetResult {
+  kind: Interaction;
+  cat: Cat;
+  progress: Progress;
+}
+
+export interface MoreQuestionsResult {
+  added: number;
+  deck: Deck;
 }
 
 export interface Progress {
@@ -19,6 +37,8 @@ export interface Progress {
   total_correct: number;
   total_wrong: number;
   active_cat: string;
+  /** Earned by right answers while the cat being fed is full. */
+  pets_banked: number;
 }
 
 export interface CatsResponse {
@@ -75,6 +95,8 @@ export interface AnswerResult {
   answer: string;
   explanation: string;
   kibble_earned: number;
+  /** Right answers while she's full earn pets instead of kibble. */
+  pets_earned: number;
   cat: Cat;
   progress: Progress;
   unlocked: Cat[];

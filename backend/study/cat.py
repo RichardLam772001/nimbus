@@ -11,6 +11,16 @@ MAX_FULLNESS = 100.0
 FULLNESS_PER_KIBBLE = 6.0
 STREAK_BONUS_EVERY = 5
 STARTING_FULLNESS = 50.0
+FULL_AT = 90.0
+
+MAX_HAPPINESS = 100.0
+STARTING_HAPPINESS = 50.0
+HAPPINESS_PER_PET = 10.0
+# Happiness wears off more slowly than hunger builds.
+HAPPINESS_LOST_PER_HOUR = 1.0
+
+# What you can do for a cat who's too full to eat. Labels live in the frontend.
+INTERACTIONS = ("head_pat", "chin_scratch", "belly_rub", "ear_scritch", "brush")
 
 
 @dataclass(frozen=True)
@@ -69,10 +79,15 @@ def decayed(fullness: float, since: datetime, now: datetime, hunger_per_hour: fl
     return max(fullness - hours * hunger_per_hour, 0.0)
 
 
+def is_full(fullness: float) -> bool:
+    """Too full to eat: right answers earn her a pet instead of kibble."""
+    return fullness >= FULL_AT
+
+
 def resting_mood(fullness: float) -> str:
     if fullness < 25:
         return "hungry"
-    if fullness >= 90:
+    if is_full(fullness):
         return "full"
     return "content"
 
@@ -88,3 +103,11 @@ def answer(streak: int, best_streak: int, correct: bool) -> Result:
 
 def feed(fullness: float, kibble: int) -> float:
     return min(fullness + kibble * FULLNESS_PER_KIBBLE, MAX_FULLNESS)
+
+
+def happiness_now(happiness: float, since: datetime, now: datetime) -> float:
+    return decayed(happiness, since, now, HAPPINESS_LOST_PER_HOUR)
+
+
+def pet(happiness: float) -> float:
+    return min(happiness + HAPPINESS_PER_PET, MAX_HAPPINESS)

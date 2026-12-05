@@ -30,6 +30,7 @@ def progress_payload(progress: Progress) -> dict:
         "total_correct": progress.total_correct,
         "total_wrong": progress.total_wrong,
         "active_cat": progress.active_cat,
+        "pets_banked": progress.pets_banked,
     }
 
 
@@ -39,7 +40,10 @@ def sync_cats(progress: Progress) -> dict[str, Cat]:
     for breed in cat_rules.BREEDS:
         if breed.key not in cats and cat_rules.is_unlocked(breed, progress.total_correct):
             cats[breed.key] = Cat.objects.create(
-                key=breed.key, name=breed.name, fullness=cat_rules.STARTING_FULLNESS
+                key=breed.key,
+                name=breed.name,
+                fullness=cat_rules.STARTING_FULLNESS,
+                happiness=cat_rules.STARTING_HAPPINESS,
             )
     return cats
 
@@ -55,16 +59,28 @@ def cat_payload(breed: cat_rules.Breed, cat: Cat | None, mood: str | None = None
         "fullness": None,
         "mood": "locked",
         "kibble_eaten": 0,
+        "happiness": None,
+        "pets": 0,
     }
     if cat is not None:
-        fullness = cat_rules.decayed(cat.fullness, cat.updated_at, timezone.now(), breed.hunger_per_hour)
+        now = timezone.now()
+        fullness = cat_rules.decayed(cat.fullness, cat.updated_at, now, breed.hunger_per_hour)
         data.update(
             name=cat.name,
             fullness=round(fullness, 1),
             mood=mood or cat_rules.resting_mood(fullness),
             kibble_eaten=cat.kibble_eaten,
+            happiness=round(cat_rules.happiness_now(cat.happiness, cat.happy_at, now), 1),
+            pets=cat.pets,
         )
     return data
+
+
+def settle(cat: Cat, breed: cat_rules.Breed, now) -> None:
+    """Write how hungry and how happy she is right now, so either can change from here."""
+    cat.fullness = cat_rules.decayed(cat.fullness, cat.updated_at, now, breed.hunger_per_hour)
+    cat.happiness = cat_rules.happiness_now(cat.happiness, cat.happy_at, now)
+    cat.updated_at = cat.happy_at = now
 
 
 def cats_payload(progress: Progress) -> dict:
@@ -230,6 +246,31 @@ class FeedNextView(APIView):
         return Response(cats_payload(progress))
 
 
+class PetView(APIView):
+    def post(self, request, key: str):
+        """Spend a pet you earned on a head pat, chin scratch, belly rub and so on."""
+        kind = str(request.data.get("kind", ""))
+        if kind not in cat_rules.INTERACTIONS:
+            return Response({"detail": "She doesn't know that one."}, status=400)
+        with transaction.atomic():
+            progress = Progress.objects.select_for_update().get(pk=Progress.load().pk)
+            cat = sync_cats(progress).get(key)
+            if cat is None:
+                return Response({"detail": "That cat isn't unlocked yet."}, status=400)
+            if progress.pets_banked < 1:
+                return Response({"detail": "Answer a question right to earn another pet."}, status=400)
+            breed = cat_rules.BY_KEY[cat.key]
+            settle(cat, breed, timezone.now())
+            cat.happiness = cat_rules.pet(cat.happiness)
+            cat.pets += 1
+            cat.save()
+            progress.pets_banked -= 1
+            progress.save(update_fields=["pets_banked"])
+        return Response(
+            {"kind": kind, "cat": cat_payload(breed, cat, mood="happy"), "progress": progress_payload(progress)}
+        )
+
+
 class DeckListView(APIView):
     parser_classes = [MultiPartParser, FormParser, JSONParser]
 
@@ -363,6 +404,62 @@ class GuideView(APIView):
         return Response(deck_detail(deck))
 
 
+def read_count(request, default: int = 10) -> int:
+    try:
+        count = int(request.query_params.get("count") or request.data.get("count") or default)
+    except (TypeError, ValueError):
+        count = default
+    return max(1, min(generation.MAX_MORE, count))
+
+
+def more_questions_setup(pk: int):
+    deck = get_object_or_404(Deck, pk=pk)
+    listing = generation.point_listing(generation.kept_points(deck))
+    if not listing:
+        return deck, None, Response({"detail": "This study set has no kept points to write questions from."}, status=400)
+    return deck, listing, None
+
+
+class MoreQuestionsPromptView(APIView):
+    """The prompt to paste into ChatGPT for more questions in a study set."""
+
+    def get(self, request, pk: int):
+        deck, listing, error = more_questions_setup(pk)
+        if error:
+            return error
+        existing = [q.prompt for q in deck.questions.all()]
+        prompt = prompts.chatgpt_more_prompt(listing, existing, read_count(request), generation.deck_kinds(deck))
+        return Response({"prompt": prompt, "chars": len(prompt)})
+
+
+class MoreQuestionsView(APIView):
+    def put(self, request, pk: int):
+        """Add the questions from ChatGPT's reply to the study set."""
+        deck, listing, error = more_questions_setup(pk)
+        if error:
+            return error
+        try:
+            questions = generation.read_more_reply(
+                str(request.data.get("reply", "")), generation.deck_kinds(deck), {i for i, _, _ in listing}
+            )
+        except generation.ReplyError as exc:
+            return Response({"detail": str(exc)}, status=400)
+        added = generation.add_questions(deck, questions)
+        return Response({"added": added, "deck": deck_detail(deck)})
+
+    def post(self, request, pk: int):
+        """Write more questions with the app's own model (needs an API key)."""
+        deck, _, error = more_questions_setup(pk)
+        if error:
+            return error
+        try:
+            questions = generation.write_more_questions(deck, read_count(request))
+        except llm.LLMError as exc:
+            return Response({"detail": str(exc)}, status=502)
+        added = generation.add_questions(deck, questions)
+        return Response({"added": added, "deck": deck_detail(deck)})
+
+
 class AnswerView(APIView):
     def post(self, request, pk: int):
         given = str(request.data.get("answer", ""))
@@ -390,20 +487,24 @@ class AnswerView(APIView):
             cats = sync_cats(progress)
             cat = cats.get(progress.active_cat) or cats["nimbus"]
             breed = cat_rules.BY_KEY[cat.key]
-            now = timezone.now()
-            cat.fullness = cat_rules.feed(
-                cat_rules.decayed(cat.fullness, cat.updated_at, now, breed.hunger_per_hour), result.kibble
-            )
-            cat.kibble_eaten += result.kibble
-            cat.updated_at = now
+            settle(cat, breed, timezone.now())
+            # A full cat can't eat any more: what she'd have eaten becomes pets instead.
+            pets_earned = result.kibble if correct and cat_rules.is_full(cat.fullness) else 0
+            kibble = 0 if pets_earned else result.kibble
+            cat.fullness = cat_rules.feed(cat.fullness, kibble)
+            cat.kibble_eaten += kibble
             cat.save()
+            progress.kibble_total -= result.kibble - kibble
+            progress.pets_banked += pets_earned
+            progress.save(update_fields=["kibble_total", "pets_banked"])
 
         return Response(
             {
                 "correct": correct,
                 "answer": question.answer,
                 "explanation": question.explanation,
-                "kibble_earned": result.kibble,
+                "kibble_earned": kibble,
+                "pets_earned": pets_earned,
                 "cat": cat_payload(breed, cat, mood=result.mood),
                 "progress": progress_payload(progress),
                 "unlocked": [

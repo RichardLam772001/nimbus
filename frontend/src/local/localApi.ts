@@ -7,7 +7,8 @@ import { readFile, guessKind } from "./files";
 import { readReply, ReplyError } from "./reply";
 import * as rules from "./rules";
 import { load, nextId, save, type State, type StoredDeck } from "./store";
-import type { AnswerResult, Cat, CatsResponse, ChatGptPrompt, Deck, DeckSummary, ImportBody, Mood, Point, PromptSource, SourceKind } from "../types";
+import { cleanQuestion, parseJsonReply } from "./reply";
+import type { AnswerResult, Cat, CatsResponse, ChatGptPrompt, Deck, DeckSummary, ImportBody, Interaction, MoreQuestionsResult, Mood, PetResult, Point, PromptSource, SourceKind } from "../types";
 
 class LocalError extends Error {
   constructor(
@@ -25,8 +26,9 @@ const CATEGORIES = new Set(["not_on_exam", "tangent", "logistics", "duplicate", 
 function catPayload(state: State, breed: rules.BreedInfo, mood?: Mood): Cat {
   const stored = state.cats[breed.key];
   const base = { key: breed.key, description: breed.description, unlock_at: breed.unlock_at, fancy: breed.fancy };
-  if (!stored) return { ...base, unlocked: false, name: breed.name, fullness: null, mood: "locked", kibble_eaten: 0 };
-  const fullness = rules.decayed(stored.fullness, stored.updated_at, Date.now(), breed.hunger_per_hour);
+  if (!stored) return { ...base, unlocked: false, name: breed.name, fullness: null, mood: "locked", kibble_eaten: 0, happiness: null, pets: 0 };
+  const now = Date.now();
+  const fullness = rules.decayed(stored.fullness, stored.updated_at, now, breed.hunger_per_hour);
   return {
     ...base,
     unlocked: true,
@@ -34,14 +36,31 @@ function catPayload(state: State, breed: rules.BreedInfo, mood?: Mood): Cat {
     fullness: Math.round(fullness * 10) / 10,
     mood: mood ?? rules.restingMood(fullness),
     kibble_eaten: stored.kibble_eaten,
+    happiness: Math.round(rules.happinessNow(stored.happiness, stored.happy_at, now) * 10) / 10,
+    pets: stored.pets,
   };
+}
+
+/** Write how hungry and how happy she is right now, so either can change from here. Port of views.settle. */
+function settle(cat: State["cats"][string], breed: rules.BreedInfo, now: number) {
+  cat.fullness = rules.decayed(cat.fullness, cat.updated_at, now, breed.hunger_per_hour);
+  cat.happiness = rules.happinessNow(cat.happiness, cat.happy_at, now);
+  cat.updated_at = cat.happy_at = now;
 }
 
 /** Give every unlocked breed a stored cat. */
 function syncCats(state: State) {
   for (const breed of rules.BREEDS) {
     if (!state.cats[breed.key] && state.progress.total_correct >= breed.unlock_at) {
-      state.cats[breed.key] = { name: breed.name, fullness: rules.RULES.starting_fullness, kibble_eaten: 0, updated_at: Date.now() };
+      state.cats[breed.key] = {
+        name: breed.name,
+        fullness: rules.RULES.starting_fullness,
+        kibble_eaten: 0,
+        happiness: rules.RULES.starting_happiness,
+        happy_at: Date.now(),
+        pets: 0,
+        updated_at: Date.now(),
+      };
     }
   }
   if (!state.cats[state.progress.active_cat]) state.progress.active_cat = "nimbus";
@@ -157,6 +176,56 @@ export function cleanGuide(raw: string): string {
   return text;
 }
 
+// ---- More questions (ports of generation.read_more_reply, add_questions and prompts.chatgpt_more_prompt) ----
+
+const keptPoints = (deck: StoredDeck) => deck.points.filter((p) => p.kept);
+const deckKinds = (deck: StoredDeck) => [deck.include_mc && "mc", deck.include_fill && "fill"].filter(Boolean) as string[];
+const sameQuestion = (prompt: string) => prompt.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+
+/** Rebuild prompts.chatgpt_more_prompt from the templates the server exported. */
+export function morePrompt(points: Point[], existing: string[], count: number, kinds: string[]): string {
+  const m = shared.more_prompt;
+  const template = m.templates[kinds.join(",") as keyof typeof m.templates];
+  const pointLines = points
+    .map((p, i) =>
+      m.point_line
+        .replace(m.id_token, String(i + 1))
+        .replace(m.topic_token, () => p.topic || "General")
+        .replace(m.text_token, () => p.point),
+    )
+    .join("\n");
+  const existingLines = existing.length
+    ? existing.map((q) => m.existing_line.replace(m.question_token, () => q)).join("\n")
+    : m.no_questions;
+  return template
+    .replace(m.count_token, String(Math.max(1, Math.min(m.max_count, count))))
+    .replace(m.points_token, () => pointLines)
+    .replace(m.existing_token, () => existingLines);
+}
+
+export function readMoreReply(raw: string, kinds: string[], pointCount: number) {
+  if (!raw.trim()) throw new LocalError("Paste ChatGPT's reply first.", 400);
+  let reply: Record<string, unknown>;
+  try {
+    reply = parseJsonReply(raw);
+  } catch {
+    throw new LocalError("Couldn't find the questions in that reply. Paste ChatGPT's whole answer, including the ```json block.", 400);
+  }
+  const valid = new Set(Array.from({ length: pointCount }, (_, i) => i + 1));
+  const questions = (Array.isArray(reply.questions) ? reply.questions : [])
+    .filter((q): q is Record<string, unknown> => !!q && typeof q === "object")
+    .map((q) => cleanQuestion(q, kinds, valid))
+    .filter((q) => q !== null);
+  if (!questions.length) {
+    throw new LocalError(
+      "That reply has no usable questions. Multiple choice needs exactly 4 choices with the answer among them, " +
+        "and fill in the blank needs one ____ in the sentence.",
+      400,
+    );
+  }
+  return questions;
+}
+
 const later = <T>(fn: () => T): Promise<T> =>
   new Promise((resolve, reject) => {
     try {
@@ -196,6 +265,23 @@ export const localApi = {
       state.progress.active_cat = key;
       save(state);
       return catsPayload(state);
+    }),
+
+  petCat: (key: string, kind: Interaction) =>
+    later((): PetResult => {
+      if (!rules.RULES.interactions.includes(kind)) throw new LocalError("She doesn't know that one.", 400);
+      const state = load();
+      syncCats(state);
+      const cat = state.cats[key];
+      if (!cat) throw new LocalError("That cat isn't unlocked yet.", 400);
+      if (state.progress.pets_banked < 1) throw new LocalError("Answer a question right to earn another pet.", 400);
+      const breed = rules.BREEDS.find((b) => b.key === key)!;
+      settle(cat, breed, Date.now());
+      cat.happiness = rules.pet(cat.happiness);
+      cat.pets += 1;
+      state.progress.pets_banked -= 1;
+      save(state);
+      return { kind, cat: catPayload(state, breed, "happy"), progress: { ...state.progress } };
     }),
 
   decks: () => later(() => load().decks.map(summary).sort((a, b) => b.created_at.localeCompare(a.created_at))),
@@ -287,6 +373,43 @@ export const localApi = {
   generateGuide: (_id: number): Promise<Deck> =>
     Promise.reject(new LocalError("This version has no AI key. Use ChatGPT instead.", 400)),
 
+  moreQuestionsPrompt: (id: number, count: number) =>
+    later(() => {
+      const deck = findDeck(load(), id);
+      const points = keptPoints(deck);
+      if (!points.length) throw new LocalError("This study set has no kept points to write questions from.", 400);
+      const prompt = morePrompt(points, deck.questions.map((q) => q.prompt), count, deckKinds(deck));
+      return { prompt, chars: prompt.length };
+    }),
+
+  importMoreQuestions: (id: number, reply: string) =>
+    later((): MoreQuestionsResult => {
+      const state = load();
+      const deck = findDeck(state, id);
+      const points = keptPoints(deck);
+      if (!points.length) throw new LocalError("This study set has no kept points to write questions from.", 400);
+      const questions = readMoreReply(reply, deckKinds(deck), points.length);
+      let questionId = nextId(state.decks.flatMap((d) => d.questions));
+      const seen = new Set(deck.questions.map((q) => sameQuestion(q.prompt)));
+      let added = 0;
+      for (const q of questions) {
+        const same = sameQuestion(q.prompt);
+        if (seen.has(same)) continue;
+        seen.add(same);
+        deck.questions.push({
+          id: questionId++, kind: q.kind, prompt: q.prompt, choices: q.choices, answer: q.answer, accepted: q.accepted,
+          explanation: q.explanation, topic: q.point_ids.length ? points[q.point_ids[0] - 1].topic : "",
+          times_seen: 0, times_correct: 0,
+        });
+        added++;
+      }
+      save(state);
+      return { added, deck: detail(deck) };
+    }),
+
+  generateMoreQuestions: (_id: number, _count: number): Promise<MoreQuestionsResult> =>
+    Promise.reject(new LocalError("This version has no AI key. Use ChatGPT instead.", 400)),
+
   deleteDeck: (id: number) =>
     later(() => {
       const state = load();
@@ -320,17 +443,22 @@ export const localApi = {
       const key = state.cats[progress.active_cat] ? progress.active_cat : "nimbus";
       const breed = rules.BREEDS.find((b) => b.key === key)!;
       const cat = state.cats[key];
-      const now = Date.now();
-      cat.fullness = rules.feed(rules.decayed(cat.fullness, cat.updated_at, now, breed.hunger_per_hour), result.kibble);
-      cat.kibble_eaten += result.kibble;
-      cat.updated_at = now;
+      settle(cat, breed, Date.now());
+      // A full cat can't eat any more: what she'd have eaten becomes pets instead.
+      const petsEarned = correct && rules.isFull(cat.fullness) ? result.kibble : 0;
+      const kibble = petsEarned ? 0 : result.kibble;
+      cat.fullness = rules.feed(cat.fullness, kibble);
+      cat.kibble_eaten += kibble;
+      progress.kibble_total -= result.kibble - kibble;
+      progress.pets_banked += petsEarned;
       save(state);
 
       return {
         correct,
         answer: question.answer,
         explanation: question.explanation,
-        kibble_earned: result.kibble,
+        kibble_earned: kibble,
+        pets_earned: petsEarned,
         cat: catPayload(state, breed, result.mood),
         progress: { ...progress },
         unlocked: rules.newlyUnlocked(before, progress.total_correct).map((b) => catPayload(state, b)),

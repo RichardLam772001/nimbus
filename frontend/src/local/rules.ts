@@ -10,9 +10,11 @@ export function decayed(fullness: number, since: number, now: number, hungerPerH
   return Math.max(fullness - hours * hungerPerHour, 0);
 }
 
+export const isFull = (fullness: number) => fullness >= RULES.full_at;
+
 export function restingMood(fullness: number): "hungry" | "full" | "content" {
   if (fullness < 25) return "hungry";
-  if (fullness >= 90) return "full";
+  if (isFull(fullness)) return "full";
   return "content";
 }
 
@@ -25,6 +27,14 @@ export function answerResult(streak: number, bestStreak: number, correct: boolea
 
 export function feed(fullness: number, kibble: number): number {
   return Math.min(fullness + kibble * RULES.fullness_per_kibble, RULES.max_fullness);
+}
+
+export function happinessNow(happiness: number, since: number, now: number): number {
+  return decayed(happiness, since, now, RULES.happiness_lost_per_hour);
+}
+
+export function pet(happiness: number): number {
+  return Math.min(happiness + RULES.happiness_per_pet, RULES.max_happiness);
 }
 
 export function newlyUnlocked(before: number, after: number): BreedInfo[] {

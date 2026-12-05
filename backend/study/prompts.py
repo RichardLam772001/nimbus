@@ -247,6 +247,64 @@ def chatgpt_prompt(sources: list[tuple[str, str, str]], count: int, kinds: list[
     )
 
 
+MORE_FORMAT = """\
+Reply with only one JSON object inside a ```json code block, with nothing before or after it. Use exactly this shape:
+
+{
+  "questions": [
+    {"type": "mc", "prompt": "...", "choices": ["...", "...", "...", "..."], "answer": "the exact text of the correct choice", "explanation": "...", "point_ids": [1]},
+    {"type": "fill", "prompt": "... ____ ...", "answer": "...", "accepted": ["..."], "explanation": "...", "point_ids": [2]}
+  ]
+}
+
+Use the study point numbers below in each question's "point_ids". \
+The JSON must be valid: double quotes, no trailing commas, no comments."""
+
+NO_QUESTIONS_YET = "(none yet)"
+
+
+def point_lines(points: list[tuple[int, str, str]]) -> str:
+    """points: (id, topic, text)."""
+    return "\n".join(f"{pid}. [{topic or 'General'}] {text}" for pid, topic, text in points)
+
+
+def existing_lines(existing: list[str]) -> str:
+    return "\n".join(f"- {q}" for q in existing) or NO_QUESTIONS_YET
+
+
+def more_rules(count: int, kinds: list[str]) -> str:
+    return (
+        f"{type_instructions(count, kinds)} Write new questions only: don't repeat or reword any question the "
+        "student already has (listed below). Favour the study points those questions cover least. "
+        "If there are fewer good new questions than that, write fewer rather than padding."
+    )
+
+
+def more_questions_user(points: list[tuple[int, str, str]], existing: list[str], count: int, kinds: list[str]) -> str:
+    """For the app's own model: QUESTION_SYSTEM plus this."""
+    return (
+        f"{more_rules(count, kinds)}\n\n"
+        f"Study points:\n{point_lines(points)}\n\n"
+        f"Questions the student already has:\n{existing_lines(existing)}"
+    )
+
+
+def chatgpt_more_prompt(points: list[tuple[int, str, str]], existing: list[str], count: int, kinds: list[str]) -> str:
+    """A prompt for pasting into ChatGPT that adds questions to a study set."""
+    return (
+        "You are helping a student prepare for an exam. They already have some practice questions "
+        "and want more, written from the same study points.\n\n"
+        f"{QUESTION_RULES}\n\n"
+        f"{more_rules(count, kinds)}\n\n"
+        "YOUR REPLY\n\n"
+        f"{MORE_FORMAT}\n\n"
+        "STUDY POINTS\n\n"
+        f"{point_lines(points)}\n\n"
+        "QUESTIONS THE STUDENT ALREADY HAS\n\n"
+        f"{existing_lines(existing)}\n"
+    )
+
+
 GUIDE_RULES = """\
 You write study guides. A student has uploaded course material: lecture slides, notes, \
 readings and transcripts of recorded lectures. Turn it into a study guide that has \

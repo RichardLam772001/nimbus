@@ -85,6 +85,8 @@ class Progress(models.Model):
     total_correct = models.PositiveIntegerField(default=0)
     total_wrong = models.PositiveIntegerField(default=0)
     active_cat = models.CharField(max_length=20, default="nimbus")
+    # Earned by right answers while the cat being fed is full; spent on head pats and the like.
+    pets_banked = models.PositiveIntegerField(default=0)
 
     @classmethod
     def load(cls) -> "Progress":
@@ -99,4 +101,9 @@ class Cat(models.Model):
     name = models.CharField(max_length=40)
     fullness = models.FloatField(default=50.0)
     kibble_eaten = models.PositiveIntegerField(default=0)
+    happiness = models.FloatField(default=50.0)
+    # When happiness was last written; it wears off from here.
+    happy_at = models.DateTimeField(default=timezone.now)
+    pets = models.PositiveIntegerField(default=0)
+    # When fullness was last written; hunger builds from here.
     updated_at = models.DateTimeField(default=timezone.now)

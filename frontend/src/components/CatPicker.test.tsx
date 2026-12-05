@@ -8,11 +8,11 @@ import type { Cat, CatsResponse } from "../types";
 
 const cat = (over: Partial<Cat>): Cat => ({
   key: "nimbus", name: "Nimbus", description: "Silver tabby", unlock_at: 0, fancy: false,
-  unlocked: true, fullness: 50, mood: "content", kibble_eaten: 0, ...over,
+  unlocked: true, fullness: 50, mood: "content", kibble_eaten: 0, happiness: 50, pets: 0, ...over,
 });
 
 const response = (active: string): CatsResponse => ({
-  progress: { kibble_total: 3, streak: 0, best_streak: 2, total_correct: 3, total_wrong: 1, active_cat: active },
+  progress: { kibble_total: 3, streak: 0, best_streak: 2, total_correct: 3, total_wrong: 1, active_cat: active, pets_banked: 0 },
   cats: [
     cat({}),
     cat({ key: "mochi", name: "Mochi", fullness: 10, mood: "hungry" }),

@@ -18,8 +18,8 @@ const mc: Question = {
 
 const fill: Question = { ...mc, id: 2, kind: "fill", prompt: "Water moves toward higher ____ concentration.", choices: [], answer: "solute" };
 
-const cat: Cat = { key: "nimbus", name: "Nimbus", description: "Silver tabby", unlock_at: 0, fancy: false, unlocked: true, fullness: 50, mood: "happy", kibble_eaten: 1 };
-const progress: Progress = { kibble_total: 1, streak: 1, best_streak: 1, total_correct: 1, total_wrong: 0, active_cat: "nimbus" };
+const cat: Cat = { key: "nimbus", name: "Nimbus", description: "Silver tabby", unlock_at: 0, fancy: false, unlocked: true, fullness: 50, mood: "happy", kibble_eaten: 1, happiness: 50, pets: 0 };
+const progress: Progress = { kibble_total: 1, streak: 1, best_streak: 1, total_correct: 1, total_wrong: 0, active_cat: "nimbus", pets_banked: 0 };
 
 describe("QuestionCard", () => {
   it("sends the clicked choice", async () => {
@@ -45,7 +45,7 @@ describe("QuestionCard", () => {
   });
 
   it("shows the right answer and explanation after a miss", () => {
-    const result: AnswerResult = { correct: false, answer: "solute", explanation: "Osmosis.", kibble_earned: 0, cat: { ...cat, mood: "sad" }, progress: { ...progress, streak: 0 }, unlocked: [] };
+    const result: AnswerResult = { correct: false, answer: "solute", explanation: "Osmosis.", kibble_earned: 0, pets_earned: 0, cat: { ...cat, mood: "sad" }, progress: { ...progress, streak: 0 }, unlocked: [] };
     render(<QuestionCard question={fill} result={result} submitting={false} onAnswer={() => {}} onNext={() => {}} />);
     expect(screen.getByRole("status").textContent).toContain("The answer is “solute”");
     expect(screen.getByText("Osmosis.")).toBeTruthy();
@@ -53,8 +53,15 @@ describe("QuestionCard", () => {
   });
 
   it("tells you about the bonus kibble on a streak", () => {
-    const result: AnswerResult = { correct: true, answer: "Mitochondria", explanation: "", kibble_earned: 2, cat, progress: { ...progress, streak: 5 }, unlocked: [] };
+    const result: AnswerResult = { correct: true, answer: "Mitochondria", explanation: "", kibble_earned: 2, pets_earned: 0, cat, progress: { ...progress, streak: 5 }, unlocked: [] };
     render(<QuestionCard question={mc} result={result} submitting={false} onAnswer={() => {}} onNext={() => {}} />);
     expect(screen.getByRole("status").textContent).toContain("5 in a row earns Nimbus a bonus kibble");
   });
+
+  it("says she earned a pet when she's too full to eat", () => {
+    const result: AnswerResult = { correct: true, answer: "Mitochondria", explanation: "", kibble_earned: 0, pets_earned: 1, cat: { ...cat, fullness: 95 }, progress: { ...progress, pets_banked: 1 }, unlocked: [] };
+    render(<QuestionCard question={mc} result={result} submitting={false} onAnswer={() => {}} onNext={() => {}} />);
+    expect(screen.getByRole("status").textContent).toContain("Nimbus is too full to eat, so you earned her a pet");
+  });
 });
+

@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { api } from "../api";
+import { MoreQuestions } from "../components/MoreQuestions";
 import { StudyGuide } from "../components/StudyGuide";
 import type { Deck, Point } from "../types";
 
@@ -64,6 +65,8 @@ export function DeckPage() {
   const [error, setError] = useState("");
   const [tab, setTab] = useState<"review" | "questions" | "guide">("review");
   const [filter, setFilter] = useState<Filter>("all");
+  const [moreOpen, setMoreOpen] = useState(false);
+  const [added, setAdded] = useState(0);
 
   useEffect(() => {
     api.deck(Number(id)).then(setDeck).catch((e) => setError(e.message));
@@ -150,6 +153,27 @@ export function DeckPage() {
         </div>
       ) : (
         <div className="sheet" role="tabpanel">
+          <div className="question-list__head">
+            <p className="question-list__count">
+              {deck.question_count} {deck.question_count === 1 ? "question" : "questions"}
+            </p>
+            <button
+              type="button"
+              className="button"
+              disabled={deck.kept_count === 0}
+              onClick={() => {
+                setAdded(0);
+                setMoreOpen(true);
+              }}
+            >
+              More questions
+            </button>
+          </div>
+          {added > 0 && (
+            <p className="notice" role="status">
+              Added {added} new {added === 1 ? "question" : "questions"} at the end of the list.
+            </p>
+          )}
           <ol className="question-list">
             {deck.questions.map((q) => (
               <li key={q.id}>
@@ -175,6 +199,18 @@ export function DeckPage() {
             ))}
           </ol>
         </div>
+      )}
+
+      {moreOpen && (
+        <MoreQuestions
+          deck={deck}
+          onClose={() => setMoreOpen(false)}
+          onAdded={(next, n) => {
+            setDeck(next);
+            setAdded(n);
+            setMoreOpen(false);
+          }}
+        />
       )}
     </main>
   );

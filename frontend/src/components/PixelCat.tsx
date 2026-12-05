@@ -52,3 +52,15 @@ export function FullnessBeads({ fullness }: { fullness: number }) {
     </span>
   );
 }
+
+/** Five pixel hearts that fill as she gets happier. */
+export function HappinessHearts({ happiness }: { happiness: number }) {
+  const filled = Math.round(happiness / 20);
+  return (
+    <span className="hearts" role="meter" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(happiness)} aria-label="How happy she is">
+      {Array.from({ length: 5 }, (_, i) => (
+        <span key={i} className={i < filled ? "heart is-full" : "heart"} />
+      ))}
+    </span>
+  );
+}

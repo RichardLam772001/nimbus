@@ -277,3 +277,86 @@ def write_guide(sources: list[SourceInput]) -> str:
         return clean_guide(text)
     except ReplyError as exc:
         raise llm.LLMError(str(exc)) from exc
+
+
+# ---- More questions for an existing study set ----
+
+MAX_MORE = 30
+
+
+def kept_points(deck: Deck) -> list[ExtractedPoint]:
+    return list(deck.points.filter(kept=True).order_by("order", "id"))
+
+
+def point_listing(points: list[ExtractedPoint]) -> list[tuple[int, str, str]]:
+    """Kept points numbered from 1, as the more-questions prompt shows them."""
+    return [(n, p.topic, p.point) for n, p in enumerate(points, start=1)]
+
+
+def deck_kinds(deck: Deck) -> list[str]:
+    return question_kinds(deck.include_mc, deck.include_fill)
+
+
+def _same_question(prompt: str) -> str:
+    return re.sub(r"[^a-z0-9]+", " ", prompt.lower()).strip()
+
+
+def read_more_reply(text: str, kinds: list[str], valid_ids: set[int]) -> list[dict]:
+    """Questions from ChatGPT's reply to prompts.chatgpt_more_prompt."""
+    if not text.strip():
+        raise ReplyError("Paste ChatGPT's reply first.")
+    try:
+        reply = llm.parse_json_reply(text)
+    except llm.LLMError:
+        raise ReplyError(
+            "Couldn't find the questions in that reply. Paste ChatGPT's whole answer, including the ```json block."
+        ) from None
+    questions = clean_questions(reply.get("questions"), kinds, valid_ids)
+    if not questions:
+        raise ReplyError(
+            "That reply has no usable questions. Multiple choice needs exactly 4 choices with the answer "
+            "among them, and fill in the blank needs one ____ in the sentence."
+        )
+    return questions
+
+
+def add_questions(deck: Deck, questions: list[dict]) -> int:
+    """Append new questions to a study set, skipping any it already has. Returns how many were added."""
+    points = kept_points(deck)
+    seen = {_same_question(q.prompt) for q in deck.questions.all()}
+    order = max((q.order for q in deck.questions.all()), default=0)
+    added = 0
+    with transaction.atomic():
+        for q in questions:
+            same = _same_question(q["prompt"])
+            if same in seen:
+                continue
+            seen.add(same)
+            order += 1
+            linked = [points[i - 1] for i in q["point_ids"] if 0 < i <= len(points)]
+            question = Question.objects.create(
+                deck=deck,
+                kind=q["kind"],
+                prompt=q["prompt"],
+                choices=q["choices"],
+                answer=q["answer"],
+                accepted_answers=q["accepted"],
+                explanation=q["explanation"],
+                topic=linked[0].topic if linked else "",
+                order=order,
+            )
+            question.points.set(linked)
+            added += 1
+    return added
+
+
+def write_more_questions(deck: Deck, count: int) -> list[dict]:
+    """Write more questions with the app's own model (needs an API key)."""
+    listing = point_listing(kept_points(deck))
+    existing = [q.prompt for q in deck.questions.all()]
+    kinds = deck_kinds(deck)
+    reply = llm.complete_json(prompts.QUESTION_SYSTEM, prompts.more_questions_user(listing, existing, count, kinds))
+    questions = clean_questions(reply.get("questions"), kinds, {i for i, _, _ in listing})
+    if not questions:
+        raise llm.LLMError("The model didn't write any usable questions. Try again.")
+    return questions
