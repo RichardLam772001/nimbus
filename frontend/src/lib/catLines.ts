@@ -59,7 +59,7 @@ export function doneLine(turn: number): string {
 export const INTERACTIONS: { kind: Interaction; label: string }[] = [
   { kind: "head_pat", label: "Head pat" },
   { kind: "chin_scratch", label: "Chin scratch" },
-  { kind: "ear_scritch", label: "Ear scritch" },
+  { kind: "ear_scratch", label: "Ear scratch" },
   { kind: "belly_rub", label: "Belly rub" },
   { kind: "brush", label: "Brush" },
 ];
@@ -67,7 +67,7 @@ export const INTERACTIONS: { kind: Interaction; label: string }[] = [
 const REACTIONS: Record<Interaction, string[]> = {
   head_pat: ["Mrrp! Head pats are the best.", "She pushes her head into your hand for more.", "Bonk. She head-butts you back."],
   chin_scratch: ["Purrrrr… right there.", "Her eyes go all squinty.", "She tilts her chin up. More, please."],
-  ear_scritch: ["Scritch scritch. She melts.", "One ear flops. Total bliss.", "She leans her whole weight into it."],
+  ear_scratch: ["Scratch scratch. She melts.", "One ear flops. Total bliss.", "She leans her whole weight into it."],
   belly_rub: ["It's a trap! …Okay, she allows it.", "She grabs your hand with all four paws, then purrs.", "Belly rubs, just this once. Don't tell anyone."],
   brush: ["Sleek and shiny now.", "So fluffy she could float away.", "She rolls over for the other side."],
 };

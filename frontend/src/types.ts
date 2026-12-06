@@ -17,7 +17,7 @@ export interface Cat {
 }
 
 /** What you can do for a cat who's too full to eat. */
-export type Interaction = "head_pat" | "chin_scratch" | "belly_rub" | "ear_scritch" | "brush";
+export type Interaction = "head_pat" | "chin_scratch" | "belly_rub" | "ear_scratch" | "brush";
 
 export interface PetResult {
   kind: Interaction;

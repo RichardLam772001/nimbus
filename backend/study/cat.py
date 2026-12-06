@@ -20,7 +20,7 @@ HAPPINESS_PER_PET = 10.0
 HAPPINESS_LOST_PER_HOUR = 1.0
 
 # What you can do for a cat who's too full to eat. Labels live in the frontend.
-INTERACTIONS = ("head_pat", "chin_scratch", "belly_rub", "ear_scritch", "brush")
+INTERACTIONS = ("head_pat", "chin_scratch", "belly_rub", "ear_scratch", "brush")
 
 
 @dataclass(frozen=True)

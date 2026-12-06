@@ -170,7 +170,7 @@ The five starters and the five pups are drawn from a reference sheet of pixel pe
 - A right answer earns 1 kibble, which adds 6% to how full she is. Every 5th right answer in a row earns a bonus kibble.
 - A wrong answer resets the streak and makes her sad. Nothing is taken away.
 - Because each cat gets hungry at her own rate, the cats need feeding at different times. A cat under 25% is marked hungry. At 90% or more she's full.
-- **A full cat doesn't eat.** A right answer while she's full earns a **pet** instead of kibble, so cats are never overfed. Pets wait beside her until you choose one: head pat, chin scratch, ear scritch, belly rub or brush. Each pet adds 10% happiness, and she reacts with hearts and a line that depends on what you chose. Happiness wears off at 1% an hour, slower than hunger, and is shown as five hearts under her fullness. Earned pets can go to any unlocked cat.
+- **A full cat doesn't eat.** A right answer while she's full earns a **pet** instead of kibble, so cats are never overfed. Pets wait beside her until you choose one: head pat, chin scratch, ear scratch, belly rub or brush. Each pet adds 10% happiness, and she reacts with hearts and a line that depends on what you chose. Happiness wears off at 1% an hour, slower than hunger, and is shown as five hearts under her fullness. Earned pets can go to any unlocked cat.
 - When an answer crosses an unlock threshold, a dialog introduces the new cat and offers to start feeding her.
 - Click a cat's name to rename her.
 
@@ -225,7 +225,7 @@ To add a cat:
 | `GET /api/cats` | All cats (locked and unlocked), how full each one is, her mood, and overall progress, including which cat is being fed. |
 | `PATCH /api/cats/:key` `{name}` | Rename an unlocked cat. |
 | `POST /api/cats/:key/feed-next` | Choose which cat right answers feed. |
-| `POST /api/cats/:key/pet` `{kind}` | Spend an earned pet (`head_pat`, `chin_scratch`, `ear_scritch`, `belly_rub`, `brush`). Returns the cat, now happier, and `progress`. 400 when no pets are left. |
+| `POST /api/cats/:key/pet` `{kind}` | Spend an earned pet (`head_pat`, `chin_scratch`, `ear_scratch`, `belly_rub`, `brush`). Returns the cat, now happier, and `progress`. 400 when no pets are left. |
 | `GET /api/decks` | List study sets with counts. |
 | `POST /api/decks/prompt` (multipart) | Same fields as `POST /api/decks`. Returns `prompt`, `chars` and the parsed `sources`, for pasting into ChatGPT. No model call is made. |
 | `POST /api/decks/import` (JSON) | `title`, `include_mc`, `include_fill`, `sources` (from `/decks/prompt`) and `reply` (ChatGPT's answer). Returns the study set, or a 400 that says how to fix the reply. |
