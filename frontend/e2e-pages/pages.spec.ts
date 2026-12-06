@@ -32,7 +32,8 @@ test("the GitHub Pages build works with no server", async ({ page }) => {
     await page.getByRole("button", { name: "Next question" }).click();
   }
   await page.getByRole("button", { name: /Sense, process, respond\./ }).click();
-  await expect(page.getByText(/gets a kibble|bonus kibble/)).toBeVisible();
+  // Kibble, or a pet if earlier right answers already filled her up.
+  await expect(page.getByText(/gets a kibble|bonus kibble|so you earned her/)).toBeVisible();
   await page.screenshot({ path: `${SHOTS}/answered.png`, fullPage: true });
 
   // It survives a reload, because it's in localStorage.
