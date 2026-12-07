@@ -5,7 +5,7 @@ import { CatPanel } from "../components/CatPanel";
 import { useCats } from "../lib/catContext";
 import { CatSwitcher } from "../components/CatPicker";
 import { UnlockDialog } from "../components/UnlockDialog";
-import { advance, current, isDone, record, startRound, summary, type Round } from "../lib/studyQueue";
+import { advance, current, isDone, record, shuffle, startRound, summary, type Round } from "../lib/studyQueue";
 import type { AnswerResult, Cat, Deck, Mood, Question } from "../types";
 
 interface CardProps {
@@ -14,10 +14,16 @@ interface CardProps {
   submitting: boolean;
   onAnswer: (answer: string) => void;
   onNext: () => void;
+  /** For tests: the source of randomness for the choice order. */
+  random?: () => number;
 }
 
-/** Rendered with a fresh key per question, so the picked and typed answers always start empty. */
-export function QuestionCard({ question, result, submitting, onAnswer, onNext }: CardProps) {
+/**
+ * Rendered with a fresh key per question, so the picked and typed answers always start empty.
+ * The choices are shuffled each time a question is shown, so the answer is never in a spot you can memorize.
+ */
+export function QuestionCard({ question, result, submitting, onAnswer, onNext, random }: CardProps) {
+  const [choices] = useState(() => shuffle(question.choices, random));
   const [picked, setPicked] = useState<string | null>(null);
   const [typed, setTyped] = useState("");
   const nextButton = useRef<HTMLButtonElement>(null);
@@ -32,7 +38,7 @@ export function QuestionCard({ question, result, submitting, onAnswer, onNext }:
     function onKey(e: KeyboardEvent) {
       if (e.target instanceof HTMLInputElement) return;
       if (!answered && question.kind === "mc" && /^[1-4]$/.test(e.key)) {
-        const choice = question.choices[Number(e.key) - 1];
+        const choice = choices[Number(e.key) - 1];
         if (choice) {
           setPicked(choice);
           onAnswer(choice);
@@ -41,7 +47,7 @@ export function QuestionCard({ question, result, submitting, onAnswer, onNext }:
     }
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [answered, question, onAnswer]);
+  }, [answered, question, choices, onAnswer]);
 
   const [before, after] = question.kind === "fill" ? question.prompt.split("____") : [question.prompt, ""];
 
@@ -55,7 +61,7 @@ export function QuestionCard({ question, result, submitting, onAnswer, onNext }:
             {question.prompt}
           </h2>
           <ol className="choices">
-            {question.choices.map((choice, i) => {
+            {choices.map((choice, i) => {
               const state = !answered
                 ? ""
                 : choice === result.answer

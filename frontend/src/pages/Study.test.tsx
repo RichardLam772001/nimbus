@@ -29,11 +29,26 @@ describe("QuestionCard", () => {
     expect(onAnswer).toHaveBeenCalledWith("Mitochondria");
   });
 
-  it("answers with number keys", async () => {
+  it("answers with number keys, by the order shown", async () => {
     const onAnswer = vi.fn();
     render(<QuestionCard question={mc} result={null} submitting={false} onAnswer={onAnswer} onNext={() => {}} />);
+    const third = screen.getAllByRole("button")[2].textContent?.replace(/^3/, "");
     await userEvent.keyboard("3");
-    expect(onAnswer).toHaveBeenCalledWith("Ribosome");
+    expect(onAnswer).toHaveBeenCalledWith(third);
+  });
+
+  it("shuffles the choices each time a question is shown", () => {
+    const order = (random: () => number) => {
+      const { unmount } = render(<QuestionCard question={mc} result={null} submitting={false} onAnswer={() => {}} onNext={() => {}} random={random} />);
+      const shown = screen.getAllByRole("button").map((b) => b.textContent?.slice(1));
+      unmount();
+      return shown;
+    };
+    const first = order(() => 0);
+    const second = order(() => 0.99);
+    expect([...first].sort()).toEqual([...mc.choices].sort());
+    expect(first).not.toEqual(second);
+    expect(first).not.toEqual(mc.choices);
   });
 
   it("puts the blank inline and submits the typed answer", async () => {
